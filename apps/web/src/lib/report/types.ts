@@ -38,6 +38,8 @@ export type Meta = {
   refusal: Refusal | null;
   /** No need to mention the final year project and complicate things. */
   notes: string[];
+  /** How many decision-log entries are the visitor's own choices rather than automatic ones. */
+  choicesChanged: number;
 };
 
 // ───────────────────── 01 Data at a glance ─────────────────────
@@ -94,7 +96,7 @@ export type MissingnessItem = {
 export type Imputation = {
   column: string;
   label: string;
-  method: "median" | "mean" | "mode";
+  method: "median" | "mean" | "mode" | "missing"; // "missing" keeps gaps as their own level
   skewness: number | null; // the skew that drove the choice
   fillValue: number | string;
   reason: string;
@@ -129,7 +131,7 @@ export type Hygiene = {
   outlierPolicy: {
     method: string;
     flagged: { column: string; label: string; count: number }[];
-    action: "kept";
+    action: "kept" | "capped";
     reason: string;
   };
   decisionLog: DecisionLogEntry[];

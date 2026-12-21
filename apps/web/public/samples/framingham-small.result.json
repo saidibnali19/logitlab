@@ -19,7 +19,8 @@
       "All 150 rows are used. No rows are removed.",
       "No predictor is removed. When an assumption check fails, the tool warns and runs a sensitivity check instead of dropping the predictor.",
       "Coefficients come from an unweighted fit on all rows, with no class weighting."
-    ]
+    ],
+    "choicesChanged": 0
   },
   "dataGlance": {
     "verdict": {

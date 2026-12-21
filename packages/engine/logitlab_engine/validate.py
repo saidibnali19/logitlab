@@ -19,7 +19,7 @@ FRACTION_KEYS = {
 
 # Required keys of each block.
 SHAPE: dict[str, object] = {
-    "meta": ["schemaVersion", "engineVersion", "datasetName", "source", "rows", "columns", "events", "prevalence", "status", "refusal", "notes"],
+    "meta": ["schemaVersion", "engineVersion", "datasetName", "source", "rows", "columns", "events", "prevalence", "status", "refusal", "notes", "choicesChanged"],
     "dataGlance": ["verdict", "columns", "target", "flags"],
     "hygiene": ["verdict", "rowsWithMissing", "completeCases", "missingness", "imputations", "outlierPolicy", "decisionLog"],
     "eda": ["verdict", "continuous", "categorical", "histograms", "outcomeRates", "correlation"],
