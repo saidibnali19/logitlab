@@ -112,7 +112,8 @@ Every override button in the report must work, **including on the Framingham sam
 - Type-check (no script): `cd apps/web && npx tsc --noEmit -p .`. Delete `.next/types` first if it complains about missing routes.
 - Engine: `packages/engine/.venv/Scripts/python.exe` from `packages/engine`. Prefix with `PYTHONIOENCODING=utf-8` on Windows.
   - `scripts/build_fixture.py` regenerates the sample results and runs every check.
-  - `scripts/smoke_test.py` prints library versions and basic stats. There is no test suite yet.
+  - `scripts/smoke_test.py` prints library versions and basic stats.
+  - `python -m unittest discover -s tests` runs the engine tests (from `packages/engine`). They check the frozen Framingham result against the committed file and that every override is applied, logged and reproduced by the generated script. There is no pytest.
 - Before saying work is done: lint, type-check, `prettier --check`, a production build, and for UI changes look at it in a browser in light and dark and at phone width (320 to 1920, no horizontal overflow).
 - `npm run format:check` fails on a Windows checkout for reasons that are not real: working-tree files have CRLF endings (`core.autocrlf`) and the untracked `.claude/` skill files are flagged. Check what you touched with `npx prettier --check <paths> --end-of-line auto`.
 
