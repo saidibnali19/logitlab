@@ -108,8 +108,15 @@ TARGET_LABELS = {
 }
 
 
-def sample_notes(rows: int) -> list[str]:
-    """Plain notes about how the sample analysis was run."""
+def sample_notes(rows: int, changed: int = 0) -> list[str]:
+    """Plain notes about how the sample analysis was run. Changed choices make the usual notes untrue, so they replace them."""
+    if changed:
+        plural = "choice differs" if changed == 1 else "choices differ"
+        return [
+            f"{changed} {plural} from the automatic ones, so these numbers are not the standard example's. "
+            "The decision log lists each change.",
+            "Coefficients come from an unweighted fit on the rows that were used, with no class weighting.",
+        ]
     return [
         f"All {rows:,} rows are used. No rows are removed.",
         "No predictor is removed. When an assumption check fails, the tool warns "

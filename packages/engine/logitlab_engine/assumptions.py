@@ -304,12 +304,17 @@ def build_assumptions(X: pd.DataFrame, y: pd.Series, terms: list[dict], imputed:
             f" {len(groups)} group(s) of related predictors were found (correlation of at least "
             f"{config.GROUP_CORRELATION:g}). They are all kept and tested together below."
         )
+    left_out = [c.label for c in profile.columns if c.role == "excluded" and c.role_source == "user"]
     remedies = []
     if level == "warn":
         remedies = [
             {"id": "joint-test", "label": "Read related predictors as a set", "description": "Use the joint test for each group instead of reading single odds ratios.", "applied": True},
-            {"id": "exclude-one", "label": "Exclude one yourself", "description": "Only you can remove a predictor; do it in section 01 if a pair is truly redundant.", "applied": False},
+            {"id": "exclude-one", "label": "Exclude one yourself", "description": "Only you can remove a predictor; do it in section 01 if a pair is truly redundant.", "applied": bool(left_out)},
         ]
+        if left_out:
+            action = "remedy-applied"
+    if left_out:
+        detail += f" You left out {join_labels(left_out)}."
     checks.append(_check("multicollinearity", "Multicollinearity", level, text, action, detail, remedies))
 
     # 7. Linearity in the logit (Box-Tidwell)

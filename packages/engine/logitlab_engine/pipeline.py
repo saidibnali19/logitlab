@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import pandas as pd
 
@@ -10,9 +10,10 @@ from . import config
 from .assumptions import build_assumptions
 from .design import build_design
 from .eda import eda_block
-from .hygiene import Imputer, hygiene_block
+from .hygiene import Imputer, hygiene_block, outlier_fences
 from .logit import LogitFit
 from .model import model_block
+from .options import Options
 from .performance import performance_block
 from .profile import Profile, build_profile, choose_target, encode_target, glance_block
 from .script import script_block
@@ -25,7 +26,7 @@ from .whatif import whatif_block
 class Prepared:
     """Everything later steps need, so nothing is recomputed."""
 
-    data: pd.DataFrame  # target-complete rows, target recoded to 0/1
+    data: pd.DataFrame  # target-complete rows, target recoded to 0/1, capped if the visitor chose that
     profile: Profile
     imputer: Imputer  # fitted on all rows (used for the inference model)
     imputed: pd.DataFrame  # data with gaps filled
@@ -33,31 +34,108 @@ class Prepared:
     terms: list[dict] | None = None  # the contract's Term list
     y: pd.Series | None = None
     fit: LogitFit | None = None  # the full-data logistic fit
+    # What the decision log and the reproducible script need to tell the same story.
+    read_rows: int = 0
+    removed_duplicates: int = 0
+    uncapped: pd.DataFrame | None = None  # the data before capping, when the visitor chose to cap
+    automatic_imputer: Imputer | None = None  # what the automatic fill would have been
+    automatic_target: str | None = None
+    event_changed: bool = False
 
 
-def prepare(df: pd.DataFrame, target: str | None = None) -> tuple[Prepared, int, int]:
+def _sorted_values(series: pd.Series) -> list:
+    return sorted(series.dropna().unique(), key=lambda v: (str(type(v)), v))
+
+
+def prepare(df: pd.DataFrame, options: Options | None = None) -> tuple[Prepared, int, int]:
+    options = options or Options()
+    read_rows = len(df)
     duplicates = int(df.duplicated().sum())
-    name, reason = choose_target(df, target)
+    removed_duplicates = 0
+    if options.remove_duplicates and duplicates:
+        df = df.drop_duplicates().reset_index(drop=True)
+        removed_duplicates = duplicates
+
+    try:
+        automatic = choose_target(df, None)
+    except ValueError:
+        automatic = None  # no obvious outcome: only a chosen one can work
+    if options.target is not None and (automatic is None or options.target != automatic[0]):
+        name, reason = choose_target(df, options.target)
+        target_user = True
+    else:
+        name, reason = automatic if automatic is not None else choose_target(df, None)
+        target_user = False
 
     data = df.copy()
     dropped = int(data[name].isna().sum())
     data = data[data[name].notna()].reset_index(drop=True)
 
-    y, negative, positive = encode_target(data[name], name)
+    y, negative, positive, positive_value = encode_target(data[name], name, options.event)
+    event_changed = options.event is not None and positive_value != _sorted_values(data[name])[1]
     data[name] = y.astype(int)
 
-    profile = build_profile(data, data[name], name, reason, negative, positive)
+    profile = build_profile(data, data[name], name, reason, negative, positive, options, positive_value, target_user)
+
+    uncapped = None
+    if options.cap_outliers:
+        uncapped = data.copy()
+        for col in profile.predictors():
+            if col.type != "continuous":
+                continue
+            values = data[col.name].dropna()
+            low, high = outlier_fences(values)
+            if ((values < low) | (values > high)).any():
+                profile.cap[col.name] = (low, high)
+                data[col.name] = data[col.name].clip(low, high)
+
     imputer = Imputer.fit(data, profile)
     imputed = imputer.transform(data)
-    return Prepared(data, profile, imputer, imputed), dropped, duplicates
+    prepared = Prepared(
+        data,
+        profile,
+        imputer,
+        imputed,
+        read_rows=read_rows,
+        removed_duplicates=removed_duplicates,
+        uncapped=uncapped,
+        automatic_imputer=Imputer.fit(data, profile, automatic=True) if profile.fill else imputer,
+        automatic_target=automatic[0] if automatic else None,
+        event_changed=event_changed,
+    )
+    return prepared, dropped, duplicates
 
 
 def run_analysis(
-    df: pd.DataFrame, dataset_name: str, source: str = "sample", target: str | None = None, csv_name: str = "data.csv"
+    df: pd.DataFrame,
+    dataset_name: str,
+    source: str = "sample",
+    target: str | None = None,
+    csv_name: str = "data.csv",
+    options: Options | None = None,
 ) -> tuple[dict, Prepared]:
-    prepared, dropped, duplicates = prepare(df, target)
+    options = options or Options()
+    if target is not None and options.target is None:
+        options = replace(options, target=target)
+    prepared, dropped, duplicates = prepare(df, options)
     profile, data = prepared.profile, prepared.data
     rows = len(data)
+
+    hygiene = hygiene_block(
+        prepared.data,
+        profile,
+        prepared.imputer,
+        prepared.imputed,
+        dropped,
+        duplicates,
+        read_rows=prepared.read_rows,
+        removed_duplicates=prepared.removed_duplicates,
+        uncapped=prepared.uncapped,
+        automatic_imputer=prepared.automatic_imputer,
+        automatic_target=prepared.automatic_target,
+        event_changed=prepared.event_changed,
+    )
+    changed = sum(1 for entry in hygiene["decisionLog"] if not entry["automatic"])
 
     meta = {
         "schemaVersion": config.SCHEMA_VERSION,
@@ -70,7 +148,8 @@ def run_analysis(
         "prevalence": profile.counts["positive"] / rows,
         "status": "complete",
         "refusal": None,
-        "notes": config.sample_notes(rows) if source == "sample" else [],
+        "notes": config.sample_notes(rows, changed) if source == "sample" else [],
+        "choicesChanged": changed,
     }
 
     prepared.design, prepared.terms = build_design(prepared.imputed, profile)
@@ -85,14 +164,19 @@ def run_analysis(
     result = {
         "meta": meta,
         "dataGlance": glance_block(profile, rows),
-        "hygiene": hygiene_block(prepared.data, profile, prepared.imputer, prepared.imputed, dropped, duplicates),
+        "hygiene": hygiene,
         "eda": eda_block(prepared.imputed, profile),
         "assumptions": assumptions,
     }
 
     if refusal is None and fit is not None:
         outcome = profile.positive_label
-        result["model"] = model_block(fit, prepared.terms, prepared.y, outcome)
+        exclusions = [
+            {"column": c.name, "reason": c.role_reason}
+            for c in profile.columns
+            if c.role == "excluded" and c.role_source == "user"
+        ]
+        result["model"] = model_block(fit, prepared.terms, prepared.y, outcome, exclusions)
         result["sensitivity"] = sensitivity_block(
             prepared.design, prepared.y, prepared.terms, fit, prepared.imputed, prepared.data, profile, assumptions
         )

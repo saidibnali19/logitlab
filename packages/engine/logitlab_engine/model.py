@@ -71,7 +71,7 @@ def _reading(term: dict, o: dict, significant: bool, outcome: str) -> str:
     )
 
 
-def model_block(fit: LogitFit, terms: list[dict], y, outcome_label: str) -> dict:
+def model_block(fit: LogitFit, terms: list[dict], y, outcome_label: str, exclusions: list[dict] | None = None) -> dict:
     n = len(y)
     events = float(y.sum())
     p0 = events / n
@@ -125,5 +125,5 @@ def model_block(fit: LogitFit, terms: list[dict], y, outcome_label: str) -> dict
             "aic": fit.aic,
         },
         "counts": {"significant": n_sig, "notSignificant": n_not},
-        "exclusions": [],
+        "exclusions": exclusions or [],
     }

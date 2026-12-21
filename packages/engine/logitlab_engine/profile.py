@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from . import config
+from .options import MISSING_LEVEL, OPTION_SETS, Options, OptionsError
 
 
 def pretty(name: str) -> str:
@@ -78,14 +79,25 @@ def choose_target(df: pd.DataFrame, requested: str | None) -> tuple[str, str]:
     )
 
 
-def encode_target(series: pd.Series, name: str) -> tuple[pd.Series, str, str]:
+def encode_target(series: pd.Series, name: str, event: str | None = None) -> tuple[pd.Series, str, str, object]:
+    """Recodes the outcome to 0/1. By default the larger value is the event; `event` flips that."""
     values = sorted(series.dropna().unique(), key=lambda v: (str(type(v)), v))
+    texts = [level_text(v) for v in values]
+    flipped = False
+    if event is not None:
+        if event not in texts:
+            raise OptionsError(f"'{event}' is not one of the two values of '{name}' ({texts[0]} and {texts[1]}).")
+        flipped = texts.index(event) == 0
+    if flipped:
+        values = values[::-1]
     mapping = {values[0]: 0, values[1]: 1}
     if name in config.TARGET_LABELS:
         negative, positive = config.TARGET_LABELS[name]
+        if flipped:
+            negative, positive = positive, negative
     else:
         negative, positive = level_text(values[0]), level_text(values[1])
-    return series.map(mapping), negative, positive
+    return series.map(mapping), negative, positive, values[1]
 
 
 def auc_vs_target(x: pd.Series, y: pd.Series) -> float | None:
@@ -110,6 +122,7 @@ class ColumnInfo:
     distinct: int
     levels: list[str] | None
     reference: object | None = None  # raw reference level for categorical columns
+    auto_reference: str | None = None  # the automatic reference level, set only when the visitor chose another
 
 
 @dataclass
@@ -120,6 +133,10 @@ class Profile:
     negative_label: str
     positive_label: str
     counts: dict
+    positive_value: object = None  # the raw outcome value counted as 1
+    target_user: bool = False  # the visitor picked the outcome column
+    fill: dict[str, str] = field(default_factory=dict)  # column -> fill method the visitor chose
+    cap: dict[str, tuple[float, float]] = field(default_factory=dict)  # column -> (low, high) fences when capping
     flags: list[dict] = field(default_factory=list)
     # (indicator column, amount column) where indicator == (amount > 0)
     structural_pairs: list[tuple[str, str]] = field(default_factory=list)
@@ -156,7 +173,39 @@ def _levels_and_reference(series: pd.Series, kind: str) -> tuple[list[str], obje
     return [level_text(v) for v in ordered], reference
 
 
-def build_profile(df: pd.DataFrame, y: pd.Series, target: str, target_reason: str, negative: str, positive: str) -> Profile:
+def _check_choices(df: pd.DataFrame, target: str, options: Options) -> None:
+    """Every column a choice names must exist, and the outcome cannot be left out."""
+    named = [*options.exclude, *options.fill, *options.reference]
+    for name in named:
+        if name not in df.columns:
+            raise OptionsError(f"The column '{name}' does not exist in this file.")
+    if target in options.exclude:
+        raise OptionsError(f"'{target}' is the outcome, so it cannot be left out of the model.")
+    for name in (*options.fill, *options.reference):
+        if name == target:
+            raise OptionsError(f"'{target}' is the outcome, so choices about filling or coding do not apply to it.")
+
+
+def _reorder_reference(levels: list[str], chosen: str, name: str) -> list[str]:
+    """The same levels with the chosen reference first."""
+    if chosen not in levels:
+        raise OptionsError(f"'{chosen}' is not a level of '{name}'. The levels are: {', '.join(levels)}.")
+    return [chosen] + [level for level in levels if level != chosen]
+
+
+def build_profile(
+    df: pd.DataFrame,
+    y: pd.Series,
+    target: str,
+    target_reason: str,
+    negative: str,
+    positive: str,
+    options: Options | None = None,
+    positive_value: object = None,
+    target_user: bool = False,
+) -> Profile:
+    options = options or Options()
+    _check_choices(df, target, options)
     columns: list[ColumnInfo] = []
     for name in df.columns:
         series = df[name]
@@ -166,12 +215,19 @@ def build_profile(df: pd.DataFrame, y: pd.Series, target: str, target_reason: st
 
         if name == target:
             columns.append(
-                ColumnInfo(name, label, "binary", "target", target_reason, "auto", missing, distinct, [negative, positive])
+                ColumnInfo(
+                    name, label, "binary", "target", target_reason, "user" if target_user else "auto",
+                    missing, distinct, [negative, positive],
+                )
             )
             continue
 
         kind = detect_type(series, name)
         if kind in ("id", "constant", "text"):
+            if name in options.exclude:
+                raise OptionsError(f"'{name}' was already set aside because it cannot enter a regression, so it cannot be left out again.")
+            if name in options.reference or name in options.fill:
+                raise OptionsError(f"'{name}' was set aside, so choices about filling or coding it do not apply.")
             reasons = {
                 "id": "Every row has a different value, so it identifies rows and carries no pattern to learn.",
                 "constant": "Every row has the same value, so it cannot explain differences in the outcome.",
@@ -183,8 +239,17 @@ def build_profile(df: pd.DataFrame, y: pd.Series, target: str, target_reason: st
             continue
 
         levels, reference = (None, None)
+        auto_reference = None
         if kind in ("binary", "categorical"):
             levels, reference = _levels_and_reference(series, kind)
+        if name in options.reference:
+            if kind != "categorical":
+                raise OptionsError(f"'{name}' is not a categorical column, so it has no reference level to change.")
+            automatic_level = levels[0]
+            levels = _reorder_reference(levels, options.reference[name], name)
+            reference = next(v for v in series.dropna().unique() if level_text(v) == levels[0])
+            if levels[0] != automatic_level:
+                auto_reference = automatic_level
         reasons = {
             "continuous": "A continuous measurement, used as a numeric predictor.",
             "binary": "A two-value indicator, coded 0 and 1.",
@@ -193,8 +258,13 @@ def build_profile(df: pd.DataFrame, y: pd.Series, target: str, target_reason: st
                 f"columns against the reference level '{levels[0] if levels else ''}'."
             ),
         }
+        if name in options.exclude:
+            columns.append(
+                ColumnInfo(name, label, kind, "excluded", "You chose to leave this column out of the model.", "user", missing, distinct, levels, reference, auto_reference)
+            )
+            continue
         columns.append(
-            ColumnInfo(name, label, kind, "predictor", reasons[kind], "auto", missing, distinct, levels, reference)
+            ColumnInfo(name, label, kind, "predictor", reasons[kind], "auto", missing, distinct, levels, reference, auto_reference)
         )
 
     profile = Profile(
@@ -204,9 +274,35 @@ def build_profile(df: pd.DataFrame, y: pd.Series, target: str, target_reason: st
         negative_label=negative,
         positive_label=positive,
         counts={"negative": int((y == 0).sum()), "positive": int((y == 1).sum())},
+        positive_value=positive_value,
+        target_user=target_user,
     )
     _add_flags(profile, df, y)
+    _apply_fill_choices(profile, options)
     return profile
+
+
+def _apply_fill_choices(profile: Profile, options: Options) -> None:
+    """Checks each fill choice against the column and, for a 'Missing' level, makes it a category."""
+    for name, method in options.fill.items():
+        col = profile.info(name)
+        if col.role != "predictor":
+            raise OptionsError(f"'{name}' is not in the model, so there is nothing to fill.")
+        if col.missing == 0:
+            raise OptionsError(f"'{name}' has no missing values, so there is nothing to fill.")
+        group = "continuous" if col.type == "continuous" else "discrete"
+        allowed = OPTION_SETS["fill"][group]
+        if method not in allowed:
+            raise OptionsError(f"'{name}' can be filled with: {', '.join(allowed)}. '{method}' is not one of them.")
+        profile.fill[name] = method
+        if method == "missing":
+            # A "Missing" level is one more category, so a two-value column becomes categorical.
+            col.type = "categorical"
+            col.levels = [*(col.levels or []), MISSING_LEVEL]
+            col.role_reason = (
+                f"Missing values are kept as their own '{MISSING_LEVEL}' level; coded as "
+                f"{len(col.levels) - 1} indicator columns against the reference level '{col.levels[0]}'."
+            )
 
 
 def _add_flags(profile: Profile, df: pd.DataFrame, y: pd.Series) -> None:

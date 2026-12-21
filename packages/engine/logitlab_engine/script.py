@@ -23,8 +23,8 @@ def _value(value) -> str:
 def script_block(raw: pd.DataFrame, prepared, dataset_name: str, csv_name: str) -> dict:
     profile, imputer, imputed, terms = prepared.profile, prepared.imputer, prepared.imputed, prepared.terms
     target = profile.target
-    outcomes = sorted(raw[target].dropna().unique(), key=lambda v: (str(type(v)), v))
-    positive = outcomes[1].item() if hasattr(outcomes[1], "item") else outcomes[1]
+    positive = profile.positive_value
+    positive = positive.item() if hasattr(positive, "item") else positive
     data = prepared.data
     stem = Path(csv_name).stem
 
@@ -51,12 +51,21 @@ def script_block(raw: pd.DataFrame, prepared, dataset_name: str, csv_name: str) 
         f"POSITIVE = {positive!r}  # the outcome value counted as 1",
         "",
         "df = pd.read_csv(DATA)",
+    ]
+    if prepared.removed_duplicates:
+        lines += ["# You chose to remove exact duplicate rows.", "df = df.drop_duplicates().reset_index(drop=True)"]
+    lines += [
         "# Rows without an outcome cannot teach the model anything, so they are dropped.",
         "df = df[df[TARGET].notna()].reset_index(drop=True)",
         "y = (df[TARGET] == POSITIVE).astype(int)",
         "",
-        "# Gaps are filled with the values LogitLab chose (section 02's decision log).",
     ]
+    if profile.cap:
+        lines.append("# You chose to cap unusual values at the 1.5 x IQR fences (section 02's decision log).")
+        for column, (low, high) in profile.cap.items():
+            lines.append(f'df["{column}"] = df["{column}"].clip({low!r}, {high!r})')
+        lines.append("")
+    lines.append("# Gaps are filled with the values LogitLab chose (section 02's decision log).")
 
     for rule in imputer.rules:
         if not data[rule.column].isna().any():
@@ -66,7 +75,11 @@ def script_block(raw: pd.DataFrame, prepared, dataset_name: str, csv_name: str) 
                 f"# '{rule.column}' is 0 wherever '{rule.group_column}' is 0; its other gaps get the median among positive values.",
                 f'df.loc[df["{rule.column}"].isna() & (df["{rule.group_column}"] == 0), "{rule.column}"] = 0',
             ]
-        lines.append(f'df["{rule.column}"] = df["{rule.column}"].fillna({_value(rule.fill_value)})  # {rule.method}')
+        if rule.method == "missing":
+            # A text level cannot sit in a numeric column, so the column is widened to text first.
+            lines.append(f'df["{rule.column}"] = df["{rule.column}"].astype(object).fillna({_value(rule.fill_value)})  # a "Missing" level')
+        else:
+            lines.append(f'df["{rule.column}"] = df["{rule.column}"].fillna({_value(rule.fill_value)})  # {rule.method}')
 
     lines += [
         "",

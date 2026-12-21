@@ -8,21 +8,37 @@ import numpy as np
 import pandas as pd
 
 from . import config
+from .options import MISSING_LEVEL
 from .profile import Profile, level_text
 
 # What a user could choose instead of each automatic fill. The decision log shows it as
 # "Alternative considered: …", so each one is a short phrase that reads after the colon.
-FILL_ALTERNATIVE = {"median": "the mean", "mean": "the median", "mode": "a 'Missing' level"}
+FILL_ALTERNATIVE = {
+    "median": "the mean",
+    "mean": "the median",
+    "mode": "a 'Missing' level",
+    "missing": "the most common value",
+}
+
+# How each method reads in a sentence such as "Filled 5 missing values with the median."
+FILL_PHRASE = {"median": "the median", "mean": "the mean", "mode": "the mode", "missing": "a 'Missing' level"}
 
 
 @dataclass
 class ColumnRule:
     column: str
-    method: str  # "median" | "mean" | "mode"
+    method: str  # "median" | "mean" | "mode" | "missing"
     fill_value: float | str | int
     overall_value: float | str | int  # what a plain fill would have used
     skewness: float | None
     group_column: str | None = None  # indicator that decides between 0 and fill_value
+
+
+def outlier_fences(values: pd.Series) -> tuple[float, float]:
+    """The IQR fences: values outside them are flagged, or capped if the visitor chose that."""
+    q1, q3 = values.quantile(0.25), values.quantile(0.75)
+    spread = q3 - q1
+    return float(q1 - config.IQR_FENCE * spread), float(q3 + config.IQR_FENCE * spread)
 
 
 class Imputer:
@@ -36,15 +52,28 @@ class Imputer:
         self.rules = rules
 
     @classmethod
-    def fit(cls, df: pd.DataFrame, profile: Profile) -> "Imputer":
+    def fit(cls, df: pd.DataFrame, profile: Profile, automatic: bool = False) -> "Imputer":
+        """Learns the rules. `automatic=True` ignores the visitor's choices, to show what would have been done."""
+        chosen = {} if automatic else profile.fill
         rules: list[ColumnRule] = []
         for col in profile.predictors():
             observed = df[col.name].dropna()
             if observed.empty:
                 continue
+            method = chosen.get(col.name)
             if col.type == "continuous":
                 skew = float(observed.skew()) if len(observed) > 2 else None
                 indicator = profile.partner_indicator(col.name)
+                if method in ("mean", "median"):
+                    centre = (lambda v: float(v.mean())) if method == "mean" else (lambda v: float(v.median()))
+                    overall = centre(observed)
+                    if indicator is not None:
+                        positive = observed[observed > 0]
+                        fill = centre(positive) if not positive.empty else overall
+                        rules.append(ColumnRule(col.name, method, fill, overall, skew, indicator))
+                    else:
+                        rules.append(ColumnRule(col.name, method, overall, overall, skew))
+                    continue
                 overall = float(observed.median() if (skew is not None and abs(skew) > config.SKEW_THRESHOLD) else observed.mean())
                 if indicator is not None:
                     positive = observed[observed > 0]
@@ -54,6 +83,8 @@ class Imputer:
                     rules.append(ColumnRule(col.name, "median", overall, overall, skew))
                 else:
                     rules.append(ColumnRule(col.name, "mean", overall, overall, skew))
+            elif method == "missing":
+                rules.append(ColumnRule(col.name, "missing", MISSING_LEVEL, MISSING_LEVEL, None))
             else:
                 mode = observed.mode().iloc[0]
                 rules.append(ColumnRule(col.name, "mode", mode, mode, None))
@@ -66,12 +97,18 @@ class Imputer:
             if rule.group_column is not None and rule.group_column in out.columns:
                 known_non = series.isna() & (out[rule.group_column] == 0)
                 series = series.mask(known_non, 0)
+            if rule.method == "missing":
+                series = series.astype(object)  # a text level cannot sit in a numeric column
             out[rule.column] = series.fillna(rule.fill_value)
         return out
 
 
 def _moments(series: pd.Series) -> dict:
     return {"mean": float(series.mean()), "median": float(series.median()), "sd": float(series.std())}
+
+
+def _number(value) -> str:
+    return f"{value:g}" if isinstance(value, (int, float, np.number)) else level_text(value)
 
 
 def _fill_text(rule: ColumnRule, profile: Profile, raw: pd.DataFrame) -> str:
@@ -98,7 +135,40 @@ def _fill_text(rule: ColumnRule, profile: Profile, raw: pd.DataFrame) -> str:
     return f"'{label}' is categorical, so the most common value ({level_text(rule.fill_value)}) is used."
 
 
-def hygiene_block(raw: pd.DataFrame, profile: Profile, imputer: Imputer, imputed: pd.DataFrame, dropped_target_rows: int, duplicates: int) -> dict:
+def _chosen_fill_text(rule: ColumnRule, automatic: ColumnRule, profile: Profile) -> str:
+    """Why a fill the visitor chose differs from the automatic one."""
+    label = profile.info(rule.column).label
+    if rule.method == "missing":
+        return (
+            f"You chose to keep missing answers in '{label}' as their own category, instead of "
+            f"filling them with the most common value ({level_text(automatic.fill_value)}). "
+            "That keeps the fact that an answer was missing, at the cost of one more term in the model."
+        )
+    text = (
+        f"You chose {FILL_PHRASE[rule.method]} ({_number(rule.fill_value)}) instead of the automatic "
+        f"{FILL_PHRASE[automatic.method]} ({_number(automatic.fill_value)})."
+    )
+    if rule.group_column is not None:
+        indicator = profile.info(rule.group_column).label
+        text += f" Rows where '{indicator}' is 0 still get 0, because that is already known."
+    return text
+
+
+def hygiene_block(
+    raw: pd.DataFrame,
+    profile: Profile,
+    imputer: Imputer,
+    imputed: pd.DataFrame,
+    dropped_target_rows: int,
+    duplicates: int,
+    *,
+    read_rows: int | None = None,
+    removed_duplicates: int = 0,
+    uncapped: pd.DataFrame | None = None,
+    automatic_imputer: Imputer | None = None,
+    automatic_target: str | None = None,
+    event_changed: bool = False,
+) -> dict:
     rows = len(raw)
     predictors = [c.name for c in profile.predictors()]
 
@@ -111,14 +181,24 @@ def hygiene_block(raw: pd.DataFrame, profile: Profile, imputer: Imputer, imputed
     ]
     rows_with_missing = int(raw[predictors].isna().any(axis=1).sum())
 
-    # Imputations (only for columns that actually had gaps)
+    # Imputations (only for columns that actually had gaps). A rule differs from the automatic one
+    # only when the visitor chose something else.
     rule_by_column = {r.column: r for r in imputer.rules}
+    automatic_by_column = {r.column: r for r in (automatic_imputer or imputer).rules}
+    chosen_columns = {
+        name for name, rule in rule_by_column.items() if rule.method != automatic_by_column[name].method
+    }
     imputations = []
     for item in missingness:
         rule = rule_by_column[item["column"]]
-        is_numeric = rule.method != "mode"
+        is_numeric = rule.method in ("mean", "median")
         before = _moments(raw[item["column"]].dropna()) if is_numeric else None
         after = _moments(imputed[item["column"]]) if is_numeric else None
+        reason = (
+            _chosen_fill_text(rule, automatic_by_column[rule.column], profile)
+            if rule.column in chosen_columns
+            else _fill_text(rule, profile, raw)
+        )
         imputations.append(
             {
                 "column": item["column"],
@@ -126,31 +206,36 @@ def hygiene_block(raw: pd.DataFrame, profile: Profile, imputer: Imputer, imputed
                 "method": rule.method,
                 "skewness": rule.skewness,
                 "fillValue": rule.fill_value if is_numeric else level_text(rule.fill_value),
-                "reason": _fill_text(rule, profile, raw),
+                "reason": reason,
                 "before": before,
                 "after": after,
             }
         )
 
-    # Outlier screening: flag, never delete.
+    # Outlier screening: flag, and keep unless the visitor chose to cap. Counts come from the data as it was read.
+    counted = uncapped if uncapped is not None else raw
     flagged = []
     for col in profile.predictors():
         if col.type != "continuous":
             continue
-        values = raw[col.name].dropna()
-        q1, q3 = values.quantile(0.25), values.quantile(0.75)
-        spread = q3 - q1
-        count = int(((values < q1 - config.IQR_FENCE * spread) | (values > q3 + config.IQR_FENCE * spread)).sum())
+        values = counted[col.name].dropna()
+        low, high = outlier_fences(values)
+        count = int(((values < low) | (values > high)).sum())
         if count:
             flagged.append({"column": col.name, "label": col.label, "count": count})
     flagged.sort(key=lambda item: item["count"], reverse=True)
 
+    capped = bool(profile.cap) and bool(flagged)
     outlier_policy = {
         "method": f"{config.IQR_FENCE:g} × IQR fences",
         "flagged": flagged,
-        "action": "kept",
+        "action": "capped" if capped else "kept",
         "reason": (
-            "Extreme values were kept. A value outside the fences is unusual, not necessarily wrong, "
+            "Values outside the fences were pulled in to the nearest fence, as you chose. This limits the pull "
+            "of extreme values, but an extreme value is often a real observation, and the fences are learned "
+            "from all rows."
+            if capped
+            else "Extreme values were kept. A value outside the fences is unusual, not necessarily wrong, "
             "and in clinical data the extremes are often the high-risk cases a model should learn from."
         ),
     }
@@ -170,23 +255,65 @@ def hygiene_block(raw: pd.DataFrame, profile: Profile, imputer: Imputer, imputed
             }
         )
 
-    add("ingest", f"Read {rows + dropped_target_rows:,} rows and {len(raw.columns)} columns.", "Every row is used unless the outcome is missing.")
+    read = read_rows if read_rows is not None else rows + dropped_target_rows
+    add("ingest", f"Read {read:,} rows and {len(raw.columns)} columns.", "Every row is used unless the outcome is missing.")
     if dropped_target_rows:
         add("ingest", f"Removed {dropped_target_rows} rows with a missing outcome.", "A row without an outcome cannot teach the model anything.")
-    if duplicates:
+    if removed_duplicates:
+        add(
+            "ingest",
+            f"Removed {removed_duplicates} exact duplicate rows.",
+            "You chose to remove them. Identical rows can be genuine, so the automatic choice keeps them.",
+            "keeping the duplicate rows",
+            automatic=False,
+        )
+    elif duplicates:
         add("ingest", f"Found {duplicates} exact duplicate rows and kept them.", "Identical rows can be genuine, so none are removed without your say-so.", "removing the duplicate rows")
     else:
         add("ingest", "No exact duplicate rows were found.", "Nothing needed removing.")
 
-    add("roles", f"Chose '{profile.info(profile.target).label}' as the outcome.", profile.target_reason, "a different outcome column")
+    target_label = profile.info(profile.target).label
+    if profile.target_user:
+        auto_label = profile.info(automatic_target).label if automatic_target in {c.name for c in profile.columns} else None
+        add(
+            "roles",
+            f"Chose '{target_label}' as the outcome.",
+            profile.target_reason,
+            f"the automatic choice ('{auto_label}')" if auto_label else None,
+            automatic=False,
+        )
+    else:
+        add("roles", f"Chose '{target_label}' as the outcome.", profile.target_reason, "a different outcome column")
+    if event_changed:
+        add(
+            "roles",
+            f"Counted '{profile.positive_label}' as the outcome event.",
+            f"You chose which of the two levels counts as the event. The model estimates the odds of "
+            f"'{profile.positive_label}' against '{profile.negative_label}'.",
+            f"counting '{profile.negative_label}' as the event",
+            automatic=False,
+        )
     for col in profile.columns:
-        if col.role == "excluded":
+        if col.role == "excluded" and col.role_source == "user":
+            add("roles", f"Left out '{col.label}'.", "You chose to leave this column out of the model.", "including it", automatic=False)
+        elif col.role == "excluded":
             add("roles", f"Set aside '{col.label}'.", col.role_reason)
 
     for item in imputations:
         count = next(m["count"] for m in missingness if m["column"] == item["column"])
         noun = "value" if count == 1 else "values"
-        add("imputation", f"Filled {count} missing {noun} in '{item['label']}' with the {item['method']}.", item["reason"], FILL_ALTERNATIVE[item["method"]])
+        rule = rule_by_column[item["column"]]
+        if item["column"] in chosen_columns:
+            automatic_rule = automatic_by_column[item["column"]]
+            add(
+                "imputation",
+                f"Filled {count} missing {noun} in '{item['label']}' with {FILL_PHRASE[rule.method]}.",
+                item["reason"],
+                f"the automatic choice ({FILL_PHRASE[automatic_rule.method]})",
+                automatic=False,
+            )
+        else:
+            add("imputation", f"Filled {count} missing {noun} in '{item['label']}' with the {item['method']}.", item["reason"], FILL_ALTERNATIVE[item["method"]])
     add(
         "imputation",
         "For the hold-out evaluation, fill values are re-learned from the training rows only.",
@@ -195,18 +322,31 @@ def hygiene_block(raw: pd.DataFrame, profile: Profile, imputer: Imputer, imputed
 
     if flagged:
         names = ", ".join(f"{item['label']} ({item['count']})" for item in flagged)
-        add("outliers", f"Flagged unusual values but kept them: {names}.", outlier_policy["reason"], "capping the flagged values at the fences")
+        if capped:
+            add("outliers", f"Capped unusual values at the fences: {names}.", outlier_policy["reason"], "keeping the flagged values", automatic=False)
+        else:
+            add("outliers", f"Flagged unusual values but kept them: {names}.", outlier_policy["reason"], "capping the flagged values at the fences")
     else:
         add("outliers", "No unusual values were flagged.", f"No value fell outside the {config.IQR_FENCE:g} × IQR fences.")
 
     for col in profile.predictors():
         if col.type == "categorical" and col.levels:
-            add(
-                "encoding",
-                f"Coded '{col.label}' as {len(col.levels) - 1} indicator columns against level '{col.levels[0]}'.",
-                "A categorical predictor needs one indicator per level except a reference level.",
-                "a different reference level",
-            )
+            decision = f"Coded '{col.label}' as {len(col.levels) - 1} indicator columns against level '{col.levels[0]}'."
+            if col.auto_reference is not None:
+                add(
+                    "encoding",
+                    decision,
+                    f"You chose '{col.levels[0]}' as the reference level. The automatic choice was '{col.auto_reference}'.",
+                    f"the automatic reference ('{col.auto_reference}')",
+                    automatic=False,
+                )
+            else:
+                add(
+                    "encoding",
+                    decision,
+                    "A categorical predictor needs one indicator per level except a reference level.",
+                    "a different reference level",
+                )
 
     # Verdict
     worst = max((m["fraction"] for m in missingness), default=0.0)

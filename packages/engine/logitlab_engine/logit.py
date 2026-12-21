@@ -42,6 +42,13 @@ def fit_logit(X: pd.DataFrame, y: pd.Series) -> LogitFit:
         warnings.simplefilter("always")
         try:
             result = sm.Logit(y, X).fit(disp=0, maxiter=200)
+        except np.linalg.LinAlgError:
+            raise Refused(
+                "multicollinearity",
+                "The model could not be fitted",
+                "Some predictors overlap so much that the model cannot tell their effects apart. "
+                "Exclude one of the overlapping predictors and run it again.",
+            )
         except PerfectSeparationError:
             raise Refused(
                 "separation",

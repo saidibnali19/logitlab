@@ -72,7 +72,7 @@ def _pct(fraction: float) -> str:
 def _safe_fit(X: pd.DataFrame, y: pd.Series) -> LogitFit | None:
     try:
         fit = fit_logit(X, y)
-    except Refused:
+    except (Refused, np.linalg.LinAlgError):
         return None
     return None if fit.separated else fit
 
@@ -161,13 +161,16 @@ def _complete_case(X, y, terms, fit, data, profile) -> dict | None:
     keep = data[predictors].notna().all(axis=1).to_numpy()
     if keep.all():
         return None
-    cc = _safe_fit(X[keep], y[keep])
+    # A "Missing" level is all zeros once incomplete rows are removed, so it cannot be estimated here.
+    usable = [c for c in X.columns if c == "const" or X.loc[keep, c].nunique() > 1]
+    cc = _safe_fit(X.loc[keep, usable], y[keep])
     if cc is None:
         return None
 
-    primary, other = odds_ratios(fit, terms), odds_ratios(cc, terms)
+    cc_terms = [t for t in terms if t["name"] in usable]
+    primary, other = odds_ratios(fit, cc_terms), odds_ratios(cc, cc_terms)
     rows, changed = [], []
-    for t in terms:
+    for t in cc_terms:
         a, b = primary[t["name"]]["std"], other[t["name"]]["std"]
         same = (a[1] <= 1 <= a[2]) == (b[1] <= 1 <= b[2])
         if not same:
