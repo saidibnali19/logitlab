@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site";
+import { PLAN_LINE } from "@/lib/site";
 import type { DecisionLogEntry } from "@/lib/report/types";
 
 const STEP_LABEL: Record<DecisionLogEntry["step"], string> = {
@@ -38,7 +38,7 @@ export function DecisionLog({ entries }: { entries: DecisionLogEntry[] }) {
       <div className="border-line space-y-6 border-t px-5 py-5">
         <p className="text-ink-muted text-sm">
           Nothing here was decided silently. Where a different choice was
-          possible, the alternative is listed. {SITE.v2Line}
+          possible, the alternative is listed. {PLAN_LINE}
         </p>
 
         {groups.map((group, index) => (

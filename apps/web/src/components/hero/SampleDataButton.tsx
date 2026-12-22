@@ -9,6 +9,7 @@ import { REFUSED_SAMPLE_URL } from "@/lib/report/load";
 export function SampleDataButton() {
   const { state, loadSample } = useReport();
   const busy = state.status === "loading";
+  const loadingSample = busy && state.origin === "sample";
 
   return (
     <div className="flex flex-col items-center gap-4">
@@ -18,15 +19,15 @@ export function SampleDataButton() {
         type="button"
         onClick={() => void loadSample()}
         disabled={busy}
-        aria-busy={busy}
+        aria-busy={loadingSample}
         className="btn btn-primary btn-lg w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-80"
       >
-        {busy ? (
+        {loadingSample ? (
           <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />
         ) : (
           <Database className="size-5" aria-hidden="true" />
         )}
-        {busy ? "Loading the sample…" : "Try with Framingham data"}
+        {loadingSample ? "Loading the sample…" : "Try with Framingham data"}
         <ArrowRight className="size-5" aria-hidden="true" />
       </button>
 
@@ -36,7 +37,7 @@ export function SampleDataButton() {
       </p>
 
       {/* A failed load must say so; the button above stays usable to try again. */}
-      {state.status === "error" ? (
+      {state.status === "error" && state.origin === "sample" ? (
         <p role="alert" className="verdict-card verdict-refuse w-full text-sm">
           {state.error.message}
         </p>

@@ -3,6 +3,9 @@ import { readResult, type LoadOutcome } from "./load";
 /** Where the analysis service lives. Unset in version 1, so nothing here can run by accident. */
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
+/** True once a service is configured. Until then the site is exactly version 1. */
+export const API_ENABLED = API_URL !== "";
+
 /** What a visitor can change. The engine's own `Options` JSON; the page never invents a choice. */
 export type AnalysisChoices = {
   target?: string;

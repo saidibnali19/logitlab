@@ -27,11 +27,14 @@ const MIN_LOADING_MS = 600;
 
 export type ReportError = LoadError;
 
+/** Where a load came from, so the card the visitor used is the one that shows its progress or failure. */
+export type Origin = "sample" | "upload";
+
 export type ReportState =
   | { status: "empty" }
-  | { status: "loading" }
+  | { status: "loading"; origin: Origin }
   | { status: "ready"; result: AnalysisResult }
-  | { status: "error"; error: ReportError };
+  | { status: "error"; error: ReportError; origin: Origin };
 
 type ReportContextValue = {
   state: ReportState;
@@ -50,30 +53,33 @@ export function ReportProvider({ children }: { children: ReactNode }) {
   // Each request gets a number, so a slow one can never overwrite a newer choice.
   const latest = useRef(0);
 
-  const run = useCallback(async (load: () => Promise<LoadOutcome>) => {
-    const id = ++latest.current;
-    setState({ status: "loading" });
+  const run = useCallback(
+    async (load: () => Promise<LoadOutcome>, origin: Origin) => {
+      const id = ++latest.current;
+      setState({ status: "loading", origin });
 
-    const started = performance.now();
-    const outcome = await load();
-    const remaining = MIN_LOADING_MS - (performance.now() - started);
-    if (remaining > 0)
-      await new Promise((resolve) => setTimeout(resolve, remaining));
+      const started = performance.now();
+      const outcome = await load();
+      const remaining = MIN_LOADING_MS - (performance.now() - started);
+      if (remaining > 0)
+        await new Promise((resolve) => setTimeout(resolve, remaining));
 
-    if (id !== latest.current) return;
-    setState(
-      outcome.ok
-        ? { status: "ready", result: outcome.result }
-        : { status: "error", error: outcome.error },
-    );
-  }, []);
+      if (id !== latest.current) return;
+      setState(
+        outcome.ok
+          ? { status: "ready", result: outcome.result }
+          : { status: "error", error: outcome.error, origin },
+      );
+    },
+    [],
+  );
 
   const loadSample = useCallback(
-    (url?: string) => run(() => loadSampleResult(url)),
+    (url?: string) => run(() => loadSampleResult(url), "sample"),
     [run],
   );
   const runAnalysis = useCallback(
-    (request: AnalysisRequest) => run(() => analyse(request)),
+    (request: AnalysisRequest) => run(() => analyse(request), "upload"),
     [run],
   );
 
