@@ -35,6 +35,7 @@ HISTOGRAM_BINS = 20
 
 
 # Model and sensitivity
+FIT_SPREAD_RANGE = (1e-3, 1e4)  # a column whose standard deviation is outside this is fitted on a friendlier scale
 CONFIDENCE_Z = 1.959964  # 95% interval
 SENSITIVITY_BT_P = 0.10  # predictors with a raw Box-Tidwell p below this get a spline comparison
 SPLINE_KNOT_QUANTILES = (0.05, 0.35, 0.65, 0.95)  # four knots give a 3-df natural spline

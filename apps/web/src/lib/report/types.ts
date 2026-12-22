@@ -203,6 +203,7 @@ export type AssumptionCheck = {
   id:
     | "binary-outcome"
     | "independence"
+    | "predictors"
     | "sample-size"
     | "multicollinearity"
     | "linearity"

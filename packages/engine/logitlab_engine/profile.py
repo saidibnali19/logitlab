@@ -79,6 +79,14 @@ def choose_target(
         return pick, reason
     if df.columns[-1] in binary:
         return df.columns[-1], "The last column has exactly two values, where outcomes usually sit."
+    if len(binary) == 1:
+        return binary[0], "It is the only column with exactly two values."
+    if len(binary) > 1:
+        listed = ", ".join(f"'{c}'" for c in binary[:8]) + (f" and {len(binary) - 8} more" if len(binary) > 8 else "")
+        raise ValueError(
+            f"Several columns have exactly two values ({listed}), and none is named like an outcome or sits last, "
+            "so LogitLab cannot tell which one to explain. Choose the outcome column."
+        )
     raise ValueError(
         "No column with exactly two distinct values was found, so there is no binary "
         "outcome to model. Binary logistic regression needs a yes/no style target."

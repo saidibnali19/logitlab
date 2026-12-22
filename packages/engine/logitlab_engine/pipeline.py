@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 
+import numpy as np
 import pandas as pd
 
 from . import config
@@ -50,11 +51,30 @@ def _sorted_values(series: pd.Series) -> list:
     return sorted(series.dropna().unique(), key=lambda v: (str(type(v)), v))
 
 
+def check_columns(df: pd.DataFrame) -> None:
+    """Refuses a file whose columns would quietly break the model, with a message that says what to change."""
+    if "const" in df.columns:
+        raise ValueError(
+            "A column is named 'const', which the model reserves for its intercept. Rename that column and try again."
+        )
+    if df.columns.duplicated().any():
+        names = ", ".join(f"'{c}'" for c in df.columns[df.columns.duplicated()].unique()[:5])
+        raise ValueError(f"Some column names appear more than once ({names}). Give each column its own name.")
+    numeric = df.select_dtypes(include="number")
+    infinite = [c for c in numeric.columns if np.isinf(numeric[c].to_numpy(dtype=float, na_value=np.nan)).any()]
+    if infinite:
+        names = ", ".join(f"'{c}'" for c in infinite[:5])
+        raise ValueError(
+            f"{names} contain infinite values (inf or -inf). Replace them with blanks or real numbers and try again."
+        )
+
+
 def prepare(
     df: pd.DataFrame, options: Options | None = None, meta: DatasetMeta | None = None
 ) -> tuple[Prepared, int, int]:
     options = options or Options()
     meta = meta or DatasetMeta()
+    check_columns(df)
     declared = (meta.target, meta.target_reason) if meta.target else None
     read_rows = len(df)
     duplicates = int(df.duplicated().sum())

@@ -10,6 +10,8 @@ import pandas as pd
 import statsmodels.api as sm
 from statsmodels.tools.sm_exceptions import PerfectSeparationError
 
+from . import config
+
 
 class Refused(Exception):
     """Raised when an honest analysis is impossible. The message teaches why."""
@@ -36,12 +38,23 @@ class LogitFit:
     result: object  # the underlying statsmodels result
 
 
+def _awkward_scale(X: pd.DataFrame) -> pd.Series:
+    """A divisor for each column whose spread is so large or small that the optimiser struggles, else 1."""
+    spread = X.std(ddof=0)
+    awkward = (spread > 0) & ((spread < config.FIT_SPREAD_RANGE[0]) | (spread > config.FIT_SPREAD_RANGE[1]))
+    return spread.where(awkward, 1.0)
+
+
 def fit_logit(X: pd.DataFrame, y: pd.Series) -> LogitFit:
     separated = False
+    # A column in tiny or huge units is fitted on a friendlier scale and mapped back, so units never decide
+    # whether the model converges. Ordinary columns are left alone, so ordinary results do not change.
+    divisor = _awkward_scale(X)
+    X_fit = X / divisor if (divisor != 1.0).any() else X
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         try:
-            result = sm.Logit(y, X).fit(disp=0, maxiter=200)
+            result = sm.Logit(y, X_fit).fit(disp=0, maxiter=200)
         except np.linalg.LinAlgError:
             raise Refused(
                 "multicollinearity",
@@ -62,16 +75,23 @@ def fit_logit(X: pd.DataFrame, y: pd.Series) -> LogitFit:
         if "perfectseparation" in text or "perfect separation" in text:
             separated = True
 
-    params = result.params
+    params, se, pvalues, cov = result.params, result.bse, result.pvalues, result.cov_params()
+    if (divisor != 1.0).any():
+        params, se = params / divisor, se / divisor
+        cov = cov / np.outer(divisor, divisor)
     converged = bool(result.mle_retvals.get("converged", True))
-    if not converged or float(np.abs(params).max()) > 25:
+    # A huge coefficient means separation only when it is huge per standard deviation: a column measured in
+    # tiny units has a huge coefficient for the same real effect.
+    spread = X.std(ddof=0).replace(0, 1.0)
+    spread["const"] = 1.0
+    if not converged or float((params * spread).abs().max()) > 25:
         separated = True
 
     return LogitFit(
         params=params,
-        se=result.bse,
-        pvalues=result.pvalues,
-        cov=result.cov_params(),
+        se=se,
+        pvalues=pvalues,
+        cov=cov,
         llf=float(result.llf),
         aic=float(result.aic),
         fitted=np.asarray(result.predict()),

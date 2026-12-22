@@ -178,7 +178,7 @@ def build_assumptions(X: pd.DataFrame, y: pd.Series, terms: list[dict], imputed:
     n, n_terms = len(y), len(terms)
     events = int(y.sum())
     smaller = min(events, n - events)
-    epv_value = smaller / n_terms
+    epv_value = smaller / max(n_terms, 1)
     label_of = {t["name"]: t["label"] for t in terms}
 
     checks: list[dict] = []
@@ -237,6 +237,18 @@ def build_assumptions(X: pd.DataFrame, y: pd.Series, terms: list[dict], imputed:
             "measurements. A CSV cannot prove it, so it is stated here rather than silently assumed.",
         )
     )
+
+    # 2b. Something to model: every other column may have been set aside as an ID, a constant or free text.
+    if n_terms == 0:
+        refusal = Refused(
+            "predictors",
+            "No usable predictors",
+            "Every column other than the outcome was set aside (an ID, a constant, free text or a column that "
+            "would leak the outcome), so there is nothing to explain the outcome with. Add at least one "
+            "measurement or category, or put back a column you left out.",
+        )
+        checks.append(_check("predictors", "Usable predictors", "refuse", refusal.title + ".", "refused", refusal.message))
+        return finish(refusal)
 
     # 3. Sample size (events per term)
     if epv_value < config.REFUSE_EPV:
