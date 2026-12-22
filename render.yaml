@@ -1,0 +1,21 @@
+# Render blueprint for the analysis service (apps/api). It runs the engine, which is why it needs
+# Python and a few hundred MB of memory: the free plan's 512 MB fits the largest accepted upload.
+services:
+  - type: web
+    name: logitlab-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r apps/api/requirements.txt
+    # No access log: the request line is harmless, but there is nothing to gain by keeping any.
+    startCommand: cd packages/engine && uvicorn main:app --app-dir ../../apps/api --host 0.0.0.0 --port $PORT --no-access-log
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      # One analysis at a time, so two visitors cannot run the host out of memory together.
+      - key: LOGITLAB_MAX_CONCURRENT
+        value: "1"
+      # Browsers may call the service only from these pages. Add a preview URL here if you need one.
+      - key: LOGITLAB_ORIGINS
+        value: https://logitlab.vercel.app
