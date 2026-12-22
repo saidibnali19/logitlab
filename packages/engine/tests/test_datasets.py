@@ -65,6 +65,10 @@ class AgeCurveOnTheSurvey(unittest.TestCase):
         cls.result = json.loads(json.dumps(clean(result)))
         cls.straight = survey_result()
 
+    def test_it_matches_the_committed_curve_preview(self):
+        committed = json.loads((SAMPLES / "contraceptives-curve.result.json").read_text(encoding="utf-8"))
+        self.assertEqual(self.result, committed)
+
     def test_the_curve_peaks_in_the_prime_childbearing_years(self):
         curve = self.result["model"]["curves"][0]
         self.assertTrue(25 <= curve["highest"]["x"] <= 35)

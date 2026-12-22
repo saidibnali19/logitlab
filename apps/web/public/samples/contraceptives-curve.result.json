@@ -1,0 +1,5518 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "datasetName": "Kenya contraceptive use survey",
+    "source": "sample",
+    "rows": 5621,
+    "columns": 5,
+    "events": 3568,
+    "prevalence": 0.6347624977761964,
+    "status": "complete",
+    "refusal": null,
+    "notes": [
+      "1 choice differs from the automatic ones, so these numbers are not the standard example's. The decision log lists each change.",
+      "Coefficients come from an unweighted fit on the rows that were used, with no class weighting."
+    ],
+    "choicesChanged": 1
+  },
+  "dataGlance": {
+    "verdict": {
+      "level": "pass",
+      "text": "Target: current_user (63.5% positive). 4 usable predictors; nothing unusual flagged."
+    },
+    "columns": [
+      {
+        "name": "current_user",
+        "label": "Current contraceptive use",
+        "type": "binary",
+        "role": "target",
+        "roleReason": "This example is built to explain who is currently using contraception.",
+        "roleSource": "auto",
+        "missing": 0,
+        "distinct": 2,
+        "levels": [
+          "Not currently using contraception",
+          "Currently using contraception"
+        ]
+      },
+      {
+        "name": "age",
+        "label": "Age",
+        "type": "continuous",
+        "role": "predictor",
+        "roleReason": "A continuous measurement, used as a numeric predictor.",
+        "roleSource": "auto",
+        "missing": 0,
+        "distinct": 36,
+        "levels": null
+      },
+      {
+        "name": "school",
+        "label": "Schooling",
+        "type": "categorical",
+        "role": "predictor",
+        "roleReason": "Categorical with 6 levels; coded as 5 indicator columns against the reference level 'Primary'.",
+        "roleSource": "auto",
+        "missing": 0,
+        "distinct": 6,
+        "levels": [
+          "Primary",
+          "Secondary",
+          "College",
+          "University",
+          "Post-primary vocational",
+          "Never"
+        ]
+      },
+      {
+        "name": "marital_status",
+        "label": "Marital status",
+        "type": "categorical",
+        "role": "predictor",
+        "roleReason": "Categorical with 5 levels; coded as 4 indicator columns against the reference level 'Married'.",
+        "roleSource": "auto",
+        "missing": 2,
+        "distinct": 5,
+        "levels": [
+          "Married",
+          "Never in union",
+          "Divorced or separated",
+          "Living with partner",
+          "Widowed"
+        ]
+      },
+      {
+        "name": "urban",
+        "label": "Urban (vs rural)",
+        "type": "binary",
+        "role": "predictor",
+        "roleReason": "A two-value indicator, coded 0 and 1.",
+        "roleSource": "auto",
+        "missing": 0,
+        "distinct": 2,
+        "levels": [
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "target": {
+      "name": "current_user",
+      "reason": "This example is built to explain who is currently using contraception.",
+      "negativeLabel": "Not currently using contraception",
+      "positiveLabel": "Currently using contraception",
+      "counts": {
+        "negative": 2053,
+        "positive": 3568
+      }
+    },
+    "flags": []
+  },
+  "hygiene": {
+    "verdict": {
+      "level": "pass",
+      "text": "2 of 5,621 rows (0.0%) had at least one gap, across 1 columns. 'Marital status' had the most (0.0%). Every gap was filled by a rule chosen from the column's own distribution."
+    },
+    "rowsWithMissing": 2,
+    "completeCases": 5619,
+    "missingness": [
+      {
+        "column": "marital_status",
+        "label": "Marital status",
+        "count": 2,
+        "fraction": 0.0003558085749866572
+      }
+    ],
+    "imputations": [
+      {
+        "column": "marital_status",
+        "label": "Marital status",
+        "method": "mode",
+        "skewness": null,
+        "fillValue": "Married",
+        "reason": "'Marital status' is categorical, so the most common value (Married) is used.",
+        "before": null,
+        "after": null
+      }
+    ],
+    "outlierPolicy": {
+      "method": "1.5 × IQR fences",
+      "flagged": [],
+      "action": "kept",
+      "reason": "Extreme values were kept. A value outside the fences is unusual, not necessarily wrong, and in clinical data the extremes are often the high-risk cases a model should learn from."
+    },
+    "decisionLog": [
+      {
+        "id": "d01",
+        "step": "ingest",
+        "decision": "Read 5,621 rows and 5 columns.",
+        "reason": "Every row is used unless the outcome is missing.",
+        "automatic": true,
+        "alternative": null
+      },
+      {
+        "id": "d02",
+        "step": "ingest",
+        "decision": "Found 4,212 exact duplicate rows and kept them.",
+        "reason": "Identical rows can be genuine, so none are removed without your say-so. Here many rows match because the columns have few distinct values, so they are probably different people, not copies.",
+        "automatic": true,
+        "alternative": "removing the duplicate rows"
+      },
+      {
+        "id": "d03",
+        "step": "roles",
+        "decision": "Chose 'Current contraceptive use' as the outcome.",
+        "reason": "This example is built to explain who is currently using contraception.",
+        "automatic": true,
+        "alternative": "a different outcome column"
+      },
+      {
+        "id": "d04",
+        "step": "imputation",
+        "decision": "Filled 2 missing values in 'Marital status' with the mode.",
+        "reason": "'Marital status' is categorical, so the most common value (Married) is used.",
+        "automatic": true,
+        "alternative": "a 'Missing' level"
+      },
+      {
+        "id": "d05",
+        "step": "imputation",
+        "decision": "For the hold-out evaluation, fill values are re-learned from the training rows only.",
+        "reason": "Learning them from all rows would let information from the test rows leak into the evaluation.",
+        "automatic": true,
+        "alternative": null
+      },
+      {
+        "id": "d06",
+        "step": "outliers",
+        "decision": "No unusual values were flagged.",
+        "reason": "No value fell outside the 1.5 × IQR fences.",
+        "automatic": true,
+        "alternative": null
+      },
+      {
+        "id": "d07",
+        "step": "encoding",
+        "decision": "Coded 'Schooling' as 5 indicator columns against level 'Primary'.",
+        "reason": "A categorical predictor needs one indicator per level except a reference level.",
+        "automatic": true,
+        "alternative": "a different reference level"
+      },
+      {
+        "id": "d08",
+        "step": "encoding",
+        "decision": "Coded 'Marital status' as 4 indicator columns against level 'Married'.",
+        "reason": "A categorical predictor needs one indicator per level except a reference level.",
+        "automatic": true,
+        "alternative": "a different reference level"
+      },
+      {
+        "id": "d09",
+        "step": "model",
+        "decision": "Modelled 'Age' with a curve.",
+        "reason": "You chose a natural cubic spline instead of a straight line. It uses 3 degrees of freedom, so 'Age' has one joint test and a drawn curve in place of a single odds ratio.",
+        "automatic": false,
+        "alternative": "keeping it as a straight line"
+      }
+    ]
+  },
+  "eda": {
+    "verdict": {
+      "level": "info",
+      "text": "1 continuous and 3 categorical predictors summarised. The strongest overlap is between 'Age' and 'Urban (vs rural)' (r = -0.06)."
+    },
+    "continuous": [
+      {
+        "column": "age",
+        "label": "Age",
+        "mean": 31.28215619996442,
+        "median": 31.0,
+        "sd": 8.786884640445328,
+        "min": 15.0,
+        "max": 50.0,
+        "skewness": 0.20507829945530764
+      }
+    ],
+    "categorical": [
+      {
+        "column": "school",
+        "label": "Schooling",
+        "levels": [
+          {
+            "level": "Primary",
+            "label": "Primary",
+            "n": 2449,
+            "fraction": 0.4356876000711617
+          },
+          {
+            "level": "Secondary",
+            "label": "Secondary",
+            "n": 1959,
+            "fraction": 0.3485144991994307
+          },
+          {
+            "level": "College",
+            "label": "College",
+            "n": 768,
+            "fraction": 0.13663049279487635
+          },
+          {
+            "level": "University",
+            "label": "University",
+            "n": 215,
+            "fraction": 0.038249421811065644
+          },
+          {
+            "level": "Post-primary vocational",
+            "label": "Post-primary vocational",
+            "n": 117,
+            "fraction": 0.020814801636719445
+          },
+          {
+            "level": "Never",
+            "label": "Never",
+            "n": 113,
+            "fraction": 0.02010318448674613
+          }
+        ]
+      },
+      {
+        "column": "marital_status",
+        "label": "Marital status",
+        "levels": [
+          {
+            "level": "Married",
+            "label": "Married",
+            "n": 3422,
+            "fraction": 0.6087884718021704
+          },
+          {
+            "level": "Never in union",
+            "label": "Never in union",
+            "n": 1188,
+            "fraction": 0.21135029354207435
+          },
+          {
+            "level": "Divorced or separated",
+            "label": "Divorced or separated",
+            "n": 481,
+            "fraction": 0.08557196228429105
+          },
+          {
+            "level": "Living with partner",
+            "label": "Living with partner",
+            "n": 334,
+            "fraction": 0.05942003202277175
+          },
+          {
+            "level": "Widowed",
+            "label": "Widowed",
+            "n": 196,
+            "fraction": 0.034869240348692404
+          }
+        ]
+      },
+      {
+        "column": "urban",
+        "label": "Urban (vs rural)",
+        "levels": [
+          {
+            "level": "0",
+            "label": "No",
+            "n": 3467,
+            "fraction": 0.6167941647393702
+          },
+          {
+            "level": "1",
+            "label": "Yes",
+            "n": 2154,
+            "fraction": 0.3832058352606298
+          }
+        ]
+      }
+    ],
+    "histograms": [
+      {
+        "column": "age",
+        "label": "Age",
+        "edges": [
+          15.0,
+          16.75,
+          18.5,
+          20.25,
+          22.0,
+          23.75,
+          25.5,
+          27.25,
+          29.0,
+          30.75,
+          32.5,
+          34.25,
+          36.0,
+          37.75,
+          39.5,
+          41.25,
+          43.0,
+          44.75,
+          46.5,
+          48.25,
+          50.0
+        ],
+        "negative": [
+          0.04384,
+          0.07891,
+          0.09255,
+          0.03897,
+          0.06819,
+          0.06965,
+          0.05504,
+          0.02289,
+          0.05358,
+          0.05163,
+          0.05309,
+          0.0263,
+          0.03945,
+          0.0453,
+          0.05796,
+          0.02192,
+          0.04725,
+          0.05943,
+          0.05748,
+          0.01656
+        ],
+        "positive": [
+          0.00168,
+          0.01513,
+          0.04905,
+          0.03419,
+          0.07595,
+          0.08296,
+          0.08772,
+          0.03756,
+          0.09501,
+          0.08828,
+          0.07848,
+          0.04484,
+          0.06306,
+          0.05269,
+          0.05717,
+          0.02298,
+          0.03812,
+          0.04316,
+          0.02466,
+          0.00729
+        ]
+      }
+    ],
+    "outcomeRates": [
+      {
+        "column": "school",
+        "label": "Schooling",
+        "levels": [
+          {
+            "level": "Primary",
+            "label": "Primary",
+            "n": 2449,
+            "rate": 0.685177623519804
+          },
+          {
+            "level": "Secondary",
+            "label": "Secondary",
+            "n": 1959,
+            "rate": 0.6023481368044921
+          },
+          {
+            "level": "College",
+            "label": "College",
+            "n": 768,
+            "rate": 0.6080729166666666
+          },
+          {
+            "level": "University",
+            "label": "University",
+            "n": 215,
+            "rate": 0.5534883720930233
+          },
+          {
+            "level": "Post-primary vocational",
+            "label": "Post-primary vocational",
+            "n": 117,
+            "rate": 0.6410256410256411
+          },
+          {
+            "level": "Never",
+            "label": "Never",
+            "n": 113,
+            "rate": 0.4336283185840708
+          }
+        ]
+      },
+      {
+        "column": "marital_status",
+        "label": "Marital status",
+        "levels": [
+          {
+            "level": "Married",
+            "label": "Married",
+            "n": 3422,
+            "rate": 0.7548217416715371
+          },
+          {
+            "level": "Never in union",
+            "label": "Never in union",
+            "n": 1188,
+            "rate": 0.3543771043771044
+          },
+          {
+            "level": "Divorced or separated",
+            "label": "Divorced or separated",
+            "n": 481,
+            "rate": 0.47401247401247404
+          },
+          {
+            "level": "Living with partner",
+            "label": "Living with partner",
+            "n": 334,
+            "rate": 0.7604790419161677
+          },
+          {
+            "level": "Widowed",
+            "label": "Widowed",
+            "n": 196,
+            "rate": 0.41836734693877553
+          }
+        ]
+      },
+      {
+        "column": "urban",
+        "label": "Urban (vs rural)",
+        "levels": [
+          {
+            "level": "0",
+            "label": "No",
+            "n": 3467,
+            "rate": 0.6385924430343236
+          },
+          {
+            "level": "1",
+            "label": "Yes",
+            "n": 2154,
+            "rate": 0.6285979572887651
+          }
+        ]
+      }
+    ],
+    "correlation": {
+      "columns": [
+        "age",
+        "urban"
+      ],
+      "labels": [
+        "Age",
+        "Urban (vs rural)"
+      ],
+      "matrix": [
+        [
+          1.0,
+          -0.0558
+        ],
+        [
+          -0.0558,
+          1.0
+        ]
+      ]
+    }
+  },
+  "assumptions": {
+    "verdict": {
+      "level": "pass",
+      "text": "6 checks passed, 1 assumed rather than tested. No predictor was removed."
+    },
+    "checks": [
+      {
+        "id": "binary-outcome",
+        "title": "Binary outcome",
+        "verdict": {
+          "level": "pass",
+          "text": "The outcome has exactly two values."
+        },
+        "action": "kept",
+        "detail": "'current_user' takes exactly two values: Not currently using contraception and Currently using contraception.",
+        "remedies": []
+      },
+      {
+        "id": "independence",
+        "title": "Independent observations",
+        "verdict": {
+          "level": "info",
+          "text": "Assumed, not tested."
+        },
+        "action": "kept",
+        "detail": "This depends on how the data were collected: one row per person, with no repeated measurements. A CSV cannot prove it, so it is stated here rather than silently assumed.",
+        "remedies": []
+      },
+      {
+        "id": "sample-size",
+        "title": "Sample size",
+        "verdict": {
+          "level": "pass",
+          "text": "157.9 events per term."
+        },
+        "action": "kept",
+        "detail": "2053 events across 13 model terms gives 157.9 per term; at least 10 is the usual guideline.",
+        "remedies": []
+      },
+      {
+        "id": "separation",
+        "title": "Separation",
+        "verdict": {
+          "level": "pass",
+          "text": "The model converged normally."
+        },
+        "action": "kept",
+        "detail": "No predictor separates the outcome perfectly.",
+        "remedies": []
+      },
+      {
+        "id": "multicollinearity",
+        "title": "Multicollinearity",
+        "verdict": {
+          "level": "pass",
+          "text": "Highest VIF is 1.79 (limit 5)."
+        },
+        "action": "kept",
+        "detail": "'Marital status: Never in union vs Married' has the highest variance inflation factor, 1.79.",
+        "remedies": []
+      },
+      {
+        "id": "linearity",
+        "title": "Linearity in the logit",
+        "verdict": {
+          "level": "pass",
+          "text": "Age is modelled with a curve, so no straight line is assumed."
+        },
+        "action": "remedy-applied",
+        "detail": "Each continuous predictor was tested with a Box-Tidwell term. The threshold is 0.05 divided by the 0 tests, which is 0.0500. Age was modelled with a curve, so no straight line is assumed for it and it was not tested.",
+        "remedies": [
+          {
+            "id": "keep-linear",
+            "label": "Keep it linear and flag the caveat",
+            "description": "The odds ratio is read as an average slope. This is the current model.",
+            "applied": false
+          },
+          {
+            "id": "spline",
+            "label": "Model it with a spline",
+            "description": "A flexible curve; compared with the linear fit under 'Does it matter?'.",
+            "applied": true
+          },
+          {
+            "id": "log",
+            "label": "Log-transform it",
+            "description": "Often fixes right-skewed measures, but changes what an odds ratio means.",
+            "applied": false
+          }
+        ]
+      },
+      {
+        "id": "influence",
+        "title": "Influential observations",
+        "verdict": {
+          "level": "pass",
+          "text": "No row is highly influential (largest Cook's distance 0.003)."
+        },
+        "action": "kept",
+        "detail": "224 of 5,621 rows exceed the common 4/n guideline (0.00071), which is expected in a large sample. The largest Cook's distance is 0.003; values above 1 would be a concern. No row was removed.",
+        "remedies": []
+      }
+    ],
+    "epv": {
+      "events": 2053,
+      "terms": 13,
+      "value": 157.92307692307693,
+      "minimum": 10,
+      "refuseBelow": 5
+    },
+    "vif": [
+      {
+        "term": "age[curve 1]",
+        "label": "Age (curve, part 1 of 3)",
+        "value": 1.4126252246430515
+      },
+      {
+        "term": "age[curve 2]",
+        "label": "Age (curve, part 2 of 3)",
+        "value": 1.1850580684631673
+      },
+      {
+        "term": "age[curve 3]",
+        "label": "Age (curve, part 3 of 3)",
+        "value": 1.1293602419008637
+      },
+      {
+        "term": "school[Secondary]",
+        "label": "Schooling: Secondary vs Primary",
+        "value": 1.3476428426561675
+      },
+      {
+        "term": "school[College]",
+        "label": "Schooling: College vs Primary",
+        "value": 1.2418209044880097
+      },
+      {
+        "term": "school[University]",
+        "label": "Schooling: University vs Primary",
+        "value": 1.1159474734399673
+      },
+      {
+        "term": "school[Post-primary vocational]",
+        "label": "Schooling: Post-primary vocational vs Primary",
+        "value": 1.0303903859231438
+      },
+      {
+        "term": "school[Never]",
+        "label": "Schooling: Never vs Primary",
+        "value": 1.0283461484898948
+      },
+      {
+        "term": "marital_status[Never in union]",
+        "label": "Marital status: Never in union vs Married",
+        "value": 1.7931148745223682
+      },
+      {
+        "term": "marital_status[Divorced or separated]",
+        "label": "Marital status: Divorced or separated vs Married",
+        "value": 1.0547241962201739
+      },
+      {
+        "term": "marital_status[Living with partner]",
+        "label": "Marital status: Living with partner vs Married",
+        "value": 1.0439766281520322
+      },
+      {
+        "term": "marital_status[Widowed]",
+        "label": "Marital status: Widowed vs Married",
+        "value": 1.066128051694469
+      },
+      {
+        "term": "urban",
+        "label": "Urban (vs rural)",
+        "value": 1.0666157656724347
+      }
+    ],
+    "vifLimit": 5.0,
+    "boxTidwell": [],
+    "boxTidwellThreshold": 0.05,
+    "influence": {
+      "threshold": 0.0007116171499733144,
+      "limit": 1.0,
+      "count": 224,
+      "maxCooksD": 0.0033007821711832134,
+      "flagged": [
+        {
+          "row": 4207,
+          "cooksD": 0.0033007821711832134
+        },
+        {
+          "row": 117,
+          "cooksD": 0.003100336248932938
+        },
+        {
+          "row": 5316,
+          "cooksD": 0.0028815512121273764
+        },
+        {
+          "row": 2314,
+          "cooksD": 0.002863076388323078
+        },
+        {
+          "row": 3191,
+          "cooksD": 0.002595329060892867
+        }
+      ]
+    },
+    "groupTests": []
+  },
+  "model": {
+    "verdict": {
+      "level": "info",
+      "text": "6 of 11 terms show clear evidence of an association with the outcome; 5 do not. A term with no clear evidence stays in the model."
+    },
+    "description": "Unweighted logistic regression on all 5,621 rows",
+    "intercept": 1.180828089365404,
+    "terms": [
+      {
+        "name": "age[curve 1]",
+        "column": "age",
+        "label": "Age (curve, part 1 of 3)",
+        "kind": "spline",
+        "reference": null,
+        "unit": null,
+        "perUnit": null,
+        "perSd": null,
+        "mean": null,
+        "sd": null
+      },
+      {
+        "name": "age[curve 2]",
+        "column": "age",
+        "label": "Age (curve, part 2 of 3)",
+        "kind": "spline",
+        "reference": null,
+        "unit": null,
+        "perUnit": null,
+        "perSd": null,
+        "mean": null,
+        "sd": null
+      },
+      {
+        "name": "age[curve 3]",
+        "column": "age",
+        "label": "Age (curve, part 3 of 3)",
+        "kind": "spline",
+        "reference": null,
+        "unit": null,
+        "perUnit": null,
+        "perSd": null,
+        "mean": null,
+        "sd": null
+      },
+      {
+        "name": "school[Secondary]",
+        "column": "school",
+        "label": "Schooling: Secondary vs Primary",
+        "kind": "level",
+        "reference": "Primary",
+        "unit": null,
+        "perUnit": null,
+        "perSd": null,
+        "mean": null,
+        "sd": null
+      },
+      {
+        "name": "school[College]",
+        "column": "school",
+        "label": "Schooling: College vs Primary",
+        "kind": "level",
+        "reference": "Primary",
+        "unit": null,
+        "perUnit": null,
+        "perSd": null,
+        "mean": null,
+        "sd": null
+      },
+      {
+        "name": "school[University]",
+        "column": "school",
+        "label": "Schooling: University vs Primary",
+        "kind": "level",
+        "reference": "Primary",
+        "unit": null,
+        "perUnit": null,
+        "perSd": null,
+        "mean": null,
+        "sd": null
+      },
+      {
+        "name": "school[Post-primary vocational]",
+        "column": "school",
+        "label": "Schooling: Post-primary vocational vs Primary",
+        "kind": "level",
+        "reference": "Primary",
+        "unit": null,
+        "perUnit": null,
+        "perSd": null,
+        "mean": null,
+        "sd": null
+      },
+      {
+        "name": "school[Never]",
+        "column": "school",
+        "label": "Schooling: Never vs Primary",
+        "kind": "level",
+        "reference": "Primary",
+        "unit": null,
+        "perUnit": null,
+        "perSd": null,
+        "mean": null,
+        "sd": null
+      },
+      {
+        "name": "marital_status[Never in union]",
+        "column": "marital_status",
+        "label": "Marital status: Never in union vs Married",
+        "kind": "level",
+        "reference": "Married",
+        "unit": null,
+        "perUnit": null,
+        "perSd": null,
+        "mean": null,
+        "sd": null
+      },
+      {
+        "name": "marital_status[Divorced or separated]",
+        "column": "marital_status",
+        "label": "Marital status: Divorced or separated vs Married",
+        "kind": "level",
+        "reference": "Married",
+        "unit": null,
+        "perUnit": null,
+        "perSd": null,
+        "mean": null,
+        "sd": null
+      },
+      {
+        "name": "marital_status[Living with partner]",
+        "column": "marital_status",
+        "label": "Marital status: Living with partner vs Married",
+        "kind": "level",
+        "reference": "Married",
+        "unit": null,
+        "perUnit": null,
+        "perSd": null,
+        "mean": null,
+        "sd": null
+      },
+      {
+        "name": "marital_status[Widowed]",
+        "column": "marital_status",
+        "label": "Marital status: Widowed vs Married",
+        "kind": "level",
+        "reference": "Married",
+        "unit": null,
+        "perUnit": null,
+        "perSd": null,
+        "mean": null,
+        "sd": null
+      },
+      {
+        "name": "urban",
+        "column": "urban",
+        "label": "Urban (vs rural)",
+        "kind": "binary",
+        "reference": null,
+        "unit": null,
+        "perUnit": null,
+        "perSd": null,
+        "mean": null,
+        "sd": null
+      }
+    ],
+    "coefficients": [
+      {
+        "term": "age[curve 1]",
+        "label": "Age (curve, part 1 of 3)",
+        "beta": 1.3312958780443038,
+        "se": 0.17194181936260175,
+        "z": 7.742711360037334,
+        "pValue": 9.73188040402572e-15,
+        "orRaw": 3.785946334804002,
+        "orRawLo": 2.7028211611235786,
+        "orRawHi": 5.303121736718008,
+        "orStd": 3.785946334804002,
+        "orStdLo": 2.7028211611235786,
+        "orStdHi": 5.303121736718008,
+        "significant": false,
+        "interpretation": "One of three parts of the curve for Age. Read the curve and its joint test, not this number alone."
+      },
+      {
+        "term": "age[curve 2]",
+        "label": "Age (curve, part 2 of 3)",
+        "beta": -3.0231873165666547,
+        "se": 0.48865477440376576,
+        "z": -6.186754893074379,
+        "pValue": 6.141534402694868e-10,
+        "orRaw": 0.048645921052570276,
+        "orRawLo": 0.018668212220307363,
+        "orRawHi": 0.12676230627369298,
+        "orStd": 0.048645921052570276,
+        "orStdLo": 0.018668212220307363,
+        "orStdHi": 0.12676230627369298,
+        "significant": false,
+        "interpretation": "One of three parts of the curve for Age. Read the curve and its joint test, not this number alone."
+      },
+      {
+        "term": "age[curve 3]",
+        "label": "Age (curve, part 3 of 3)",
+        "beta": 1.5379039823118321,
+        "se": 0.35299562750871677,
+        "z": 4.356722470376366,
+        "pValue": 1.3202449573812624e-05,
+        "orRaw": 4.6548234465661595,
+        "orRawLo": 2.330412429394578,
+        "orRawHi": 9.297659523868512,
+        "orStd": 4.6548234465661595,
+        "orStdLo": 2.330412429394578,
+        "orStdHi": 9.297659523868512,
+        "significant": false,
+        "interpretation": "One of three parts of the curve for Age. Read the curve and its joint test, not this number alone."
+      },
+      {
+        "term": "school[Secondary]",
+        "label": "Schooling: Secondary vs Primary",
+        "beta": -0.006649813171541119,
+        "se": 0.07491643832217408,
+        "z": -0.08876307150299856,
+        "pValue": 0.92927020647583,
+        "orRaw": 0.9933722479082943,
+        "orRawLo": 0.8577150576513791,
+        "orRawHi": 1.15048513385836,
+        "orStd": 0.9933722479082943,
+        "orStdLo": 0.8577150576513791,
+        "orStdHi": 1.15048513385836,
+        "significant": false,
+        "interpretation": "There is no clear evidence that Schooling: Secondary vs Primary is associated with Currently using contraception once the other predictors are accounted for (OR 0.99, 95% CI 0.86 to 1.15, p = 0.929). The data fit both a small increase and a small decrease, so this does not prove it has no effect."
+      },
+      {
+        "term": "school[College]",
+        "label": "Schooling: College vs Primary",
+        "beta": -0.23406184794931156,
+        "se": 0.09752362645107084,
+        "z": -2.400052750978699,
+        "pValue": 0.016392709331965516,
+        "orRaw": 0.7913128733036223,
+        "orRawLo": 0.6536360081383863,
+        "orRawHi": 0.9579889352170791,
+        "orStd": 0.7913128733036223,
+        "orStdLo": 0.6536360081383863,
+        "orStdHi": 0.9579889352170791,
+        "significant": true,
+        "interpretation": "With the other predictors held fixed, Schooling: College vs Primary goes with 21% lower odds of Currently using contraception (OR 0.79, 95% CI 0.65 to 0.96, p = 0.016)."
+      },
+      {
+        "term": "school[University]",
+        "label": "Schooling: University vs Primary",
+        "beta": -0.30783270784089817,
+        "se": 0.16151938718068284,
+        "z": -1.9058560908019213,
+        "pValue": 0.056668879246007574,
+        "orRaw": 0.7350382738638639,
+        "orRawLo": 0.5355800616692034,
+        "orRawHi": 1.0087777770533755,
+        "orStd": 0.7350382738638639,
+        "orStdLo": 0.5355800616692034,
+        "orStdHi": 1.0087777770533755,
+        "significant": false,
+        "interpretation": "There is no clear evidence that Schooling: University vs Primary is associated with Currently using contraception once the other predictors are accounted for (OR 0.74, 95% CI 0.54 to 1.01, p = 0.057). The data fit both a small increase and a small decrease, so this does not prove it has no effect."
+      },
+      {
+        "term": "school[Post-primary vocational]",
+        "label": "Schooling: Post-primary vocational vs Primary",
+        "beta": -0.2088311642975719,
+        "se": 0.21436493370221027,
+        "z": -0.9741852862356409,
+        "pValue": 0.32996454900484085,
+        "orRaw": 0.8115322396932302,
+        "orRawLo": 0.5331360056901459,
+        "orRawHi": 1.2353031290936185,
+        "orStd": 0.8115322396932302,
+        "orStdLo": 0.5331360056901459,
+        "orStdHi": 1.2353031290936185,
+        "significant": false,
+        "interpretation": "There is no clear evidence that Schooling: Post-primary vocational vs Primary is associated with Currently using contraception once the other predictors are accounted for (OR 0.81, 95% CI 0.53 to 1.24, p = 0.330). The data fit both a small increase and a small decrease, so this does not prove it has no effect."
+      },
+      {
+        "term": "school[Never]",
+        "label": "Schooling: Never vs Primary",
+        "beta": -1.1985933611896704,
+        "se": 0.20494021631659268,
+        "z": -5.8485024693156245,
+        "pValue": 4.960182797986725e-09,
+        "orRaw": 0.3016181814962534,
+        "orRawLo": 0.20184225402585326,
+        "orRawHi": 0.45071597048977863,
+        "orStd": 0.3016181814962534,
+        "orStdLo": 0.20184225402585326,
+        "orStdHi": 0.45071597048977863,
+        "significant": true,
+        "interpretation": "With the other predictors held fixed, Schooling: Never vs Primary goes with 70% lower odds of Currently using contraception (OR 0.30, 95% CI 0.20 to 0.45, p < 0.001)."
+      },
+      {
+        "term": "marital_status[Never in union]",
+        "label": "Marital status: Never in union vs Married",
+        "beta": -1.583346481449653,
+        "se": 0.09443545168566603,
+        "z": -16.766441555443766,
+        "pValue": 4.294704450394811e-63,
+        "orRaw": 0.20528695842535663,
+        "orRawLo": 0.17059950131087154,
+        "orRawHi": 0.24702730650273325,
+        "orStd": 0.20528695842535663,
+        "orStdLo": 0.17059950131087154,
+        "orStdHi": 0.24702730650273325,
+        "significant": true,
+        "interpretation": "With the other predictors held fixed, Marital status: Never in union vs Married goes with 79% lower odds of Currently using contraception (OR 0.21, 95% CI 0.17 to 0.25, p < 0.001)."
+      },
+      {
+        "term": "marital_status[Divorced or separated]",
+        "label": "Marital status: Divorced or separated vs Married",
+        "beta": -1.2916592794397186,
+        "se": 0.10287428889776506,
+        "z": -12.555705543912438,
+        "pValue": 3.698695538866528e-36,
+        "orRaw": 0.27481441066841145,
+        "orRawLo": 0.22463258159759963,
+        "orRawHi": 0.3362066169293106,
+        "orStd": 0.27481441066841145,
+        "orStdLo": 0.22463258159759963,
+        "orStdHi": 0.3362066169293106,
+        "significant": true,
+        "interpretation": "With the other predictors held fixed, Marital status: Divorced or separated vs Married goes with 73% lower odds of Currently using contraception (OR 0.27, 95% CI 0.22 to 0.34, p < 0.001)."
+      },
+      {
+        "term": "marital_status[Living with partner]",
+        "label": "Marital status: Living with partner vs Married",
+        "beta": -0.019383034040020265,
+        "se": 0.1376248851228286,
+        "z": -0.1408396019565875,
+        "pValue": 0.8879966570232906,
+        "orRaw": 0.9808036091154149,
+        "orRawLo": 0.7489201916211561,
+        "orRawHi": 1.2844836211071773,
+        "orStd": 0.9808036091154149,
+        "orStdLo": 0.7489201916211561,
+        "orStdHi": 1.2844836211071773,
+        "significant": false,
+        "interpretation": "There is no clear evidence that Marital status: Living with partner vs Married is associated with Currently using contraception once the other predictors are accounted for (OR 0.98, 95% CI 0.75 to 1.28, p = 0.888). The data fit both a small increase and a small decrease, so this does not prove it has no effect."
+      },
+      {
+        "term": "marital_status[Widowed]",
+        "label": "Marital status: Widowed vs Married",
+        "beta": -1.1362517259871026,
+        "se": 0.1570833008652441,
+        "z": -7.233434233482593,
+        "pValue": 4.709305581602664e-13,
+        "orRaw": 0.32102004061223083,
+        "orRawLo": 0.23595142045290873,
+        "orRawHi": 0.43675883059685094,
+        "orStd": 0.32102004061223083,
+        "orStdLo": 0.23595142045290873,
+        "orStdHi": 0.43675883059685094,
+        "significant": true,
+        "interpretation": "With the other predictors held fixed, Marital status: Widowed vs Married goes with 68% lower odds of Currently using contraception (OR 0.32, 95% CI 0.24 to 0.44, p < 0.001)."
+      },
+      {
+        "term": "urban",
+        "label": "Urban (vs rural)",
+        "beta": 0.03258992575187133,
+        "se": 0.06450272206579682,
+        "z": 0.5052488438957283,
+        "pValue": 0.6133840680302177,
+        "orRaw": 1.0331267936705344,
+        "orRawLo": 0.9104347125850314,
+        "orRawHi": 1.172353115545638,
+        "orStd": 1.0331267936705344,
+        "orStdLo": 0.9104347125850314,
+        "orStdHi": 1.172353115545638,
+        "significant": false,
+        "interpretation": "There is no clear evidence that Urban (vs rural) is associated with Currently using contraception once the other predictors are accounted for (OR 1.03, 95% CI 0.91 to 1.17, p = 0.613). The data fit both a small increase and a small decrease, so this does not prove it has no effect."
+      }
+    ],
+    "fit": {
+      "n": 5621,
+      "llrChi2": 957.2625226704195,
+      "llrDf": 13,
+      "llrPValue": 2.6234905558435704e-196,
+      "mcFaddenR2": 0.12972905566566562,
+      "aic": 6449.67442987668
+    },
+    "counts": {
+      "significant": 6,
+      "notSignificant": 5
+    },
+    "exclusions": [],
+    "curves": [
+      {
+        "column": "age",
+        "label": "Age (curve)",
+        "terms": [
+          "age[curve 1]",
+          "age[curve 2]",
+          "age[curve 3]"
+        ],
+        "statistic": 191.6139617165669,
+        "df": 3,
+        "pValue": 2.735013964592405e-41,
+        "significant": true,
+        "curvatureStatistic": 143.43828980946114,
+        "curvatureDf": 2,
+        "curvaturePValue": 7.124774461154543e-32,
+        "reference": 31.0,
+        "highest": {
+          "x": 28.7959,
+          "or": 1.0610645755798576
+        },
+        "lowest": {
+          "x": 49.0,
+          "or": 0.23831794264321327
+        },
+        "curve": [
+          {
+            "x": 16.0,
+            "or": 0.2775540351172991,
+            "lo": 0.20248052165722707,
+            "hi": 0.38046248488191436
+          },
+          {
+            "x": 16.6735,
+            "or": 0.3073729022066712,
+            "lo": 0.22963803542156289,
+            "hi": 0.41142183104602714
+          },
+          {
+            "x": 17.3469,
+            "or": 0.3403953430942692,
+            "lo": 0.260340706806153,
+            "hi": 0.44506673974170363
+          },
+          {
+            "x": 18.0204,
+            "or": 0.37696553045513553,
+            "lo": 0.2950064079857362,
+            "hi": 0.48169465918242876
+          },
+          {
+            "x": 18.6939,
+            "or": 0.4173977298081634,
+            "lo": 0.3340143698157782,
+            "hi": 0.5215969149623655
+          },
+          {
+            "x": 19.3673,
+            "or": 0.46174816214464026,
+            "lo": 0.37746719633208936,
+            "hi": 0.5648474021471608
+          },
+          {
+            "x": 20.0408,
+            "or": 0.5099001487923897,
+            "lo": 0.42524151772243995,
+            "hi": 0.6114129286600019
+          },
+          {
+            "x": 20.7143,
+            "or": 0.5615755509129533,
+            "lo": 0.47697747459907863,
+            "hi": 0.6611781817333564
+          },
+          {
+            "x": 21.3878,
+            "or": 0.6163005490280958,
+            "lo": 0.5320368566813184,
+            "hi": 0.7139098766607485
+          },
+          {
+            "x": 22.0612,
+            "or": 0.673374159938576,
+            "lo": 0.5894879975734445,
+            "hi": 0.7691976107053637
+          },
+          {
+            "x": 22.7347,
+            "or": 0.731843277568343,
+            "lo": 0.6481346946568813,
+            "hi": 0.8263630806024284
+          },
+          {
+            "x": 23.4082,
+            "or": 0.790488757742984,
+            "lo": 0.7065958744604098,
+            "hi": 0.8843420952538512
+          },
+          {
+            "x": 24.0816,
+            "or": 0.8478274940539742,
+            "lo": 0.7634177795205002,
+            "hi": 0.9415702371057226
+          },
+          {
+            "x": 24.7551,
+            "or": 0.9021353533886881,
+            "lo": 0.8171764781631247,
+            "hi": 0.9959270947973528
+          },
+          {
+            "x": 25.4286,
+            "or": 0.9514950575543607,
+            "lo": 0.8665327688053153,
+            "hi": 1.0447877762298223
+          },
+          {
+            "x": 26.102,
+            "or": 0.9938714573072692,
+            "lo": 0.9102367875765776,
+            "hi": 1.0851906747033928
+          },
+          {
+            "x": 26.7755,
+            "or": 1.0272140885815841,
+            "lo": 0.9471118073217833,
+            "hi": 1.1140910456646844
+          },
+          {
+            "x": 27.449,
+            "or": 1.0496765691321603,
+            "lo": 0.9761038364050867,
+            "hi": 1.128794764133888
+          },
+          {
+            "x": 28.1224,
+            "or": 1.0607623778307962,
+            "lo": 0.99688114929533,
+            "hi": 1.1287371849860257
+          },
+          {
+            "x": 28.7959,
+            "or": 1.0610645755798576,
+            "lo": 1.0096316452614915,
+            "hi": 1.1151176162459424
+          },
+          {
+            "x": 29.4694,
+            "or": 1.0515367862928233,
+            "lo": 1.0146737458870492,
+            "hi": 1.089739058893641
+          },
+          {
+            "x": 30.1429,
+            "or": 1.033389198884152,
+            "lo": 1.0124503005702137,
+            "hi": 1.0547611431089408
+          },
+          {
+            "x": 30.8163,
+            "or": 1.0079941310751594,
+            "lo": 1.0035172223206328,
+            "hi": 1.012491012294085
+          },
+          {
+            "x": 31.4898,
+            "or": 0.9767975739871573,
+            "lo": 0.9652098663358595,
+            "hi": 0.988524396429233
+          },
+          {
+            "x": 32.1633,
+            "or": 0.9412423720655685,
+            "lo": 0.9150424281638475,
+            "hi": 0.9681924856198931
+          },
+          {
+            "x": 32.8367,
+            "or": 0.9027064400324509,
+            "lo": 0.8638702936903924,
+            "hi": 0.9432885038736039
+          },
+          {
+            "x": 33.5102,
+            "or": 0.8624573565820912,
+            "lo": 0.81328527478956,
+            "hi": 0.9146024340782971
+          },
+          {
+            "x": 34.1837,
+            "or": 0.821622995026392,
+            "lo": 0.7645757175057536,
+            "hi": 0.8829267402820161
+          },
+          {
+            "x": 34.8571,
+            "or": 0.7811766431769398,
+            "lo": 0.7187372171852204,
+            "hi": 0.8490404187431027
+          },
+          {
+            "x": 35.5306,
+            "or": 0.7418821394615055,
+            "lo": 0.6764154600838526,
+            "hi": 0.8136849929239511
+          },
+          {
+            "x": 36.2041,
+            "or": 0.7039828378555191,
+            "lo": 0.6374454554702881,
+            "hi": 0.7774654784062698
+          },
+          {
+            "x": 36.8776,
+            "or": 0.6675047148660007,
+            "lo": 0.601375573846015,
+            "hi": 0.7409056232843092
+          },
+          {
+            "x": 37.551,
+            "or": 0.6324624369332557,
+            "lo": 0.5677969161692019,
+            "hi": 0.7044926147720585
+          },
+          {
+            "x": 38.2245,
+            "or": 0.5988613621231961,
+            "lo": 0.5363388494509886,
+            "hi": 0.6686722981398019
+          },
+          {
+            "x": 38.898,
+            "or": 0.566698458661903,
+            "lo": 0.5066656758442831,
+            "hi": 0.6338442850201619
+          },
+          {
+            "x": 39.5714,
+            "or": 0.535963202804798,
+            "lo": 0.4784772330133899,
+            "hi": 0.6003557430552571
+          },
+          {
+            "x": 40.2449,
+            "or": 0.5066384476506837,
+            "lo": 0.4515142064256548,
+            "hi": 0.5684926697431818
+          },
+          {
+            "x": 40.9184,
+            "or": 0.4787012560340687,
+            "lo": 0.42556772803242165,
+            "hi": 0.5384686794463347
+          },
+          {
+            "x": 41.5918,
+            "or": 0.4521236920553527,
+            "lo": 0.40049046758506135,
+            "hi": 0.5104137288220149
+          },
+          {
+            "x": 42.2653,
+            "or": 0.4268735671245172,
+            "lo": 0.3762039075553673,
+            "hi": 0.48436775549119343
+          },
+          {
+            "x": 42.9388,
+            "or": 0.40291513759108616,
+            "lo": 0.35269621320732997,
+            "hi": 0.46028452254635666
+          },
+          {
+            "x": 43.6122,
+            "or": 0.3802097521066842,
+            "lo": 0.3300086895730417,
+            "hi": 0.43804742167260574
+          },
+          {
+            "x": 44.2857,
+            "or": 0.35871644781492895,
+            "lo": 0.30821438346458235,
+            "hi": 0.41749346181226243
+          },
+          {
+            "x": 44.9592,
+            "or": 0.3383924952883352,
+            "lo": 0.28739568685776534,
+            "hi": 0.398438411235231
+          },
+          {
+            "x": 45.6327,
+            "or": 0.3191938928370963,
+            "lo": 0.26762676299379967,
+            "hi": 0.38069713239725644
+          },
+          {
+            "x": 46.3061,
+            "or": 0.3010755615743169,
+            "lo": 0.24896260859408742,
+            "hi": 0.36409681875193467
+          },
+          {
+            "x": 46.9796,
+            "or": 0.2839852698771215,
+            "lo": 0.23142109568754524,
+            "hi": 0.3484886858200192
+          },
+          {
+            "x": 47.6531,
+            "or": 0.26786509368437944,
+            "lo": 0.2149829764446266,
+            "hi": 0.3337553028670739
+          },
+          {
+            "x": 48.3265,
+            "or": 0.252659965235478,
+            "lo": 0.19961327905444812,
+            "hi": 0.31980366404070865
+          },
+          {
+            "x": 49.0,
+            "or": 0.23831794264321327,
+            "lo": 0.1852675966304334,
+            "hi": 0.30655896022113266
+          }
+        ],
+        "interpretation": "With the other predictors held fixed, the odds of Currently using contraception change with Age along a curve, not one odds ratio (joint test: χ² = 191.6, df = 3, p < 0.001). Compared with Age of 31 years, the odds are highest at 28.8 years (OR 1.06) and lowest at 49 years (OR 0.24). The curve is clearly not a straight line (p < 0.001).",
+        "basis": {
+          "knots": [
+            18.0,
+            27.0,
+            35.0,
+            46.0
+          ],
+          "mean": [
+            31.28215619996442,
+            6.432993827150259,
+            1.225025674823312
+          ],
+          "sd": [
+            8.786102993453547,
+            8.039417969068234,
+            2.002701494223826
+          ]
+        }
+      }
+    ]
+  },
+  "sensitivity": {
+    "verdict": {
+      "level": "warn",
+      "text": "1 of 2 sensitivity checks changed something. See below."
+    },
+    "linearity": [],
+    "completeCase": {
+      "primaryN": 5621,
+      "completeCaseN": 5619,
+      "verdict": {
+        "level": "pass",
+        "text": "Dropping the 2 rows with gaps (0.0%) changes no conclusion; the largest shift in any odds ratio is 0.2%. Filling the gaps is not driving the results."
+      },
+      "rows": [
+        {
+          "term": "school[Secondary]",
+          "label": "Schooling: Secondary vs Primary",
+          "orPrimary": 0.9933722479082943,
+          "orCompleteCase": 0.9956944864747816,
+          "change": 0.002337732477807023,
+          "sameSignificance": true
+        },
+        {
+          "term": "school[College]",
+          "label": "Schooling: College vs Primary",
+          "orPrimary": 0.7913128733036223,
+          "orCompleteCase": 0.7920561590151556,
+          "change": 0.0009393069879302527,
+          "sameSignificance": true
+        },
+        {
+          "term": "school[University]",
+          "label": "Schooling: University vs Primary",
+          "orPrimary": 0.7350382738638639,
+          "orCompleteCase": 0.7360602112704595,
+          "change": 0.0013903186309246413,
+          "sameSignificance": true
+        },
+        {
+          "term": "school[Post-primary vocational]",
+          "label": "Schooling: Post-primary vocational vs Primary",
+          "orPrimary": 0.8115322396932302,
+          "orCompleteCase": 0.8118254087162681,
+          "change": 0.00036125369849595706,
+          "sameSignificance": true
+        },
+        {
+          "term": "school[Never]",
+          "label": "Schooling: Never vs Primary",
+          "orPrimary": 0.3016181814962534,
+          "orCompleteCase": 0.3014791996872323,
+          "change": -0.0004607872387919583,
+          "sameSignificance": true
+        },
+        {
+          "term": "marital_status[Never in union]",
+          "label": "Marital status: Never in union vs Married",
+          "orPrimary": 0.20528695842535663,
+          "orCompleteCase": 0.20538773206534203,
+          "change": 0.0004908915829742699,
+          "sameSignificance": true
+        },
+        {
+          "term": "marital_status[Divorced or separated]",
+          "label": "Marital status: Divorced or separated vs Married",
+          "orPrimary": 0.27481441066841145,
+          "orCompleteCase": 0.27471729316729276,
+          "change": -0.0003533930439909248,
+          "sameSignificance": true
+        },
+        {
+          "term": "marital_status[Living with partner]",
+          "label": "Marital status: Living with partner vs Married",
+          "orPrimary": 0.9808036091154149,
+          "orCompleteCase": 0.9806660429882214,
+          "change": -0.00014025858583206278,
+          "sameSignificance": true
+        },
+        {
+          "term": "marital_status[Widowed]",
+          "label": "Marital status: Widowed vs Married",
+          "orPrimary": 0.32102004061223083,
+          "orCompleteCase": 0.32061602386407656,
+          "change": -0.001258540580157396,
+          "sameSignificance": true
+        },
+        {
+          "term": "urban",
+          "label": "Urban (vs rural)",
+          "orPrimary": 1.0331267936705344,
+          "orCompleteCase": 1.0312392087411335,
+          "change": -0.001827060280466253,
+          "sameSignificance": true
+        }
+      ]
+    },
+    "influence": {
+      "removed": 56,
+      "maxOrChange": 1.3347380550011942,
+      "verdict": {
+        "level": "warn",
+        "text": "Removing the 56 most influential rows moves the odds ratio for Schooling: Post-primary vocational vs Primary by 133%. That estimate rests on a few rows, so read it with caution. This is only a check: no row was removed from the model."
+      }
+    }
+  },
+  "performance": {
+    "verdict": {
+      "level": "pass",
+      "text": "Acceptable discrimination. On the unseen test rows the model scores AUC 0.74 (5-fold cross-validation 0.72, 95% CI 0.70 to 0.75). At the chosen cut-off of 0.62 it catches 75% of cases and clears 64% of non-cases."
+    },
+    "split": {
+      "trainRows": 4496,
+      "testRows": 1125,
+      "testEvents": 714,
+      "testFraction": 0.2,
+      "seed": 42
+    },
+    "auc": {
+      "test": 0.7350521717202696,
+      "cvMean": 0.7249452544984627,
+      "cvLo": 0.7004556379316017,
+      "cvHi": 0.7494348710653237,
+      "folds": 5
+    },
+    "roc": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0049,
+        "y": 0.0042
+      },
+      {
+        "x": 0.0097,
+        "y": 0.0098
+      },
+      {
+        "x": 0.0122,
+        "y": 0.0182
+      },
+      {
+        "x": 0.0195,
+        "y": 0.0308
+      },
+      {
+        "x": 0.0219,
+        "y": 0.0462
+      },
+      {
+        "x": 0.0268,
+        "y": 0.0644
+      },
+      {
+        "x": 0.0292,
+        "y": 0.0742
+      },
+      {
+        "x": 0.0341,
+        "y": 0.0882
+      },
+      {
+        "x": 0.0365,
+        "y": 0.1106
+      },
+      {
+        "x": 0.0608,
+        "y": 0.1401
+      },
+      {
+        "x": 0.0754,
+        "y": 0.1793
+      },
+      {
+        "x": 0.0803,
+        "y": 0.1947
+      },
+      {
+        "x": 0.09,
+        "y": 0.2087
+      },
+      {
+        "x": 0.0949,
+        "y": 0.2353
+      },
+      {
+        "x": 0.1071,
+        "y": 0.2661
+      },
+      {
+        "x": 0.1119,
+        "y": 0.2731
+      },
+      {
+        "x": 0.1168,
+        "y": 0.2997
+      },
+      {
+        "x": 0.1241,
+        "y": 0.3109
+      },
+      {
+        "x": 0.1314,
+        "y": 0.3207
+      },
+      {
+        "x": 0.146,
+        "y": 0.3277
+      },
+      {
+        "x": 0.1509,
+        "y": 0.3487
+      },
+      {
+        "x": 0.1582,
+        "y": 0.3655
+      },
+      {
+        "x": 0.1655,
+        "y": 0.3725
+      },
+      {
+        "x": 0.1679,
+        "y": 0.3866
+      },
+      {
+        "x": 0.1752,
+        "y": 0.4034
+      },
+      {
+        "x": 0.1849,
+        "y": 0.423
+      },
+      {
+        "x": 0.1898,
+        "y": 0.4356
+      },
+      {
+        "x": 0.1946,
+        "y": 0.4454
+      },
+      {
+        "x": 0.1995,
+        "y": 0.472
+      },
+      {
+        "x": 0.2092,
+        "y": 0.4832
+      },
+      {
+        "x": 0.2117,
+        "y": 0.4916
+      },
+      {
+        "x": 0.2165,
+        "y": 0.5056
+      },
+      {
+        "x": 0.2214,
+        "y": 0.528
+      },
+      {
+        "x": 0.236,
+        "y": 0.5364
+      },
+      {
+        "x": 0.2409,
+        "y": 0.5406
+      },
+      {
+        "x": 0.2482,
+        "y": 0.5574
+      },
+      {
+        "x": 0.2555,
+        "y": 0.5868
+      },
+      {
+        "x": 0.2603,
+        "y": 0.5938
+      },
+      {
+        "x": 0.2676,
+        "y": 0.6078
+      },
+      {
+        "x": 0.2676,
+        "y": 0.6232
+      },
+      {
+        "x": 0.2701,
+        "y": 0.6359
+      },
+      {
+        "x": 0.2798,
+        "y": 0.6583
+      },
+      {
+        "x": 0.2847,
+        "y": 0.6639
+      },
+      {
+        "x": 0.292,
+        "y": 0.6807
+      },
+      {
+        "x": 0.2968,
+        "y": 0.6947
+      },
+      {
+        "x": 0.3041,
+        "y": 0.6975
+      },
+      {
+        "x": 0.3139,
+        "y": 0.7045
+      },
+      {
+        "x": 0.3212,
+        "y": 0.7199
+      },
+      {
+        "x": 0.3382,
+        "y": 0.7311
+      },
+      {
+        "x": 0.3406,
+        "y": 0.7423
+      },
+      {
+        "x": 0.3552,
+        "y": 0.7479
+      },
+      {
+        "x": 0.3747,
+        "y": 0.7619
+      },
+      {
+        "x": 0.3893,
+        "y": 0.7675
+      },
+      {
+        "x": 0.3942,
+        "y": 0.7717
+      },
+      {
+        "x": 0.4039,
+        "y": 0.7773
+      },
+      {
+        "x": 0.4088,
+        "y": 0.7815
+      },
+      {
+        "x": 0.4209,
+        "y": 0.7899
+      },
+      {
+        "x": 0.4282,
+        "y": 0.7941
+      },
+      {
+        "x": 0.4331,
+        "y": 0.8039
+      },
+      {
+        "x": 0.4428,
+        "y": 0.8095
+      },
+      {
+        "x": 0.4477,
+        "y": 0.8151
+      },
+      {
+        "x": 0.4574,
+        "y": 0.8165
+      },
+      {
+        "x": 0.4696,
+        "y": 0.8221
+      },
+      {
+        "x": 0.4769,
+        "y": 0.8291
+      },
+      {
+        "x": 0.4842,
+        "y": 0.8333
+      },
+      {
+        "x": 0.4939,
+        "y": 0.8375
+      },
+      {
+        "x": 0.5012,
+        "y": 0.8445
+      },
+      {
+        "x": 0.5085,
+        "y": 0.8487
+      },
+      {
+        "x": 0.5158,
+        "y": 0.8585
+      },
+      {
+        "x": 0.5231,
+        "y": 0.8627
+      },
+      {
+        "x": 0.5328,
+        "y": 0.8669
+      },
+      {
+        "x": 0.5474,
+        "y": 0.8711
+      },
+      {
+        "x": 0.5547,
+        "y": 0.8796
+      },
+      {
+        "x": 0.5645,
+        "y": 0.881
+      },
+      {
+        "x": 0.5693,
+        "y": 0.8894
+      },
+      {
+        "x": 0.5791,
+        "y": 0.8922
+      },
+      {
+        "x": 0.5961,
+        "y": 0.895
+      },
+      {
+        "x": 0.6034,
+        "y": 0.9048
+      },
+      {
+        "x": 0.618,
+        "y": 0.9104
+      },
+      {
+        "x": 0.6277,
+        "y": 0.916
+      },
+      {
+        "x": 0.6326,
+        "y": 0.923
+      },
+      {
+        "x": 0.6472,
+        "y": 0.9286
+      },
+      {
+        "x": 0.6594,
+        "y": 0.9356
+      },
+      {
+        "x": 0.6715,
+        "y": 0.9412
+      },
+      {
+        "x": 0.674,
+        "y": 0.9468
+      },
+      {
+        "x": 0.6983,
+        "y": 0.9496
+      },
+      {
+        "x": 0.7202,
+        "y": 0.9622
+      },
+      {
+        "x": 0.7348,
+        "y": 0.965
+      },
+      {
+        "x": 0.7591,
+        "y": 0.9692
+      },
+      {
+        "x": 0.7932,
+        "y": 0.9748
+      },
+      {
+        "x": 0.8151,
+        "y": 0.9762
+      },
+      {
+        "x": 0.8394,
+        "y": 0.979
+      },
+      {
+        "x": 0.854,
+        "y": 0.9846
+      },
+      {
+        "x": 0.8856,
+        "y": 0.9874
+      },
+      {
+        "x": 0.9002,
+        "y": 0.9916
+      },
+      {
+        "x": 0.9367,
+        "y": 0.9944
+      },
+      {
+        "x": 0.9732,
+        "y": 0.9958
+      },
+      {
+        "x": 0.9781,
+        "y": 0.9986
+      },
+      {
+        "x": 1.0,
+        "y": 1.0
+      }
+    ],
+    "pr": [
+      {
+        "x": 1.0,
+        "y": 0.6347
+      },
+      {
+        "x": 0.9986,
+        "y": 0.6377
+      },
+      {
+        "x": 0.9972,
+        "y": 0.6397
+      },
+      {
+        "x": 0.9958,
+        "y": 0.6481
+      },
+      {
+        "x": 0.993,
+        "y": 0.6505
+      },
+      {
+        "x": 0.9888,
+        "y": 0.6598
+      },
+      {
+        "x": 0.986,
+        "y": 0.661
+      },
+      {
+        "x": 0.979,
+        "y": 0.6689
+      },
+      {
+        "x": 0.979,
+        "y": 0.6734
+      },
+      {
+        "x": 0.9762,
+        "y": 0.6754
+      },
+      {
+        "x": 0.9748,
+        "y": 0.681
+      },
+      {
+        "x": 0.9678,
+        "y": 0.6945
+      },
+      {
+        "x": 0.9636,
+        "y": 0.6971
+      },
+      {
+        "x": 0.9608,
+        "y": 0.7
+      },
+      {
+        "x": 0.9496,
+        "y": 0.7026
+      },
+      {
+        "x": 0.9482,
+        "y": 0.7067
+      },
+      {
+        "x": 0.9412,
+        "y": 0.7089
+      },
+      {
+        "x": 0.9356,
+        "y": 0.7091
+      },
+      {
+        "x": 0.9286,
+        "y": 0.7137
+      },
+      {
+        "x": 0.923,
+        "y": 0.7171
+      },
+      {
+        "x": 0.9188,
+        "y": 0.7177
+      },
+      {
+        "x": 0.9132,
+        "y": 0.7189
+      },
+      {
+        "x": 0.9062,
+        "y": 0.7221
+      },
+      {
+        "x": 0.895,
+        "y": 0.7229
+      },
+      {
+        "x": 0.8936,
+        "y": 0.7267
+      },
+      {
+        "x": 0.8908,
+        "y": 0.7285
+      },
+      {
+        "x": 0.888,
+        "y": 0.7321
+      },
+      {
+        "x": 0.881,
+        "y": 0.7314
+      },
+      {
+        "x": 0.8768,
+        "y": 0.733
+      },
+      {
+        "x": 0.8711,
+        "y": 0.7344
+      },
+      {
+        "x": 0.8683,
+        "y": 0.7372
+      },
+      {
+        "x": 0.8655,
+        "y": 0.7401
+      },
+      {
+        "x": 0.8613,
+        "y": 0.741
+      },
+      {
+        "x": 0.8571,
+        "y": 0.7436
+      },
+      {
+        "x": 0.8473,
+        "y": 0.7451
+      },
+      {
+        "x": 0.8445,
+        "y": 0.7463
+      },
+      {
+        "x": 0.8361,
+        "y": 0.7462
+      },
+      {
+        "x": 0.8333,
+        "y": 0.7494
+      },
+      {
+        "x": 0.8291,
+        "y": 0.7503
+      },
+      {
+        "x": 0.8249,
+        "y": 0.7522
+      },
+      {
+        "x": 0.8207,
+        "y": 0.7571
+      },
+      {
+        "x": 0.8151,
+        "y": 0.7588
+      },
+      {
+        "x": 0.8123,
+        "y": 0.7612
+      },
+      {
+        "x": 0.8067,
+        "y": 0.7639
+      },
+      {
+        "x": 0.7997,
+        "y": 0.7634
+      },
+      {
+        "x": 0.7941,
+        "y": 0.7652
+      },
+      {
+        "x": 0.7857,
+        "y": 0.7643
+      },
+      {
+        "x": 0.7787,
+        "y": 0.7701
+      },
+      {
+        "x": 0.7731,
+        "y": 0.772
+      },
+      {
+        "x": 0.7675,
+        "y": 0.7729
+      },
+      {
+        "x": 0.7619,
+        "y": 0.7794
+      },
+      {
+        "x": 0.7465,
+        "y": 0.7873
+      },
+      {
+        "x": 0.7423,
+        "y": 0.791
+      },
+      {
+        "x": 0.7311,
+        "y": 0.7897
+      },
+      {
+        "x": 0.7199,
+        "y": 0.7944
+      },
+      {
+        "x": 0.7087,
+        "y": 0.7969
+      },
+      {
+        "x": 0.6989,
+        "y": 0.7997
+      },
+      {
+        "x": 0.6947,
+        "y": 0.8026
+      },
+      {
+        "x": 0.6863,
+        "y": 0.8007
+      },
+      {
+        "x": 0.6653,
+        "y": 0.801
+      },
+      {
+        "x": 0.6583,
+        "y": 0.802
+      },
+      {
+        "x": 0.6359,
+        "y": 0.8035
+      },
+      {
+        "x": 0.6261,
+        "y": 0.8011
+      },
+      {
+        "x": 0.6092,
+        "y": 0.7982
+      },
+      {
+        "x": 0.5938,
+        "y": 0.7985
+      },
+      {
+        "x": 0.5896,
+        "y": 0.7989
+      },
+      {
+        "x": 0.5826,
+        "y": 0.7985
+      },
+      {
+        "x": 0.556,
+        "y": 0.7988
+      },
+      {
+        "x": 0.5392,
+        "y": 0.7971
+      },
+      {
+        "x": 0.5322,
+        "y": 0.7983
+      },
+      {
+        "x": 0.5126,
+        "y": 0.8026
+      },
+      {
+        "x": 0.4958,
+        "y": 0.8009
+      },
+      {
+        "x": 0.4832,
+        "y": 0.7986
+      },
+      {
+        "x": 0.472,
+        "y": 0.8043
+      },
+      {
+        "x": 0.444,
+        "y": 0.8005
+      },
+      {
+        "x": 0.4314,
+        "y": 0.7979
+      },
+      {
+        "x": 0.4104,
+        "y": 0.7984
+      },
+      {
+        "x": 0.3866,
+        "y": 0.7977
+      },
+      {
+        "x": 0.3739,
+        "y": 0.7946
+      },
+      {
+        "x": 0.3655,
+        "y": 0.8006
+      },
+      {
+        "x": 0.3417,
+        "y": 0.8
+      },
+      {
+        "x": 0.3277,
+        "y": 0.7959
+      },
+      {
+        "x": 0.3165,
+        "y": 0.81
+      },
+      {
+        "x": 0.3095,
+        "y": 0.8185
+      },
+      {
+        "x": 0.2885,
+        "y": 0.811
+      },
+      {
+        "x": 0.2689,
+        "y": 0.8101
+      },
+      {
+        "x": 0.2479,
+        "y": 0.8045
+      },
+      {
+        "x": 0.2171,
+        "y": 0.8031
+      },
+      {
+        "x": 0.1947,
+        "y": 0.8035
+      },
+      {
+        "x": 0.1793,
+        "y": 0.805
+      },
+      {
+        "x": 0.1331,
+        "y": 0.7983
+      },
+      {
+        "x": 0.1036,
+        "y": 0.8315
+      },
+      {
+        "x": 0.0826,
+        "y": 0.8082
+      },
+      {
+        "x": 0.0714,
+        "y": 0.8226
+      },
+      {
+        "x": 0.0462,
+        "y": 0.7857
+      },
+      {
+        "x": 0.0308,
+        "y": 0.7333
+      },
+      {
+        "x": 0.0182,
+        "y": 0.7222
+      },
+      {
+        "x": 0.0098,
+        "y": 0.6364
+      },
+      {
+        "x": 0.0042,
+        "y": 0.6
+      },
+      {
+        "x": 0.0,
+        "y": 1.0
+      }
+    ],
+    "prBaseline": 0.6346666666666667,
+    "calibration": {
+      "verdict": {
+        "level": "pass",
+        "text": "Predicted risks have about the right spread (calibration slope 1.04, where 1 is perfect). The Hosmer-Lemeshow test finds no clear misfit (p = 0.202)."
+      },
+      "bins": [
+        {
+          "predicted": 0.26671327553330554,
+          "observed": 0.18421052631578946,
+          "n": 114
+        },
+        {
+          "predicted": 0.36208171709518,
+          "observed": 0.40350877192982454,
+          "n": 114
+        },
+        {
+          "predicted": 0.481898764902666,
+          "observed": 0.4954954954954955,
+          "n": 111
+        },
+        {
+          "predicted": 0.5892209207200693,
+          "observed": 0.5495495495495496,
+          "n": 111
+        },
+        {
+          "predicted": 0.6783092912113381,
+          "observed": 0.7079646017699115,
+          "n": 113
+        },
+        {
+          "predicted": 0.7488484355864351,
+          "observed": 0.8035714285714286,
+          "n": 112
+        },
+        {
+          "predicted": 0.7850482881283855,
+          "observed": 0.8214285714285714,
+          "n": 112
+        },
+        {
+          "predicted": 0.8089188108447857,
+          "observed": 0.7796610169491526,
+          "n": 118
+        },
+        {
+          "predicted": 0.827491138504308,
+          "observed": 0.7876106194690266,
+          "n": 113
+        },
+        {
+          "predicted": 0.843273202294705,
+          "observed": 0.822429906542056,
+          "n": 107
+        }
+      ],
+      "slope": 1.0382686577137459,
+      "intercept": -0.03953500052261572,
+      "hosmerLemeshow": {
+        "statistic": 10.999941196606283,
+        "df": 8,
+        "pValue": 0.20170253060641624
+      }
+    },
+    "threshold": {
+      "chosen": 0.62,
+      "method": "balanced-accuracy",
+      "tunedOn": "cross-validation"
+    },
+    "atChosen": {
+      "threshold": 0.62,
+      "sensitivity": 0.7478991596638656,
+      "specificity": 0.6447688564476886,
+      "precision": 0.7852941176470588,
+      "balancedAccuracy": 0.696334008055777,
+      "counts": {
+        "tp": 534,
+        "fp": 146,
+        "tn": 265,
+        "fn": 180
+      }
+    },
+    "thresholdTable": [
+      {
+        "threshold": 0.01,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6346666666666667,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 714,
+          "fp": 411,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.02,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6346666666666667,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 714,
+          "fp": 411,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.03,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6346666666666667,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 714,
+          "fp": 411,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.04,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6346666666666667,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 714,
+          "fp": 411,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.05,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6346666666666667,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 714,
+          "fp": 411,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.06,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6346666666666667,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 714,
+          "fp": 411,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.07,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6346666666666667,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 714,
+          "fp": 411,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.08,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6346666666666667,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 714,
+          "fp": 411,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.09,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6346666666666667,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 714,
+          "fp": 411,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.1,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6346666666666667,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 714,
+          "fp": 411,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.11,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6346666666666667,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 714,
+          "fp": 411,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.12,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6346666666666667,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 714,
+          "fp": 411,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.13,
+        "sensitivity": 1.0,
+        "specificity": 0.004866180048661801,
+        "precision": 0.6357969723953696,
+        "balancedAccuracy": 0.5024330900243309,
+        "counts": {
+          "tp": 714,
+          "fp": 409,
+          "tn": 2,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.14,
+        "sensitivity": 1.0,
+        "specificity": 0.004866180048661801,
+        "precision": 0.6357969723953696,
+        "balancedAccuracy": 0.5024330900243309,
+        "counts": {
+          "tp": 714,
+          "fp": 409,
+          "tn": 2,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.15,
+        "sensitivity": 1.0,
+        "specificity": 0.004866180048661801,
+        "precision": 0.6357969723953696,
+        "balancedAccuracy": 0.5024330900243309,
+        "counts": {
+          "tp": 714,
+          "fp": 409,
+          "tn": 2,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.16,
+        "sensitivity": 1.0,
+        "specificity": 0.004866180048661801,
+        "precision": 0.6357969723953696,
+        "balancedAccuracy": 0.5024330900243309,
+        "counts": {
+          "tp": 714,
+          "fp": 409,
+          "tn": 2,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.17,
+        "sensitivity": 1.0,
+        "specificity": 0.004866180048661801,
+        "precision": 0.6357969723953696,
+        "balancedAccuracy": 0.5024330900243309,
+        "counts": {
+          "tp": 714,
+          "fp": 409,
+          "tn": 2,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.18,
+        "sensitivity": 1.0,
+        "specificity": 0.004866180048661801,
+        "precision": 0.6357969723953696,
+        "balancedAccuracy": 0.5024330900243309,
+        "counts": {
+          "tp": 714,
+          "fp": 409,
+          "tn": 2,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.19,
+        "sensitivity": 1.0,
+        "specificity": 0.0072992700729927005,
+        "precision": 0.6363636363636364,
+        "balancedAccuracy": 0.5036496350364964,
+        "counts": {
+          "tp": 714,
+          "fp": 408,
+          "tn": 3,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.2,
+        "sensitivity": 1.0,
+        "specificity": 0.009732360097323601,
+        "precision": 0.6369313113291704,
+        "balancedAccuracy": 0.5048661800486618,
+        "counts": {
+          "tp": 714,
+          "fp": 407,
+          "tn": 4,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.21,
+        "sensitivity": 0.9985994397759104,
+        "specificity": 0.024330900243309004,
+        "precision": 0.6400359066427289,
+        "balancedAccuracy": 0.5114651700096097,
+        "counts": {
+          "tp": 713,
+          "fp": 401,
+          "tn": 10,
+          "fn": 1
+        }
+      },
+      {
+        "threshold": 0.22,
+        "sensitivity": 0.9971988795518207,
+        "specificity": 0.0267639902676399,
+        "precision": 0.6402877697841727,
+        "balancedAccuracy": 0.5119814349097304,
+        "counts": {
+          "tp": 712,
+          "fp": 400,
+          "tn": 11,
+          "fn": 2
+        }
+      },
+      {
+        "threshold": 0.23,
+        "sensitivity": 0.9957983193277311,
+        "specificity": 0.04866180048661801,
+        "precision": 0.6451905626134301,
+        "balancedAccuracy": 0.5222300599071745,
+        "counts": {
+          "tp": 711,
+          "fp": 391,
+          "tn": 20,
+          "fn": 3
+        }
+      },
+      {
+        "threshold": 0.24,
+        "sensitivity": 0.9957983193277311,
+        "specificity": 0.06326034063260341,
+        "precision": 0.6487226277372263,
+        "balancedAccuracy": 0.5295293299801672,
+        "counts": {
+          "tp": 711,
+          "fp": 385,
+          "tn": 26,
+          "fn": 3
+        }
+      },
+      {
+        "threshold": 0.25,
+        "sensitivity": 0.9943977591036415,
+        "specificity": 0.0681265206812652,
+        "precision": 0.6495882891125343,
+        "balancedAccuracy": 0.5312621398924533,
+        "counts": {
+          "tp": 710,
+          "fp": 383,
+          "tn": 28,
+          "fn": 4
+        }
+      },
+      {
+        "threshold": 0.26,
+        "sensitivity": 0.9915966386554622,
+        "specificity": 0.09975669099756691,
+        "precision": 0.6567717996289425,
+        "balancedAccuracy": 0.5456766648265146,
+        "counts": {
+          "tp": 708,
+          "fp": 370,
+          "tn": 41,
+          "fn": 6
+        }
+      },
+      {
+        "threshold": 0.27,
+        "sensitivity": 0.988795518207283,
+        "specificity": 0.11435523114355231,
+        "precision": 0.6598130841121496,
+        "balancedAccuracy": 0.5515753746754176,
+        "counts": {
+          "tp": 706,
+          "fp": 364,
+          "tn": 47,
+          "fn": 8
+        }
+      },
+      {
+        "threshold": 0.28,
+        "sensitivity": 0.9859943977591037,
+        "specificity": 0.12165450121654502,
+        "precision": 0.6610328638497652,
+        "balancedAccuracy": 0.5538244494878244,
+        "counts": {
+          "tp": 704,
+          "fp": 361,
+          "tn": 50,
+          "fn": 10
+        }
+      },
+      {
+        "threshold": 0.29,
+        "sensitivity": 0.9831932773109243,
+        "specificity": 0.15085158150851583,
+        "precision": 0.6679352997145576,
+        "balancedAccuracy": 0.56702242940972,
+        "counts": {
+          "tp": 702,
+          "fp": 349,
+          "tn": 62,
+          "fn": 12
+        }
+      },
+      {
+        "threshold": 0.3,
+        "sensitivity": 0.9789915966386554,
+        "specificity": 0.17518248175182483,
+        "precision": 0.6734104046242775,
+        "balancedAccuracy": 0.5770870391952401,
+        "counts": {
+          "tp": 699,
+          "fp": 339,
+          "tn": 72,
+          "fn": 15
+        }
+      },
+      {
+        "threshold": 0.31,
+        "sensitivity": 0.9747899159663865,
+        "specificity": 0.19464720194647203,
+        "precision": 0.6777020447906524,
+        "balancedAccuracy": 0.5847185589564293,
+        "counts": {
+          "tp": 696,
+          "fp": 331,
+          "tn": 80,
+          "fn": 18
+        }
+      },
+      {
+        "threshold": 0.32,
+        "sensitivity": 0.969187675070028,
+        "specificity": 0.22871046228710462,
+        "precision": 0.6858275520317145,
+        "balancedAccuracy": 0.5989490686785663,
+        "counts": {
+          "tp": 692,
+          "fp": 317,
+          "tn": 94,
+          "fn": 22
+        }
+      },
+      {
+        "threshold": 0.33,
+        "sensitivity": 0.9621848739495799,
+        "specificity": 0.2749391727493917,
+        "precision": 0.6974619289340102,
+        "balancedAccuracy": 0.6185620233494857,
+        "counts": {
+          "tp": 687,
+          "fp": 298,
+          "tn": 113,
+          "fn": 27
+        }
+      },
+      {
+        "threshold": 0.34,
+        "sensitivity": 0.9607843137254902,
+        "specificity": 0.2871046228710462,
+        "precision": 0.7007150153217568,
+        "balancedAccuracy": 0.6239444682982682,
+        "counts": {
+          "tp": 686,
+          "fp": 293,
+          "tn": 118,
+          "fn": 28
+        }
+      },
+      {
+        "threshold": 0.35,
+        "sensitivity": 0.9495798319327731,
+        "specificity": 0.30413625304136255,
+        "precision": 0.7033195020746889,
+        "balancedAccuracy": 0.6268580424870678,
+        "counts": {
+          "tp": 678,
+          "fp": 286,
+          "tn": 125,
+          "fn": 36
+        }
+      },
+      {
+        "threshold": 0.36,
+        "sensitivity": 0.9439775910364145,
+        "specificity": 0.3260340632603406,
+        "precision": 0.7087276550998949,
+        "balancedAccuracy": 0.6350058271483776,
+        "counts": {
+          "tp": 674,
+          "fp": 277,
+          "tn": 134,
+          "fn": 40
+        }
+      },
+      {
+        "threshold": 0.37,
+        "sensitivity": 0.938375350140056,
+        "specificity": 0.3333333333333333,
+        "precision": 0.7097457627118644,
+        "balancedAccuracy": 0.6358543417366946,
+        "counts": {
+          "tp": 670,
+          "fp": 274,
+          "tn": 137,
+          "fn": 44
+        }
+      },
+      {
+        "threshold": 0.38,
+        "sensitivity": 0.9327731092436975,
+        "specificity": 0.34306569343065696,
+        "precision": 0.7115384615384616,
+        "balancedAccuracy": 0.6379194013371772,
+        "counts": {
+          "tp": 666,
+          "fp": 270,
+          "tn": 141,
+          "fn": 48
+        }
+      },
+      {
+        "threshold": 0.39,
+        "sensitivity": 0.9243697478991597,
+        "specificity": 0.36739659367396593,
+        "precision": 0.717391304347826,
+        "balancedAccuracy": 0.6458831707865629,
+        "counts": {
+          "tp": 660,
+          "fp": 260,
+          "tn": 151,
+          "fn": 54
+        }
+      },
+      {
+        "threshold": 0.4,
+        "sensitivity": 0.9187675070028011,
+        "specificity": 0.3722627737226277,
+        "precision": 0.7177242888402626,
+        "balancedAccuracy": 0.6455151403627144,
+        "counts": {
+          "tp": 656,
+          "fp": 258,
+          "tn": 153,
+          "fn": 58
+        }
+      },
+      {
+        "threshold": 0.41,
+        "sensitivity": 0.9145658263305322,
+        "specificity": 0.3771289537712895,
+        "precision": 0.7183718371837183,
+        "balancedAccuracy": 0.6458473900509109,
+        "counts": {
+          "tp": 653,
+          "fp": 256,
+          "tn": 155,
+          "fn": 61
+        }
+      },
+      {
+        "threshold": 0.42,
+        "sensitivity": 0.8991596638655462,
+        "specificity": 0.39902676399026765,
+        "precision": 0.7221597300337458,
+        "balancedAccuracy": 0.649093213927907,
+        "counts": {
+          "tp": 642,
+          "fp": 247,
+          "tn": 164,
+          "fn": 72
+        }
+      },
+      {
+        "threshold": 0.43,
+        "sensitivity": 0.8949579831932774,
+        "specificity": 0.40389294403892945,
+        "precision": 0.7228506787330317,
+        "balancedAccuracy": 0.6494254636161034,
+        "counts": {
+          "tp": 639,
+          "fp": 245,
+          "tn": 166,
+          "fn": 75
+        }
+      },
+      {
+        "threshold": 0.44,
+        "sensitivity": 0.8935574229691877,
+        "specificity": 0.4209245742092457,
+        "precision": 0.728310502283105,
+        "balancedAccuracy": 0.6572409985892167,
+        "counts": {
+          "tp": 638,
+          "fp": 238,
+          "tn": 173,
+          "fn": 76
+        }
+      },
+      {
+        "threshold": 0.45,
+        "sensitivity": 0.8851540616246498,
+        "specificity": 0.43552311435523117,
+        "precision": 0.7314814814814815,
+        "balancedAccuracy": 0.6603385879899405,
+        "counts": {
+          "tp": 632,
+          "fp": 232,
+          "tn": 179,
+          "fn": 82
+        }
+      },
+      {
+        "threshold": 0.46,
+        "sensitivity": 0.8809523809523809,
+        "specificity": 0.43795620437956206,
+        "precision": 0.7313953488372092,
+        "balancedAccuracy": 0.6594542926659714,
+        "counts": {
+          "tp": 629,
+          "fp": 231,
+          "tn": 180,
+          "fn": 85
+        }
+      },
+      {
+        "threshold": 0.47,
+        "sensitivity": 0.8739495798319328,
+        "specificity": 0.45012165450121655,
+        "precision": 0.7341176470588235,
+        "balancedAccuracy": 0.6620356171665747,
+        "counts": {
+          "tp": 624,
+          "fp": 226,
+          "tn": 185,
+          "fn": 90
+        }
+      },
+      {
+        "threshold": 0.48,
+        "sensitivity": 0.8683473389355743,
+        "specificity": 0.45742092457420924,
+        "precision": 0.7354685646500593,
+        "balancedAccuracy": 0.6628841317548917,
+        "counts": {
+          "tp": 620,
+          "fp": 223,
+          "tn": 188,
+          "fn": 94
+        }
+      },
+      {
+        "threshold": 0.49,
+        "sensitivity": 0.865546218487395,
+        "specificity": 0.46715328467153283,
+        "precision": 0.7383512544802867,
+        "balancedAccuracy": 0.6663497515794639,
+        "counts": {
+          "tp": 618,
+          "fp": 219,
+          "tn": 192,
+          "fn": 96
+        }
+      },
+      {
+        "threshold": 0.5,
+        "sensitivity": 0.8613445378151261,
+        "specificity": 0.4768856447688564,
+        "precision": 0.7409638554216867,
+        "balancedAccuracy": 0.6691150912919912,
+        "counts": {
+          "tp": 615,
+          "fp": 215,
+          "tn": 196,
+          "fn": 99
+        }
+      },
+      {
+        "threshold": 0.51,
+        "sensitivity": 0.8571428571428571,
+        "specificity": 0.48418491484184917,
+        "precision": 0.7427184466019418,
+        "balancedAccuracy": 0.6706638859923532,
+        "counts": {
+          "tp": 612,
+          "fp": 212,
+          "tn": 199,
+          "fn": 102
+        }
+      },
+      {
+        "threshold": 0.52,
+        "sensitivity": 0.8487394957983193,
+        "specificity": 0.49391727493917276,
+        "precision": 0.7444717444717445,
+        "balancedAccuracy": 0.6713283853687461,
+        "counts": {
+          "tp": 606,
+          "fp": 208,
+          "tn": 203,
+          "fn": 108
+        }
+      },
+      {
+        "threshold": 0.53,
+        "sensitivity": 0.8361344537815126,
+        "specificity": 0.5060827250608273,
+        "precision": 0.74625,
+        "balancedAccuracy": 0.6711085894211699,
+        "counts": {
+          "tp": 597,
+          "fp": 203,
+          "tn": 208,
+          "fn": 117
+        }
+      },
+      {
+        "threshold": 0.54,
+        "sensitivity": 0.8291316526610645,
+        "specificity": 0.5206812652068127,
+        "precision": 0.7503168567807351,
+        "balancedAccuracy": 0.6749064589339386,
+        "counts": {
+          "tp": 592,
+          "fp": 197,
+          "tn": 214,
+          "fn": 122
+        }
+      },
+      {
+        "threshold": 0.55,
+        "sensitivity": 0.8207282913165266,
+        "specificity": 0.5401459854014599,
+        "precision": 0.7561290322580645,
+        "balancedAccuracy": 0.6804371383589932,
+        "counts": {
+          "tp": 586,
+          "fp": 189,
+          "tn": 222,
+          "fn": 128
+        }
+      },
+      {
+        "threshold": 0.56,
+        "sensitivity": 0.8151260504201681,
+        "specificity": 0.5498783454987834,
+        "precision": 0.758800521512386,
+        "balancedAccuracy": 0.6825021979594758,
+        "counts": {
+          "tp": 582,
+          "fp": 185,
+          "tn": 226,
+          "fn": 132
+        }
+      },
+      {
+        "threshold": 0.57,
+        "sensitivity": 0.8095238095238095,
+        "specificity": 0.5571776155717761,
+        "precision": 0.7605263157894737,
+        "balancedAccuracy": 0.6833507125477929,
+        "counts": {
+          "tp": 578,
+          "fp": 182,
+          "tn": 229,
+          "fn": 136
+        }
+      },
+      {
+        "threshold": 0.58,
+        "sensitivity": 0.7997198879551821,
+        "specificity": 0.5669099756690997,
+        "precision": 0.7623497997329773,
+        "balancedAccuracy": 0.683314931812141,
+        "counts": {
+          "tp": 571,
+          "fp": 178,
+          "tn": 233,
+          "fn": 143
+        }
+      },
+      {
+        "threshold": 0.59,
+        "sensitivity": 0.7913165266106442,
+        "specificity": 0.5766423357664233,
+        "precision": 0.7645466847090663,
+        "balancedAccuracy": 0.6839794311885338,
+        "counts": {
+          "tp": 565,
+          "fp": 174,
+          "tn": 237,
+          "fn": 149
+        }
+      },
+      {
+        "threshold": 0.6,
+        "sensitivity": 0.7745098039215687,
+        "specificity": 0.6034063260340633,
+        "precision": 0.7723463687150838,
+        "balancedAccuracy": 0.688958064977816,
+        "counts": {
+          "tp": 553,
+          "fp": 163,
+          "tn": 248,
+          "fn": 161
+        }
+      },
+      {
+        "threshold": 0.61,
+        "sensitivity": 0.7661064425770309,
+        "specificity": 0.6155717761557178,
+        "precision": 0.775886524822695,
+        "balancedAccuracy": 0.6908391093663744,
+        "counts": {
+          "tp": 547,
+          "fp": 158,
+          "tn": 253,
+          "fn": 167
+        }
+      },
+      {
+        "threshold": 0.62,
+        "sensitivity": 0.7478991596638656,
+        "specificity": 0.6447688564476886,
+        "precision": 0.7852941176470588,
+        "balancedAccuracy": 0.696334008055777,
+        "counts": {
+          "tp": 534,
+          "fp": 146,
+          "tn": 265,
+          "fn": 180
+        }
+      },
+      {
+        "threshold": 0.63,
+        "sensitivity": 0.7394957983193278,
+        "specificity": 0.6593673965936739,
+        "precision": 0.7904191616766467,
+        "balancedAccuracy": 0.6994315974565009,
+        "counts": {
+          "tp": 528,
+          "fp": 140,
+          "tn": 271,
+          "fn": 186
+        }
+      },
+      {
+        "threshold": 0.64,
+        "sensitivity": 0.7212885154061625,
+        "specificity": 0.6715328467153284,
+        "precision": 0.7923076923076923,
+        "balancedAccuracy": 0.6964106810607454,
+        "counts": {
+          "tp": 515,
+          "fp": 135,
+          "tn": 276,
+          "fn": 199
+        }
+      },
+      {
+        "threshold": 0.65,
+        "sensitivity": 0.7198879551820728,
+        "specificity": 0.6788321167883211,
+        "precision": 0.7956656346749226,
+        "balancedAccuracy": 0.699360035985197,
+        "counts": {
+          "tp": 514,
+          "fp": 132,
+          "tn": 279,
+          "fn": 200
+        }
+      },
+      {
+        "threshold": 0.66,
+        "sensitivity": 0.7100840336134454,
+        "specificity": 0.6861313868613139,
+        "precision": 0.7971698113207547,
+        "balancedAccuracy": 0.6981077102373796,
+        "counts": {
+          "tp": 507,
+          "fp": 129,
+          "tn": 282,
+          "fn": 207
+        }
+      },
+      {
+        "threshold": 0.67,
+        "sensitivity": 0.7016806722689075,
+        "specificity": 0.6909975669099757,
+        "precision": 0.7977707006369427,
+        "balancedAccuracy": 0.6963391195894416,
+        "counts": {
+          "tp": 501,
+          "fp": 127,
+          "tn": 284,
+          "fn": 213
+        }
+      },
+      {
+        "threshold": 0.68,
+        "sensitivity": 0.696078431372549,
+        "specificity": 0.7007299270072993,
+        "precision": 0.8016129032258065,
+        "balancedAccuracy": 0.6984041791899241,
+        "counts": {
+          "tp": 497,
+          "fp": 123,
+          "tn": 288,
+          "fn": 217
+        }
+      },
+      {
+        "threshold": 0.69,
+        "sensitivity": 0.6876750700280112,
+        "specificity": 0.7031630170316302,
+        "precision": 0.800978792822186,
+        "balancedAccuracy": 0.6954190435298206,
+        "counts": {
+          "tp": 491,
+          "fp": 122,
+          "tn": 289,
+          "fn": 223
+        }
+      },
+      {
+        "threshold": 0.7,
+        "sensitivity": 0.6694677871148459,
+        "specificity": 0.7128953771289538,
+        "precision": 0.802013422818792,
+        "balancedAccuracy": 0.6911815821218998,
+        "counts": {
+          "tp": 478,
+          "fp": 118,
+          "tn": 293,
+          "fn": 236
+        }
+      },
+      {
+        "threshold": 0.71,
+        "sensitivity": 0.6582633053221288,
+        "specificity": 0.7201946472019465,
+        "precision": 0.8034188034188035,
+        "balancedAccuracy": 0.6892289762620376,
+        "counts": {
+          "tp": 470,
+          "fp": 115,
+          "tn": 296,
+          "fn": 244
+        }
+      },
+      {
+        "threshold": 0.72,
+        "sensitivity": 0.6358543417366946,
+        "specificity": 0.7299270072992701,
+        "precision": 0.8035398230088495,
+        "balancedAccuracy": 0.6828906745179824,
+        "counts": {
+          "tp": 454,
+          "fp": 111,
+          "tn": 300,
+          "fn": 260
+        }
+      },
+      {
+        "threshold": 0.73,
+        "sensitivity": 0.623249299719888,
+        "specificity": 0.732360097323601,
+        "precision": 0.8018018018018018,
+        "balancedAccuracy": 0.6778046985217445,
+        "counts": {
+          "tp": 445,
+          "fp": 110,
+          "tn": 301,
+          "fn": 269
+        }
+      },
+      {
+        "threshold": 0.74,
+        "sensitivity": 0.5910364145658263,
+        "specificity": 0.7420924574209246,
+        "precision": 0.7992424242424242,
+        "balancedAccuracy": 0.6665644359933754,
+        "counts": {
+          "tp": 422,
+          "fp": 106,
+          "tn": 305,
+          "fn": 292
+        }
+      },
+      {
+        "threshold": 0.75,
+        "sensitivity": 0.5714285714285714,
+        "specificity": 0.7518248175182481,
+        "precision": 0.8,
+        "balancedAccuracy": 0.6616266944734097,
+        "counts": {
+          "tp": 408,
+          "fp": 102,
+          "tn": 309,
+          "fn": 306
+        }
+      },
+      {
+        "threshold": 0.76,
+        "sensitivity": 0.5364145658263305,
+        "specificity": 0.7639902676399026,
+        "precision": 0.7979166666666667,
+        "balancedAccuracy": 0.6502024167331166,
+        "counts": {
+          "tp": 383,
+          "fp": 97,
+          "tn": 314,
+          "fn": 331
+        }
+      },
+      {
+        "threshold": 0.77,
+        "sensitivity": 0.4957983193277311,
+        "specificity": 0.7858880778588808,
+        "precision": 0.8009049773755657,
+        "balancedAccuracy": 0.640843198593306,
+        "counts": {
+          "tp": 354,
+          "fp": 88,
+          "tn": 323,
+          "fn": 360
+        }
+      },
+      {
+        "threshold": 0.78,
+        "sensitivity": 0.453781512605042,
+        "specificity": 0.805352798053528,
+        "precision": 0.801980198019802,
+        "balancedAccuracy": 0.629567155329285,
+        "counts": {
+          "tp": 324,
+          "fp": 80,
+          "tn": 331,
+          "fn": 390
+        }
+      },
+      {
+        "threshold": 0.79,
+        "sensitivity": 0.43137254901960786,
+        "specificity": 0.8102189781021898,
+        "precision": 0.7979274611398963,
+        "balancedAccuracy": 0.6207957635608988,
+        "counts": {
+          "tp": 308,
+          "fp": 78,
+          "tn": 333,
+          "fn": 406
+        }
+      },
+      {
+        "threshold": 0.8,
+        "sensitivity": 0.3711484593837535,
+        "specificity": 0.8394160583941606,
+        "precision": 0.8006042296072508,
+        "balancedAccuracy": 0.605282258888957,
+        "counts": {
+          "tp": 265,
+          "fp": 66,
+          "tn": 345,
+          "fn": 449
+        }
+      },
+      {
+        "threshold": 0.81,
+        "sensitivity": 0.3025210084033613,
+        "specificity": 0.8832116788321168,
+        "precision": 0.8181818181818182,
+        "balancedAccuracy": 0.592866343617739,
+        "counts": {
+          "tp": 216,
+          "fp": 48,
+          "tn": 363,
+          "fn": 498
+        }
+      },
+      {
+        "threshold": 0.82,
+        "sensitivity": 0.25910364145658266,
+        "specificity": 0.8929440389294404,
+        "precision": 0.8078602620087336,
+        "balancedAccuracy": 0.5760238401930116,
+        "counts": {
+          "tp": 185,
+          "fp": 44,
+          "tn": 367,
+          "fn": 529
+        }
+      },
+      {
+        "threshold": 0.83,
+        "sensitivity": 0.1722689075630252,
+        "specificity": 0.9245742092457421,
+        "precision": 0.7987012987012987,
+        "balancedAccuracy": 0.5484215584043837,
+        "counts": {
+          "tp": 123,
+          "fp": 31,
+          "tn": 380,
+          "fn": 591
+        }
+      },
+      {
+        "threshold": 0.84,
+        "sensitivity": 0.07142857142857142,
+        "specificity": 0.9732360097323601,
+        "precision": 0.8225806451612904,
+        "balancedAccuracy": 0.5223322905804658,
+        "counts": {
+          "tp": 51,
+          "fp": 11,
+          "tn": 400,
+          "fn": 663
+        }
+      },
+      {
+        "threshold": 0.85,
+        "sensitivity": 0.018207282913165267,
+        "specificity": 0.9878345498783455,
+        "precision": 0.7222222222222222,
+        "balancedAccuracy": 0.5030209163957554,
+        "counts": {
+          "tp": 13,
+          "fp": 5,
+          "tn": 406,
+          "fn": 701
+        }
+      },
+      {
+        "threshold": 0.86,
+        "sensitivity": 0.004201680672268907,
+        "specificity": 0.9927007299270073,
+        "precision": 0.5,
+        "balancedAccuracy": 0.4984512052996381,
+        "counts": {
+          "tp": 3,
+          "fp": 3,
+          "tn": 408,
+          "fn": 711
+        }
+      },
+      {
+        "threshold": 0.87,
+        "sensitivity": 0.0014005602240896359,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "balancedAccuracy": 0.5007002801120448,
+        "counts": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 411,
+          "fn": 713
+        }
+      },
+      {
+        "threshold": 0.88,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 411,
+          "fn": 714
+        }
+      },
+      {
+        "threshold": 0.89,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 411,
+          "fn": 714
+        }
+      },
+      {
+        "threshold": 0.9,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 411,
+          "fn": 714
+        }
+      },
+      {
+        "threshold": 0.91,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 411,
+          "fn": 714
+        }
+      },
+      {
+        "threshold": 0.92,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 411,
+          "fn": 714
+        }
+      },
+      {
+        "threshold": 0.93,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 411,
+          "fn": 714
+        }
+      },
+      {
+        "threshold": 0.94,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 411,
+          "fn": 714
+        }
+      },
+      {
+        "threshold": 0.95,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 411,
+          "fn": 714
+        }
+      },
+      {
+        "threshold": 0.96,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 411,
+          "fn": 714
+        }
+      },
+      {
+        "threshold": 0.97,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 411,
+          "fn": 714
+        }
+      },
+      {
+        "threshold": 0.98,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 411,
+          "fn": 714
+        }
+      },
+      {
+        "threshold": 0.99,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 411,
+          "fn": 714
+        }
+      }
+    ],
+    "thresholdTableCv": [
+      {
+        "threshold": 0.01,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6347864768683275,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 2854,
+          "fp": 1642,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.02,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6347864768683275,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 2854,
+          "fp": 1642,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.03,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6347864768683275,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 2854,
+          "fp": 1642,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.04,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6347864768683275,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 2854,
+          "fp": 1642,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.05,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6347864768683275,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 2854,
+          "fp": 1642,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.06,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6347864768683275,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 2854,
+          "fp": 1642,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.07,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6347864768683275,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 2854,
+          "fp": 1642,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.08,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6347864768683275,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 2854,
+          "fp": 1642,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.09,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6347864768683275,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 2854,
+          "fp": 1642,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.1,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "precision": 0.6347864768683275,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 2854,
+          "fp": 1642,
+          "tn": 0,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.11,
+        "sensitivity": 1.0,
+        "specificity": 0.0006090133982947625,
+        "precision": 0.6349276974416018,
+        "balancedAccuracy": 0.5003045066991474,
+        "counts": {
+          "tp": 2854,
+          "fp": 1641,
+          "tn": 1,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.12,
+        "sensitivity": 1.0,
+        "specificity": 0.0006090133982947625,
+        "precision": 0.6349276974416018,
+        "balancedAccuracy": 0.5003045066991474,
+        "counts": {
+          "tp": 2854,
+          "fp": 1641,
+          "tn": 1,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.13,
+        "sensitivity": 1.0,
+        "specificity": 0.0006090133982947625,
+        "precision": 0.6349276974416018,
+        "balancedAccuracy": 0.5003045066991474,
+        "counts": {
+          "tp": 2854,
+          "fp": 1641,
+          "tn": 1,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.14,
+        "sensitivity": 1.0,
+        "specificity": 0.0018270401948842874,
+        "precision": 0.6352103271756065,
+        "balancedAccuracy": 0.5009135200974422,
+        "counts": {
+          "tp": 2854,
+          "fp": 1639,
+          "tn": 3,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.15,
+        "sensitivity": 1.0,
+        "specificity": 0.0018270401948842874,
+        "precision": 0.6352103271756065,
+        "balancedAccuracy": 0.5009135200974422,
+        "counts": {
+          "tp": 2854,
+          "fp": 1639,
+          "tn": 3,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.16,
+        "sensitivity": 0.9996496145760336,
+        "specificity": 0.00243605359317905,
+        "precision": 0.6352705410821643,
+        "balancedAccuracy": 0.5010428340846064,
+        "counts": {
+          "tp": 2853,
+          "fp": 1638,
+          "tn": 4,
+          "fn": 1
+        }
+      },
+      {
+        "threshold": 0.17,
+        "sensitivity": 0.9992992291520673,
+        "specificity": 0.0036540803897685747,
+        "precision": 0.6354723707664884,
+        "balancedAccuracy": 0.501476654770918,
+        "counts": {
+          "tp": 2852,
+          "fp": 1636,
+          "tn": 6,
+          "fn": 2
+        }
+      },
+      {
+        "threshold": 0.18,
+        "sensitivity": 0.9985984583041345,
+        "specificity": 0.0048721071863581,
+        "precision": 0.635593220338983,
+        "balancedAccuracy": 0.5017352827452463,
+        "counts": {
+          "tp": 2850,
+          "fp": 1634,
+          "tn": 8,
+          "fn": 4
+        }
+      },
+      {
+        "threshold": 0.19,
+        "sensitivity": 0.9985984583041345,
+        "specificity": 0.007917174177831911,
+        "precision": 0.6363027461486939,
+        "balancedAccuracy": 0.5032578162409832,
+        "counts": {
+          "tp": 2850,
+          "fp": 1629,
+          "tn": 13,
+          "fn": 4
+        }
+      },
+      {
+        "threshold": 0.2,
+        "sensitivity": 0.9975473020322354,
+        "specificity": 0.012789281364190013,
+        "precision": 0.6371978513876455,
+        "balancedAccuracy": 0.5051682916982128,
+        "counts": {
+          "tp": 2847,
+          "fp": 1621,
+          "tn": 21,
+          "fn": 7
+        }
+      },
+      {
+        "threshold": 0.21,
+        "sensitivity": 0.9964961457603364,
+        "specificity": 0.0194884287454324,
+        "precision": 0.6385271665918276,
+        "balancedAccuracy": 0.5079922872528844,
+        "counts": {
+          "tp": 2844,
+          "fp": 1610,
+          "tn": 32,
+          "fn": 10
+        }
+      },
+      {
+        "threshold": 0.22,
+        "sensitivity": 0.99614576033637,
+        "specificity": 0.030450669914738125,
+        "precision": 0.6410372040586246,
+        "balancedAccuracy": 0.5132982151255541,
+        "counts": {
+          "tp": 2843,
+          "fp": 1592,
+          "tn": 50,
+          "fn": 11
+        }
+      },
+      {
+        "threshold": 0.23,
+        "sensitivity": 0.9954449894884373,
+        "specificity": 0.043239951278928136,
+        "precision": 0.6439256572982774,
+        "balancedAccuracy": 0.5193424703836828,
+        "counts": {
+          "tp": 2841,
+          "fp": 1571,
+          "tn": 71,
+          "fn": 13
+        }
+      },
+      {
+        "threshold": 0.24,
+        "sensitivity": 0.9943938332165382,
+        "specificity": 0.05115712545676005,
+        "precision": 0.6455868971792539,
+        "balancedAccuracy": 0.5227754793366491,
+        "counts": {
+          "tp": 2838,
+          "fp": 1558,
+          "tn": 84,
+          "fn": 16
+        }
+      },
+      {
+        "threshold": 0.25,
+        "sensitivity": 0.9929922915206727,
+        "specificity": 0.0682095006090134,
+        "precision": 0.6494042163153071,
+        "balancedAccuracy": 0.5306008960648431,
+        "counts": {
+          "tp": 2834,
+          "fp": 1530,
+          "tn": 112,
+          "fn": 20
+        }
+      },
+      {
+        "threshold": 0.26,
+        "sensitivity": 0.9908899789768746,
+        "specificity": 0.08952496954933009,
+        "precision": 0.6541753411982419,
+        "balancedAccuracy": 0.5402074742631023,
+        "counts": {
+          "tp": 2828,
+          "fp": 1495,
+          "tn": 147,
+          "fn": 26
+        }
+      },
+      {
+        "threshold": 0.27,
+        "sensitivity": 0.98843728100911,
+        "specificity": 0.10475030450669914,
+        "precision": 0.6574225122349103,
+        "balancedAccuracy": 0.5465937927579045,
+        "counts": {
+          "tp": 2821,
+          "fp": 1470,
+          "tn": 172,
+          "fn": 33
+        }
+      },
+      {
+        "threshold": 0.28,
+        "sensitivity": 0.9852838121934128,
+        "specificity": 0.12667478684531058,
+        "precision": 0.6622703721149317,
+        "balancedAccuracy": 0.5559792995193616,
+        "counts": {
+          "tp": 2812,
+          "fp": 1434,
+          "tn": 208,
+          "fn": 42
+        }
+      },
+      {
+        "threshold": 0.29,
+        "sensitivity": 0.9828311142256482,
+        "specificity": 0.146163215590743,
+        "precision": 0.6667458996909912,
+        "balancedAccuracy": 0.5644971649081956,
+        "counts": {
+          "tp": 2805,
+          "fp": 1402,
+          "tn": 240,
+          "fn": 49
+        }
+      },
+      {
+        "threshold": 0.3,
+        "sensitivity": 0.9807288016818501,
+        "specificity": 0.16199756394640683,
+        "precision": 0.6704191616766467,
+        "balancedAccuracy": 0.5713631828141285,
+        "counts": {
+          "tp": 2799,
+          "fp": 1376,
+          "tn": 266,
+          "fn": 55
+        }
+      },
+      {
+        "threshold": 0.31,
+        "sensitivity": 0.9716187806587246,
+        "specificity": 0.19549330085261876,
+        "precision": 0.67733268197362,
+        "balancedAccuracy": 0.5835560407556717,
+        "counts": {
+          "tp": 2773,
+          "fp": 1321,
+          "tn": 321,
+          "fn": 81
+        }
+      },
+      {
+        "threshold": 0.32,
+        "sensitivity": 0.9632095304835319,
+        "specificity": 0.2143727161997564,
+        "precision": 0.680614013369646,
+        "balancedAccuracy": 0.5887911233416441,
+        "counts": {
+          "tp": 2749,
+          "fp": 1290,
+          "tn": 352,
+          "fn": 105
+        }
+      },
+      {
+        "threshold": 0.33,
+        "sensitivity": 0.9572529782761037,
+        "specificity": 0.23020706455542023,
+        "precision": 0.6836836836836837,
+        "balancedAccuracy": 0.5937300214157619,
+        "counts": {
+          "tp": 2732,
+          "fp": 1264,
+          "tn": 378,
+          "fn": 122
+        }
+      },
+      {
+        "threshold": 0.34,
+        "sensitivity": 0.9502452697967765,
+        "specificity": 0.2515225334957369,
+        "precision": 0.6881502156812992,
+        "balancedAccuracy": 0.6008839016462567,
+        "counts": {
+          "tp": 2712,
+          "fp": 1229,
+          "tn": 413,
+          "fn": 142
+        }
+      },
+      {
+        "threshold": 0.35,
+        "sensitivity": 0.9456902592852138,
+        "specificity": 0.27040194884287455,
+        "precision": 0.6925840390043624,
+        "balancedAccuracy": 0.6080461040640441,
+        "counts": {
+          "tp": 2699,
+          "fp": 1198,
+          "tn": 444,
+          "fn": 155
+        }
+      },
+      {
+        "threshold": 0.36,
+        "sensitivity": 0.9404344779257183,
+        "specificity": 0.279537149817296,
+        "precision": 0.6940780967158003,
+        "balancedAccuracy": 0.6099858138715072,
+        "counts": {
+          "tp": 2684,
+          "fp": 1183,
+          "tn": 459,
+          "fn": 170
+        }
+      },
+      {
+        "threshold": 0.37,
+        "sensitivity": 0.9309740714786265,
+        "specificity": 0.29598051157125455,
+        "precision": 0.6968266456858117,
+        "balancedAccuracy": 0.6134772915249406,
+        "counts": {
+          "tp": 2657,
+          "fp": 1156,
+          "tn": 486,
+          "fn": 197
+        }
+      },
+      {
+        "threshold": 0.38,
+        "sensitivity": 0.9232655921513665,
+        "specificity": 0.31242387332521315,
+        "precision": 0.7000531349628055,
+        "balancedAccuracy": 0.6178447327382899,
+        "counts": {
+          "tp": 2635,
+          "fp": 1129,
+          "tn": 513,
+          "fn": 219
+        }
+      },
+      {
+        "threshold": 0.39,
+        "sensitivity": 0.918009810791871,
+        "specificity": 0.32521315468940315,
+        "precision": 0.7027896995708155,
+        "balancedAccuracy": 0.6216114827406372,
+        "counts": {
+          "tp": 2620,
+          "fp": 1108,
+          "tn": 534,
+          "fn": 234
+        }
+      },
+      {
+        "threshold": 0.4,
+        "sensitivity": 0.9117028731604765,
+        "specificity": 0.3392204628501827,
+        "precision": 0.7057228098725251,
+        "balancedAccuracy": 0.6254616680053295,
+        "counts": {
+          "tp": 2602,
+          "fp": 1085,
+          "tn": 557,
+          "fn": 252
+        }
+      },
+      {
+        "threshold": 0.41,
+        "sensitivity": 0.9025928521373511,
+        "specificity": 0.35505481120584653,
+        "precision": 0.7086657496561211,
+        "balancedAccuracy": 0.6288238316715988,
+        "counts": {
+          "tp": 2576,
+          "fp": 1059,
+          "tn": 583,
+          "fn": 278
+        }
+      },
+      {
+        "threshold": 0.42,
+        "sensitivity": 0.8969866853538893,
+        "specificity": 0.3684531059683313,
+        "precision": 0.7117041979427301,
+        "balancedAccuracy": 0.6327198956611103,
+        "counts": {
+          "tp": 2560,
+          "fp": 1037,
+          "tn": 605,
+          "fn": 294
+        }
+      },
+      {
+        "threshold": 0.43,
+        "sensitivity": 0.886124737210932,
+        "specificity": 0.3745432399512789,
+        "precision": 0.7111923509561305,
+        "balancedAccuracy": 0.6303339885811055,
+        "counts": {
+          "tp": 2529,
+          "fp": 1027,
+          "tn": 615,
+          "fn": 325
+        }
+      },
+      {
+        "threshold": 0.44,
+        "sensitivity": 0.8756131744919411,
+        "specificity": 0.3879415347137637,
+        "precision": 0.7131849315068494,
+        "balancedAccuracy": 0.6317773546028524,
+        "counts": {
+          "tp": 2499,
+          "fp": 1005,
+          "tn": 637,
+          "fn": 355
+        }
+      },
+      {
+        "threshold": 0.45,
+        "sensitivity": 0.8710581639803784,
+        "specificity": 0.4037758830694275,
+        "precision": 0.7174603174603175,
+        "balancedAccuracy": 0.6374170235249029,
+        "counts": {
+          "tp": 2486,
+          "fp": 979,
+          "tn": 663,
+          "fn": 368
+        }
+      },
+      {
+        "threshold": 0.46,
+        "sensitivity": 0.8675543097407148,
+        "specificity": 0.41473812423873324,
+        "precision": 0.7203956939191155,
+        "balancedAccuracy": 0.641146216989724,
+        "counts": {
+          "tp": 2476,
+          "fp": 961,
+          "tn": 681,
+          "fn": 378
+        }
+      },
+      {
+        "threshold": 0.47,
+        "sensitivity": 0.8605466012613875,
+        "specificity": 0.43057247259439707,
+        "precision": 0.7242701268062518,
+        "balancedAccuracy": 0.6455595369278923,
+        "counts": {
+          "tp": 2456,
+          "fp": 935,
+          "tn": 707,
+          "fn": 398
+        }
+      },
+      {
+        "threshold": 0.48,
+        "sensitivity": 0.8538892782060267,
+        "specificity": 0.4445797807551766,
+        "precision": 0.7276799044490893,
+        "balancedAccuracy": 0.6492345294806017,
+        "counts": {
+          "tp": 2437,
+          "fp": 912,
+          "tn": 730,
+          "fn": 417
+        }
+      },
+      {
+        "threshold": 0.49,
+        "sensitivity": 0.8475823405746321,
+        "specificity": 0.4598051157125457,
+        "precision": 0.7316999395039322,
+        "balancedAccuracy": 0.6536937281435888,
+        "counts": {
+          "tp": 2419,
+          "fp": 887,
+          "tn": 755,
+          "fn": 435
+        }
+      },
+      {
+        "threshold": 0.5,
+        "sensitivity": 0.8409250175192712,
+        "specificity": 0.4707673568818514,
+        "precision": 0.7341694707861731,
+        "balancedAccuracy": 0.6558461872005613,
+        "counts": {
+          "tp": 2400,
+          "fp": 869,
+          "tn": 773,
+          "fn": 454
+        }
+      },
+      {
+        "threshold": 0.51,
+        "sensitivity": 0.8342676944639102,
+        "specificity": 0.4774665042630938,
+        "precision": 0.735103426983637,
+        "balancedAccuracy": 0.6558670993635021,
+        "counts": {
+          "tp": 2381,
+          "fp": 858,
+          "tn": 784,
+          "fn": 473
+        }
+      },
+      {
+        "threshold": 0.52,
+        "sensitivity": 0.8269096005606167,
+        "specificity": 0.4884287454323995,
+        "precision": 0.7375,
+        "balancedAccuracy": 0.6576691729965081,
+        "counts": {
+          "tp": 2360,
+          "fp": 840,
+          "tn": 802,
+          "fn": 494
+        }
+      },
+      {
+        "threshold": 0.53,
+        "sensitivity": 0.8206026629292221,
+        "specificity": 0.502436053593179,
+        "precision": 0.7413738524849636,
+        "balancedAccuracy": 0.6615193582612006,
+        "counts": {
+          "tp": 2342,
+          "fp": 817,
+          "tn": 825,
+          "fn": 512
+        }
+      },
+      {
+        "threshold": 0.54,
+        "sensitivity": 0.8135949544498949,
+        "specificity": 0.5146163215590743,
+        "precision": 0.7444693812119269,
+        "balancedAccuracy": 0.6641056380044846,
+        "counts": {
+          "tp": 2322,
+          "fp": 797,
+          "tn": 845,
+          "fn": 532
+        }
+      },
+      {
+        "threshold": 0.55,
+        "sensitivity": 0.8076384022424667,
+        "specificity": 0.5286236297198539,
+        "precision": 0.7486196817148425,
+        "balancedAccuracy": 0.6681310159811603,
+        "counts": {
+          "tp": 2305,
+          "fp": 774,
+          "tn": 868,
+          "fn": 549
+        }
+      },
+      {
+        "threshold": 0.56,
+        "sensitivity": 0.803083391730904,
+        "specificity": 0.5401948842874543,
+        "precision": 0.7522152937315392,
+        "balancedAccuracy": 0.6716391380091792,
+        "counts": {
+          "tp": 2292,
+          "fp": 755,
+          "tn": 887,
+          "fn": 562
+        }
+      },
+      {
+        "threshold": 0.57,
+        "sensitivity": 0.7925718290119131,
+        "specificity": 0.5566382460414129,
+        "precision": 0.7565217391304347,
+        "balancedAccuracy": 0.674605037526663,
+        "counts": {
+          "tp": 2262,
+          "fp": 728,
+          "tn": 914,
+          "fn": 592
+        }
+      },
+      {
+        "threshold": 0.58,
+        "sensitivity": 0.7806587245970568,
+        "specificity": 0.5749086479902558,
+        "precision": 0.7614490772385509,
+        "balancedAccuracy": 0.6777836862936563,
+        "counts": {
+          "tp": 2228,
+          "fp": 698,
+          "tn": 944,
+          "fn": 626
+        }
+      },
+      {
+        "threshold": 0.59,
+        "sensitivity": 0.7648913805185704,
+        "specificity": 0.5937880633373934,
+        "precision": 0.7659649122807017,
+        "balancedAccuracy": 0.679339721927982,
+        "counts": {
+          "tp": 2183,
+          "fp": 667,
+          "tn": 975,
+          "fn": 671
+        }
+      },
+      {
+        "threshold": 0.6,
+        "sensitivity": 0.7578836720392431,
+        "specificity": 0.6090133982947625,
+        "precision": 0.7711229946524064,
+        "balancedAccuracy": 0.6834485351670028,
+        "counts": {
+          "tp": 2163,
+          "fp": 642,
+          "tn": 1000,
+          "fn": 691
+        }
+      },
+      {
+        "threshold": 0.61,
+        "sensitivity": 0.7431674842326559,
+        "specificity": 0.6218026796589525,
+        "precision": 0.7735229759299781,
+        "balancedAccuracy": 0.6824850819458042,
+        "counts": {
+          "tp": 2121,
+          "fp": 621,
+          "tn": 1021,
+          "fn": 733
+        }
+      },
+      {
+        "threshold": 0.62,
+        "sensitivity": 0.7291520672740014,
+        "specificity": 0.6400730816077954,
+        "precision": 0.7788173652694611,
+        "balancedAccuracy": 0.6846125744408984,
+        "counts": {
+          "tp": 2081,
+          "fp": 591,
+          "tn": 1051,
+          "fn": 773
+        }
+      },
+      {
+        "threshold": 0.63,
+        "sensitivity": 0.717238962859145,
+        "specificity": 0.6504263093788063,
+        "precision": 0.7809996184662342,
+        "balancedAccuracy": 0.6838326361189757,
+        "counts": {
+          "tp": 2047,
+          "fp": 574,
+          "tn": 1068,
+          "fn": 807
+        }
+      },
+      {
+        "threshold": 0.64,
+        "sensitivity": 0.708479327259986,
+        "specificity": 0.6595615103532277,
+        "precision": 0.7834172801239829,
+        "balancedAccuracy": 0.6840204188066068,
+        "counts": {
+          "tp": 2022,
+          "fp": 559,
+          "tn": 1083,
+          "fn": 832
+        }
+      },
+      {
+        "threshold": 0.65,
+        "sensitivity": 0.7000700770847933,
+        "specificity": 0.6686967113276492,
+        "precision": 0.7859952793076318,
+        "balancedAccuracy": 0.6843833942062212,
+        "counts": {
+          "tp": 1998,
+          "fp": 544,
+          "tn": 1098,
+          "fn": 856
+        }
+      },
+      {
+        "threshold": 0.66,
+        "sensitivity": 0.6906096706377015,
+        "specificity": 0.6778319123020706,
+        "precision": 0.7884,
+        "balancedAccuracy": 0.6842207914698861,
+        "counts": {
+          "tp": 1971,
+          "fp": 529,
+          "tn": 1113,
+          "fn": 883
+        }
+      },
+      {
+        "threshold": 0.67,
+        "sensitivity": 0.6790469516468115,
+        "specificity": 0.6833130328867235,
+        "precision": 0.7884458909682669,
+        "balancedAccuracy": 0.6811799922667675,
+        "counts": {
+          "tp": 1938,
+          "fp": 520,
+          "tn": 1122,
+          "fn": 916
+        }
+      },
+      {
+        "threshold": 0.68,
+        "sensitivity": 0.6657323055360898,
+        "specificity": 0.692448233861145,
+        "precision": 0.7900207900207901,
+        "balancedAccuracy": 0.6790902696986174,
+        "counts": {
+          "tp": 1900,
+          "fp": 505,
+          "tn": 1137,
+          "fn": 954
+        }
+      },
+      {
+        "threshold": 0.69,
+        "sensitivity": 0.6545199719691661,
+        "specificity": 0.6942752740560292,
+        "precision": 0.7881856540084389,
+        "balancedAccuracy": 0.6743976230125976,
+        "counts": {
+          "tp": 1868,
+          "fp": 502,
+          "tn": 1140,
+          "fn": 986
+        }
+      },
+      {
+        "threshold": 0.7,
+        "sensitivity": 0.6359495444989488,
+        "specificity": 0.7064555420219245,
+        "precision": 0.7901610796691336,
+        "balancedAccuracy": 0.6712025432604367,
+        "counts": {
+          "tp": 1815,
+          "fp": 482,
+          "tn": 1160,
+          "fn": 1039
+        }
+      },
+      {
+        "threshold": 0.71,
+        "sensitivity": 0.6201822004204625,
+        "specificity": 0.7149817295980512,
+        "precision": 0.7908847184986595,
+        "balancedAccuracy": 0.6675819650092568,
+        "counts": {
+          "tp": 1770,
+          "fp": 468,
+          "tn": 1174,
+          "fn": 1084
+        }
+      },
+      {
+        "threshold": 0.72,
+        "sensitivity": 0.6040644709180099,
+        "specificity": 0.7277710109622412,
+        "precision": 0.7941040994933211,
+        "balancedAccuracy": 0.6659177409401256,
+        "counts": {
+          "tp": 1724,
+          "fp": 447,
+          "tn": 1195,
+          "fn": 1130
+        }
+      },
+      {
+        "threshold": 0.73,
+        "sensitivity": 0.5805886475122635,
+        "specificity": 0.743605359317905,
+        "precision": 0.7974013474494707,
+        "balancedAccuracy": 0.6620970034150842,
+        "counts": {
+          "tp": 1657,
+          "fp": 421,
+          "tn": 1221,
+          "fn": 1197
+        }
+      },
+      {
+        "threshold": 0.74,
+        "sensitivity": 0.5620182200420463,
+        "specificity": 0.7521315468940317,
+        "precision": 0.7976131277971159,
+        "balancedAccuracy": 0.657074883468039,
+        "counts": {
+          "tp": 1604,
+          "fp": 407,
+          "tn": 1235,
+          "fn": 1250
+        }
+      },
+      {
+        "threshold": 0.75,
+        "sensitivity": 0.5466012613875263,
+        "specificity": 0.7630937880633374,
+        "precision": 0.8004104669061057,
+        "balancedAccuracy": 0.6548475247254318,
+        "counts": {
+          "tp": 1560,
+          "fp": 389,
+          "tn": 1253,
+          "fn": 1294
+        }
+      },
+      {
+        "threshold": 0.76,
+        "sensitivity": 0.5091100210231254,
+        "specificity": 0.7831912302070646,
+        "precision": 0.8032061912658928,
+        "balancedAccuracy": 0.6461506256150951,
+        "counts": {
+          "tp": 1453,
+          "fp": 356,
+          "tn": 1286,
+          "fn": 1401
+        }
+      },
+      {
+        "threshold": 0.77,
+        "sensitivity": 0.48248072880168186,
+        "specificity": 0.7953714981729598,
+        "precision": 0.8038528896672504,
+        "balancedAccuracy": 0.6389261134873209,
+        "counts": {
+          "tp": 1377,
+          "fp": 336,
+          "tn": 1306,
+          "fn": 1477
+        }
+      },
+      {
+        "threshold": 0.78,
+        "sensitivity": 0.4432375613174492,
+        "specificity": 0.8081607795371498,
+        "precision": 0.8006329113924051,
+        "balancedAccuracy": 0.6256991704272995,
+        "counts": {
+          "tp": 1265,
+          "fp": 315,
+          "tn": 1327,
+          "fn": 1589
+        }
+      },
+      {
+        "threshold": 0.79,
+        "sensitivity": 0.39558514365802383,
+        "specificity": 0.8313032886723508,
+        "precision": 0.8029871977240398,
+        "balancedAccuracy": 0.6134442161651873,
+        "counts": {
+          "tp": 1129,
+          "fp": 277,
+          "tn": 1365,
+          "fn": 1725
+        }
+      },
+      {
+        "threshold": 0.8,
+        "sensitivity": 0.3549404344779257,
+        "specificity": 0.8495736906211937,
+        "precision": 0.803968253968254,
+        "balancedAccuracy": 0.6022570625495597,
+        "counts": {
+          "tp": 1013,
+          "fp": 247,
+          "tn": 1395,
+          "fn": 1841
+        }
+      },
+      {
+        "threshold": 0.81,
+        "sensitivity": 0.2925718290119131,
+        "specificity": 0.8745432399512789,
+        "precision": 0.8021133525456292,
+        "balancedAccuracy": 0.583557534481596,
+        "counts": {
+          "tp": 835,
+          "fp": 206,
+          "tn": 1436,
+          "fn": 2019
+        }
+      },
+      {
+        "threshold": 0.82,
+        "sensitivity": 0.23686054660126138,
+        "specificity": 0.9013398294762485,
+        "precision": 0.8066825775656324,
+        "balancedAccuracy": 0.569100188038755,
+        "counts": {
+          "tp": 676,
+          "fp": 162,
+          "tn": 1480,
+          "fn": 2178
+        }
+      },
+      {
+        "threshold": 0.83,
+        "sensitivity": 0.15767344078486334,
+        "specificity": 0.9390986601705238,
+        "precision": 0.8181818181818182,
+        "balancedAccuracy": 0.5483860504776936,
+        "counts": {
+          "tp": 450,
+          "fp": 100,
+          "tn": 1542,
+          "fn": 2404
+        }
+      },
+      {
+        "threshold": 0.84,
+        "sensitivity": 0.07708479327259986,
+        "specificity": 0.9738124238733252,
+        "precision": 0.8365019011406845,
+        "balancedAccuracy": 0.5254486085729625,
+        "counts": {
+          "tp": 220,
+          "fp": 43,
+          "tn": 1599,
+          "fn": 2634
+        }
+      },
+      {
+        "threshold": 0.85,
+        "sensitivity": 0.029782761037140854,
+        "specificity": 0.9933008526187577,
+        "precision": 0.8854166666666666,
+        "balancedAccuracy": 0.5115418068279493,
+        "counts": {
+          "tp": 85,
+          "fp": 11,
+          "tn": 1631,
+          "fn": 2769
+        }
+      },
+      {
+        "threshold": 0.86,
+        "sensitivity": 0.011562718990889979,
+        "specificity": 0.9957369062119367,
+        "precision": 0.825,
+        "balancedAccuracy": 0.5036498126014133,
+        "counts": {
+          "tp": 33,
+          "fp": 7,
+          "tn": 1635,
+          "fn": 2821
+        }
+      },
+      {
+        "threshold": 0.87,
+        "sensitivity": 0.003153468815697267,
+        "specificity": 0.9981729598051157,
+        "precision": 0.75,
+        "balancedAccuracy": 0.5006632143104065,
+        "counts": {
+          "tp": 9,
+          "fp": 3,
+          "tn": 1639,
+          "fn": 2845
+        }
+      },
+      {
+        "threshold": 0.88,
+        "sensitivity": 0.0,
+        "specificity": 0.9993909866017052,
+        "precision": 0.0,
+        "balancedAccuracy": 0.4996954933008526,
+        "counts": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 1641,
+          "fn": 2854
+        }
+      },
+      {
+        "threshold": 0.89,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1642,
+          "fn": 2854
+        }
+      },
+      {
+        "threshold": 0.9,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1642,
+          "fn": 2854
+        }
+      },
+      {
+        "threshold": 0.91,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1642,
+          "fn": 2854
+        }
+      },
+      {
+        "threshold": 0.92,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1642,
+          "fn": 2854
+        }
+      },
+      {
+        "threshold": 0.93,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1642,
+          "fn": 2854
+        }
+      },
+      {
+        "threshold": 0.94,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1642,
+          "fn": 2854
+        }
+      },
+      {
+        "threshold": 0.95,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1642,
+          "fn": 2854
+        }
+      },
+      {
+        "threshold": 0.96,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1642,
+          "fn": 2854
+        }
+      },
+      {
+        "threshold": 0.97,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1642,
+          "fn": 2854
+        }
+      },
+      {
+        "threshold": 0.98,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1642,
+          "fn": 2854
+        }
+      },
+      {
+        "threshold": 0.99,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "balancedAccuracy": 0.5,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1642,
+          "fn": 2854
+        }
+      }
+    ]
+  },
+  "whatIf": {
+    "verdict": {
+      "level": "info",
+      "text": "With every control at its typical value, the model estimates a 83.6% chance of Currently using contraception. Move the controls to see how the estimate changes."
+    },
+    "baselineRisk": 0.8355322426244827,
+    "controls": [
+      {
+        "column": "age",
+        "label": "Age",
+        "kind": "slider",
+        "unit": "years",
+        "min": 16.0,
+        "max": 49.0,
+        "step": 1.0,
+        "default": 31.0,
+        "options": null,
+        "linked": null,
+        "spline": {
+          "terms": [
+            "age[curve 1]",
+            "age[curve 2]",
+            "age[curve 3]"
+          ],
+          "knots": [
+            18.0,
+            27.0,
+            35.0,
+            46.0
+          ],
+          "mean": [
+            31.28215619996442,
+            6.432993827150259,
+            1.225025674823312
+          ],
+          "sd": [
+            8.786102993453547,
+            8.039417969068234,
+            2.002701494223826
+          ]
+        }
+      },
+      {
+        "column": "school",
+        "label": "Schooling",
+        "kind": "select",
+        "unit": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "default": 0.0,
+        "options": [
+          {
+            "label": "Primary",
+            "term": null
+          },
+          {
+            "label": "Secondary",
+            "term": "school[Secondary]"
+          },
+          {
+            "label": "College",
+            "term": "school[College]"
+          },
+          {
+            "label": "University",
+            "term": "school[University]"
+          },
+          {
+            "label": "Post-primary vocational",
+            "term": "school[Post-primary vocational]"
+          },
+          {
+            "label": "Never",
+            "term": "school[Never]"
+          }
+        ],
+        "linked": null
+      },
+      {
+        "column": "marital_status",
+        "label": "Marital status",
+        "kind": "select",
+        "unit": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "default": 0.0,
+        "options": [
+          {
+            "label": "Married",
+            "term": null
+          },
+          {
+            "label": "Never in union",
+            "term": "marital_status[Never in union]"
+          },
+          {
+            "label": "Divorced or separated",
+            "term": "marital_status[Divorced or separated]"
+          },
+          {
+            "label": "Living with partner",
+            "term": "marital_status[Living with partner]"
+          },
+          {
+            "label": "Widowed",
+            "term": "marital_status[Widowed]"
+          }
+        ],
+        "linked": null
+      },
+      {
+        "column": "urban",
+        "label": "Urban (vs rural)",
+        "kind": "toggle",
+        "unit": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "default": 0.0,
+        "options": [
+          {
+            "label": "No",
+            "term": null
+          },
+          {
+            "label": "Yes",
+            "term": "urban"
+          }
+        ],
+        "linked": null
+      }
+    ],
+    "intercept": 1.180828089365404,
+    "betas": {
+      "age[curve 1]": 1.3312958780443038,
+      "age[curve 2]": -3.0231873165666547,
+      "age[curve 3]": 1.5379039823118321,
+      "school[Secondary]": -0.006649813171541119,
+      "school[College]": -0.23406184794931156,
+      "school[University]": -0.30783270784089817,
+      "school[Post-primary vocational]": -0.2088311642975719,
+      "school[Never]": -1.1985933611896704,
+      "marital_status[Never in union]": -1.583346481449653,
+      "marital_status[Divorced or separated]": -1.2916592794397186,
+      "marital_status[Living with partner]": -0.019383034040020265,
+      "marital_status[Widowed]": -1.1362517259871026,
+      "urban": 0.03258992575187133
+    },
+    "covariance": {
+      "terms": [
+        "const",
+        "age[curve 1]",
+        "age[curve 2]",
+        "age[curve 3]",
+        "school[Secondary]",
+        "school[College]",
+        "school[University]",
+        "school[Post-primary vocational]",
+        "school[Never]",
+        "marital_status[Never in union]",
+        "marital_status[Divorced or separated]",
+        "marital_status[Living with partner]",
+        "marital_status[Widowed]",
+        "urban"
+      ],
+      "matrix": [
+        [
+          0.0033476197045431955,
+          -0.0009269968602319579,
+          0.00014176227887846012,
+          0.0001738926475845401,
+          -0.00218196790452894,
+          -0.0019541381540179275,
+          -0.0016700063952350842,
+          -0.002561917749949065,
+          -0.002291699049638313,
+          -0.0017973631612118871,
+          -0.0016358149517220362,
+          -0.0018458830476268556,
+          -0.0017263985903622275,
+          -0.0010766715411982088
+        ],
+        [
+          -0.0009269968602319724,
+          0.029563989245721574,
+          -0.07715207134911205,
+          0.05143040999851053,
+          0.001086744151887049,
+          -0.0022899409413805966,
+          -0.003219015603924024,
+          8.261933261419246e-05,
+          -0.00029012165692708034,
+          0.006083326037732899,
+          6.221917971620502e-06,
+          0.0007080841553288821,
+          0.00033875657896848997,
+          -0.0005665348019860098
+        ],
+        [
+          0.00014176227887850541,
+          -0.07715207134911231,
+          0.23878348854759518,
+          -0.16999099730011616,
+          -0.0007796268786933495,
+          0.0066487634429107725,
+          0.00953162687706359,
+          0.0015921095476823471,
+          -0.0006209965841763012,
+          -0.009393785024459181,
+          -6.0297438887603197e-05,
+          0.00021090133469230668,
+          -0.002095625096424255,
+          0.0012764151468156427
+        ],
+        [
+          0.00017389264758450876,
+          0.0514304099985108,
+          -0.16999099730011646,
+          0.12460591304027273,
+          0.00013207885335654173,
+          -0.004381230293325547,
+          -0.006506184816323715,
+          -0.0013718660660574952,
+          0.0007897500109175931,
+          0.005039854178683644,
+          0.00028830037428332364,
+          -0.0004729248726911959,
+          0.001026686246013448,
+          -0.0007304701270786139
+        ],
+        [
+          -0.00218196790452894,
+          0.0010867441518870283,
+          -0.0007796268786932801,
+          0.0001320788533564911,
+          0.005612472730880114,
+          0.002783086333448119,
+          0.0030032474273062274,
+          0.0023901972711071555,
+          0.001959123386224955,
+          -0.0008649987831607094,
+          0.00022835929239460248,
+          0.00018701722744412177,
+          0.0005480905865015404,
+          -0.0006031915089573855
+        ],
+        [
+          -0.0019541381540179267,
+          -0.002289940941380599,
+          0.006648763442910761,
+          -0.004381230293325532,
+          0.0027830863334481174,
+          0.009510857716168004,
+          0.00344735068637067,
+          0.0023007468100881517,
+          0.0020706234492621762,
+          -0.0015808982269725083,
+          0.00044351114779862864,
+          5.397024014235949e-05,
+          0.000789289697540287,
+          -0.0009311862751519895
+        ],
+        [
+          -0.0016700063952350826,
+          -0.0032190156039240353,
+          0.009531626877063597,
+          -0.00650618481632371,
+          0.0030032474273062257,
+          0.0034473506863706717,
+          0.026088512435223338,
+          0.0022797404540273345,
+          0.002001183573037092,
+          -0.002324941712932367,
+          0.00039206732543418813,
+          -0.00011108904521365604,
+          0.0006942721320819399,
+          -0.0015374069901221224
+        ],
+        [
+          -0.0025619177499490654,
+          8.261933261417815e-05,
+          0.0015921095476823864,
+          -0.001371866066057521,
+          0.0023901972711071555,
+          0.0023007468100881535,
+          0.002279740454027336,
+          0.045952324801153,
+          0.002124143791913665,
+          0.0003185891302339486,
+          0.000308128322829657,
+          0.0006094539036542671,
+          0.0006591992859402516,
+          0.0002711591287040883
+        ],
+        [
+          -0.0022916990496383125,
+          -0.00029012165692708094,
+          -0.0006209965841762966,
+          0.0007897500109175886,
+          0.001959123386224955,
+          0.002070623449262176,
+          0.002001183573037092,
+          0.0021241437919136646,
+          0.042000492263891805,
+          0.00035390795163704584,
+          0.000690191362594819,
+          0.0002742275021307019,
+          0.000694800905703903,
+          4.634407607334809e-06
+        ],
+        [
+          -0.001797363161211889,
+          0.006083326037732862,
+          -0.00939378502445904,
+          0.005039854178683536,
+          -0.0008649987831607077,
+          -0.0015808982269725053,
+          -0.0023249417129323612,
+          0.000318589130233951,
+          0.00035390795163704557,
+          0.008918054535075761,
+          0.0018155959991645733,
+          0.0023870119209611056,
+          0.0007414543024724847,
+          -0.00019786619151176756
+        ],
+        [
+          -0.001635814951722036,
+          6.221917971621855e-06,
+          -6.029743888761061e-05,
+          0.0002883003742833288,
+          0.00022835929239460254,
+          0.00044351114779862864,
+          0.0003920673254341881,
+          0.00030812832282965674,
+          0.000690191362594819,
+          0.0018155959991645737,
+          0.010583119316220828,
+          0.0017692061460663265,
+          0.0015080899796462818,
+          -0.0007324434543084133
+        ],
+        [
+          -0.001845883047626855,
+          0.0007080841553288678,
+          0.00021090133469234707,
+          -0.0004729248726912242,
+          0.00018701722744412152,
+          5.3970240142360885e-05,
+          -0.00011108904521365451,
+          0.0006094539036542674,
+          0.00027422750213070154,
+          0.002387011920961104,
+          0.001769206146066326,
+          0.018940609005071773,
+          0.0013934750994657134,
+          -0.0002478754170949056
+        ],
+        [
+          -0.0017263985903622275,
+          0.0003387565789684736,
+          -0.002095625096424204,
+          0.0010266862460134103,
+          0.0005480905865015404,
+          0.0007892896975402881,
+          0.0006942721320819419,
+          0.0006591992859402518,
+          0.0006948009057039028,
+          0.0007414543024724832,
+          0.0015080899796462818,
+          0.0013934750994657138,
+          0.0246751634107208,
+          -3.260070074761789e-05
+        ],
+        [
+          -0.001076671541198209,
+          -0.0005665348019860043,
+          0.0012764151468156243,
+          -0.0007304701270785997,
+          -0.0006031915089573851,
+          -0.00093118627515199,
+          -0.0015374069901221226,
+          0.00027115912870408855,
+          4.6344076073352855e-06,
+          -0.00019786619151176675,
+          -0.0007324434543084129,
+          -0.0002478754170949052,
+          -3.260070074761765e-05,
+          0.004160601153897432
+        ]
+      ]
+    },
+    "note": "Uses the full-data model, not the hold-out model. It shows what the model estimates from patterns in this data, not what would happen if a person changed."
+  },
+  "takeaways": {
+    "verdict": {
+      "level": "warn",
+      "text": "Read the results together with the cautions below."
+    },
+    "headline": "6 of 11 terms show clear evidence of an association with Currently using contraception. Discrimination is acceptable (AUC 0.74).",
+    "bullets": [
+      {
+        "level": "info",
+        "text": "Marital status: Never in union vs Married: 0.21 times the odds (95% CI 0.17 to 0.25).",
+        "topic": "finding"
+      },
+      {
+        "level": "info",
+        "text": "Marital status: Divorced or separated vs Married: 0.27 times the odds (95% CI 0.22 to 0.34).",
+        "topic": "finding"
+      },
+      {
+        "level": "info",
+        "text": "Schooling: Never vs Primary: 0.30 times the odds (95% CI 0.20 to 0.45).",
+        "topic": "finding"
+      },
+      {
+        "level": "info",
+        "text": "Age (curve): not a straight line. The odds are highest at 28.8 and lowest at 49 (joint test, p < 0.001).",
+        "topic": "finding"
+      },
+      {
+        "level": "pass",
+        "text": "Acceptable discrimination. On the unseen test rows the model scores AUC 0.74 (5-fold cross-validation 0.72, 95% CI 0.70 to 0.75). At the chosen cut-off of 0.62 it catches 75% of cases and clears 64% of non-cases.",
+        "topic": "performance"
+      },
+      {
+        "level": "pass",
+        "text": "Predicted risks have about the right spread (calibration slope 1.04, where 1 is perfect). The Hosmer-Lemeshow test finds no clear misfit (p = 0.202).",
+        "topic": "performance"
+      },
+      {
+        "level": "warn",
+        "text": "Removing the 56 most influential rows moves the odds ratio for Schooling: Post-primary vocational vs Primary by 133%. That estimate rests on a few rows, so read it with caution. This is only a check: no row was removed from the model.",
+        "topic": "caution"
+      }
+    ],
+    "nonSignificantNote": "3 predictors show no clear evidence of an association: Schooling, Marital status and Urban (vs rural). They stay in the model. No clear evidence is not evidence that there is no effect.",
+    "caveats": [
+      "These are associations in observational data, not proof that changing a factor changes the outcome.",
+      "Independence of rows is assumed, not tested.",
+      "The model learns from one dataset (Kenya contraceptive use survey). Check it on other populations before relying on it.",
+      "The cut-off was tuned by cross-validation on the training rows; the hold-out test rows were used once.",
+      "This survey was done by phone and the analysis does not use survey weights, so the results describe these respondents, not Kenyan women as a whole.",
+      "Whether a woman is sexually active is not in this file. 'Never in union' may mostly reflect that, so read its large odds ratio as a pattern in who is asked and who needs contraception, not as marital status acting alone."
+    ],
+    "script": {
+      "filename": "logitlab_contraceptives.py",
+      "code": "\"\"\"\nReproduces the LogitLab model for Kenya contraceptive use survey.\n\nCovers the full-data model (sections 02 and 05 of the report): the same rows,\nthe same gap filling, the same encoding and the same fit. The train/test\nevaluation in section 06 is not included.\n\nNeeds pandas, numpy and statsmodels.\nRun it with: python logitlab_contraceptives.py path/to/contraceptives.csv\n\"\"\"\n\nimport sys\n\nimport numpy as np\nimport pandas as pd\nimport statsmodels.api as sm\n\nDATA = sys.argv[1] if len(sys.argv) > 1 else \"contraceptives.csv\"\nTARGET = \"current_user\"\nPOSITIVE = 1  # the outcome value counted as 1\n\ndf = pd.read_csv(DATA)\n# Rows without an outcome cannot teach the model anything, so they are dropped.\ndf = df[df[TARGET].notna()].reset_index(drop=True)\ny = (df[TARGET] == POSITIVE).astype(int)\n\n# Gaps are filled with the values LogitLab chose (section 02's decision log).\ndf[\"marital_status\"] = df[\"marital_status\"].fillna(\"Married\")  # mode\n\n\ndef curve(x, knots, mean, sd):\n    \"\"\"A natural cubic spline basis: the variable itself plus two curvature columns, centred and scaled.\"\"\"\n    t = np.asarray(knots)\n    k = len(t)\n    cube = lambda v: np.clip(v, 0, None) ** 3\n    scale = (t[-1] - t[0]) ** 2\n    cols = [x]\n    for j in range(k - 2):\n        cols.append(\n            (\n                cube(x - t[j])\n                - cube(x - t[k - 2]) * (t[k - 1] - t[j]) / (t[k - 1] - t[k - 2])\n                + cube(x - t[k - 1]) * (t[k - 2] - t[j]) / (t[k - 1] - t[k - 2])\n            )\n            / scale\n        )\n    return (np.column_stack(cols) - np.asarray(mean)) / np.asarray(sd)\n\n\ndef level(value):\n    \"\"\"A level as LogitLab reads it: 1.0 becomes \"1\".\"\"\"\n    if isinstance(value, float) and value.is_integer():\n        return str(int(value))\n    return str(value)\n\n\n# One column per model term, in the model's order.\nX = pd.DataFrame({\"const\": 1.0}, index=df.index)\ncurve_0 = curve(df[\"age\"].astype(float).to_numpy(), [18.0, 27.0, 35.0, 46.0], [31.28215619996442, 6.432993827150259, 1.225025674823312], [8.786102993453547, 8.039417969068234, 2.002701494223826])  # 'age' is modelled with a curve, as you chose\nX[\"age[curve 1]\"] = curve_0[:, 0]\nX[\"age[curve 2]\"] = curve_0[:, 1]\nX[\"age[curve 3]\"] = curve_0[:, 2]\nX[\"school[Secondary]\"] = (df[\"school\"].map(level) == \"Secondary\").astype(float)  # against level \"Primary\"\nX[\"school[College]\"] = (df[\"school\"].map(level) == \"College\").astype(float)  # against level \"Primary\"\nX[\"school[University]\"] = (df[\"school\"].map(level) == \"University\").astype(float)  # against level \"Primary\"\nX[\"school[Post-primary vocational]\"] = (df[\"school\"].map(level) == \"Post-primary vocational\").astype(float)  # against level \"Primary\"\nX[\"school[Never]\"] = (df[\"school\"].map(level) == \"Never\").astype(float)  # against level \"Primary\"\nX[\"marital_status[Never in union]\"] = (df[\"marital_status\"].map(level) == \"Never in union\").astype(float)  # against level \"Married\"\nX[\"marital_status[Divorced or separated]\"] = (df[\"marital_status\"].map(level) == \"Divorced or separated\").astype(float)  # against level \"Married\"\nX[\"marital_status[Living with partner]\"] = (df[\"marital_status\"].map(level) == \"Living with partner\").astype(float)  # against level \"Married\"\nX[\"marital_status[Widowed]\"] = (df[\"marital_status\"].map(level) == \"Widowed\").astype(float)  # against level \"Married\"\nX[\"urban\"] = df[\"urban\"].astype(float)\n\nfit = sm.Logit(y, X).fit(disp=0, maxiter=200)\nprint(fit.summary())\n\n# Odds ratios with 95% intervals: per unit, and per 1 SD for measurements.\nci = fit.conf_int()\nCONTINUOUS = []\nscale = pd.Series(1.0, index=fit.params.index)\nscale[CONTINUOUS] = X[CONTINUOUS].std()\nodds = pd.DataFrame(\n    {\n        \"OR per unit\": np.exp(fit.params),\n        \"low\": np.exp(ci[0]),\n        \"high\": np.exp(ci[1]),\n        \"OR per SD\": np.exp(fit.params * scale),\n        \"p\": fit.pvalues,\n    }\n).drop(index=\"const\")\nprint(odds.round(3))\n"
+    }
+  }
+}

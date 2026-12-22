@@ -27,6 +27,13 @@ export function ModelResults({
     }
   });
 
+  // The three parts of a curve mean nothing alone, so they are read through the curve row instead.
+  const curved = new Set(
+    data.terms.filter((t) => t.kind === "spline").map((t) => t.name),
+  );
+  const coefficients = data.coefficients.filter((c) => !curved.has(c.term));
+  const curves = data.curves ?? [];
+
   return (
     <SectionShell id="model">
       <div className="space-y-8">
@@ -34,12 +41,13 @@ export function ModelResults({
         <FitSummary description={data.description} fit={data.fit} />
         <OddsRatioView
           terms={data.terms}
-          coefficients={data.coefficients}
+          coefficients={coefficients}
+          curves={curves}
           intercept={data.intercept}
           groupOf={groupOf}
           fragile={fragile}
         />
-        <Interpretations coefficients={data.coefficients} />
+        <Interpretations coefficients={coefficients} curves={curves} />
 
         {data.exclusions.length > 0 ? (
           <div>

@@ -15,6 +15,7 @@ ROOT = ENGINE.parents[1]
 sys.path.insert(0, str(ENGINE))
 
 from logitlab_engine.dataset import DatasetMeta  # noqa: E402
+from logitlab_engine.options import Options  # noqa: E402
 from logitlab_engine.pipeline import run_analysis  # noqa: E402
 from logitlab_engine.preview import preview_block  # noqa: E402
 from logitlab_engine.serialize import write_json  # noqa: E402
@@ -25,6 +26,8 @@ CSV = SAMPLES / "framingham.csv"
 OUT = SAMPLES / "framingham.result.json"
 CONTRACEPTIVES_CSV = SAMPLES / "contraceptives.csv"
 CONTRACEPTIVES_OUT = SAMPLES / "contraceptives.result.json"
+# The same survey with age modelled as a curve: a preview for the curve display, not linked from the page.
+CONTRACEPTIVES_CURVE_OUT = SAMPLES / "contraceptives-curve.result.json"
 PREVIEW_OUT = ROOT / "apps" / "web" / "src" / "lib" / "preview.generated.json"
 
 # A small seeded sample with too few events, so the refusal path has a real result to render.
@@ -100,6 +103,16 @@ def main() -> None:
             dataset=contraceptives,
         )
         check_script(write_checked(survey, CONTRACEPTIVES_OUT), CONTRACEPTIVES_CSV)
+
+        curved, _ = run_analysis(
+            pd.read_csv(CONTRACEPTIVES_CSV),
+            contraceptives.name,
+            "sample",
+            csv_name=CONTRACEPTIVES_CSV.name,
+            dataset=contraceptives,
+            options=Options(spline=("age",)),
+        )
+        check_script(write_checked(curved, CONTRACEPTIVES_CURVE_OUT), CONTRACEPTIVES_CSV)
 
     if written["meta"]["status"] == "complete":
         write_json(preview_block(written), PREVIEW_OUT)

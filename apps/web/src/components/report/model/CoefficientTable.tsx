@@ -1,15 +1,17 @@
 import type { OddsRow } from "@/components/report/model/OddsRatioView";
 import { formatDecimal, formatOddsRatio, formatPValue } from "@/lib/format";
-import type { Coefficient } from "@/lib/report/types";
+import type { Coefficient, CurveRow } from "@/lib/report/types";
 
 /** The forest plot's numbers, plus the raw log-odds output for anyone who wants it. */
 export function CoefficientTable({
   rows,
   coefficients,
+  curves,
   intercept,
 }: {
   rows: OddsRow[];
   coefficients: Coefficient[];
+  curves: CurveRow[];
   intercept: number;
 }) {
   return (
@@ -60,6 +62,27 @@ export function CoefficientTable({
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums">
                   {formatPValue(coefficients[i].pValue)}
+                </td>
+              </tr>
+            ))}
+            {curves.map((curve) => (
+              <tr key={curve.column}>
+                <th scope="row" className="px-4 py-3 text-left font-normal">
+                  <span className="font-medium">{curve.label}</span>
+                  <span className="text-ink-faint ml-2 text-xs">
+                    joint test, {curve.df} df
+                  </span>
+                </th>
+                <td
+                  colSpan={2}
+                  className="text-ink-muted px-4 py-3 text-right text-xs"
+                >
+                  a curve, not one odds ratio: see the chart above
+                </td>
+                <td
+                  className={`px-4 py-3 text-right tabular-nums ${curve.significant ? "font-semibold" : ""}`}
+                >
+                  {formatPValue(curve.pValue)}
                 </td>
               </tr>
             ))}

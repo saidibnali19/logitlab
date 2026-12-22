@@ -23,24 +23,30 @@ export function coefficientsCsv(model: Model): string {
     "or_per_sd_high",
     "clear_evidence",
   ];
-  const rows = model.coefficients.map((c) =>
-    [
+  const curved = new Set(
+    model.terms.filter((t) => t.kind === "spline").map((t) => t.name),
+  );
+  const rows = model.coefficients.map((c) => {
+    // A part of a curve has no odds ratio of its own, so those cells stay empty.
+    const part = curved.has(c.term);
+    const or = (value: number) => (part ? "" : value);
+    return [
       c.term,
       c.label,
       c.beta,
       c.se,
       c.z,
       c.pValue,
-      c.orRaw,
-      c.orRawLo,
-      c.orRawHi,
-      c.orStd,
-      c.orStdLo,
-      c.orStdHi,
-      c.significant ? "yes" : "no",
+      or(c.orRaw),
+      or(c.orRawLo),
+      or(c.orRawHi),
+      or(c.orStd),
+      or(c.orStdLo),
+      or(c.orStdHi),
+      part ? "" : c.significant ? "yes" : "no",
     ]
       .map(field)
-      .join(","),
-  );
+      .join(",");
+  });
   return [header.join(","), ...rows].join("\n") + "\n";
 }

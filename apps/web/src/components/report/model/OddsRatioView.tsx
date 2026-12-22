@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { CurveChart } from "@/components/report/model/CurveChart";
 import { CoefficientTable } from "@/components/report/model/CoefficientTable";
 import { ForestPlot } from "@/components/report/model/ForestPlot";
 import {
@@ -9,7 +10,7 @@ import {
   type OddsScale,
 } from "@/components/report/model/ScaleToggle";
 import { formatOddsRatio } from "@/lib/format";
-import type { Coefficient, Term } from "@/lib/report/types";
+import type { Coefficient, CurveRow, Term } from "@/lib/report/types";
 
 /** One term, ready to draw in whichever unit is chosen. */
 export type OddsRow = {
@@ -33,12 +34,14 @@ export type OddsRow = {
 export function OddsRatioView({
   terms,
   coefficients,
+  curves,
   intercept,
   groupOf,
   fragile,
 }: {
   terms: Term[];
   coefficients: Coefficient[];
+  curves: CurveRow[];
   intercept: number;
   groupOf: Record<string, string>;
   fragile: string[];
@@ -85,9 +88,27 @@ export function OddsRatioView({
 
       <div className="mt-4 space-y-6">
         <ForestPlot rows={rows} />
+        {curves.length > 0 ? (
+          <div>
+            <h3 className="text-lg font-semibold">Modelled as a curve</h3>
+            <p className="text-ink-muted mt-1 max-w-xl text-sm">
+              A straight line gives one odds ratio. A curve lets the effect rise
+              and fall, so it is read from the picture and one joint test, not
+              from a single number.
+            </p>
+            <div
+              className={`mt-3 grid grid-cols-1 gap-4 ${curves.length > 1 ? "lg:grid-cols-2" : "max-w-xl"}`}
+            >
+              {curves.map((curve) => (
+                <CurveChart key={curve.column} curve={curve} />
+              ))}
+            </div>
+          </div>
+        ) : null}
         <CoefficientTable
           rows={rows}
           coefficients={coefficients}
+          curves={curves}
           intercept={intercept}
         />
       </div>

@@ -4,6 +4,9 @@ import { REFUSED_SAMPLE_URL } from "@/lib/report/load";
 
 import { useReport } from "./ReportProvider";
 
+/** A second example with age drawn as a curve, for checking the curve display. Development only. */
+const CURVE_PREVIEW_URL = "/samples/contraceptives-curve.result.json";
+
 /** A development-only readout of the report state. Renders nothing in production. */
 export function StateDebugStrip() {
   const { state, loadSample, reset } = useReport();
@@ -39,6 +42,13 @@ export function StateDebugStrip() {
           className="border-line hover:bg-canvas rounded border px-2 py-1"
         >
           Load refusal
+        </button>
+        <button
+          type="button"
+          onClick={() => void loadSample(CURVE_PREVIEW_URL)}
+          className="border-line hover:bg-canvas rounded border px-2 py-1"
+        >
+          Load curve
         </button>
         <button
           type="button"

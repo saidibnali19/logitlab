@@ -1,13 +1,23 @@
-import type { Coefficient } from "@/lib/report/types";
+import type { Coefficient, CurveRow } from "@/lib/report/types";
 
 /** The engine's plain-English reading of each term. Clear evidence first; the rest collapsed. */
 export function Interpretations({
   coefficients,
+  curves,
 }: {
   coefficients: Coefficient[];
+  curves: CurveRow[];
 }) {
-  const clear = coefficients.filter((c) => c.significant);
-  const unclear = coefficients.filter((c) => !c.significant);
+  // A curve reads like a term: it has a label, a sentence and a verdict on its joint test.
+  const asTerm = (c: CurveRow) => ({
+    term: c.column,
+    label: c.label,
+    interpretation: c.interpretation,
+    significant: c.significant,
+  });
+  const all = [...coefficients, ...curves.map(asTerm)];
+  const clear = all.filter((c) => c.significant);
+  const unclear = all.filter((c) => !c.significant);
 
   return (
     <div>
