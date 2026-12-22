@@ -35,7 +35,8 @@
         "levels": [
           "0",
           "1"
-        ]
+        ],
+        "toggle": "exclude"
       },
       {
         "name": "age",
@@ -46,7 +47,8 @@
         "roleSource": "auto",
         "missing": 0,
         "distinct": 39,
-        "levels": null
+        "levels": null,
+        "toggle": "exclude"
       },
       {
         "name": "education",
@@ -62,7 +64,8 @@
           "2",
           "3",
           "4"
-        ]
+        ],
+        "toggle": "exclude"
       },
       {
         "name": "currentSmoker",
@@ -76,7 +79,8 @@
         "levels": [
           "0",
           "1"
-        ]
+        ],
+        "toggle": "exclude"
       },
       {
         "name": "cigsPerDay",
@@ -87,7 +91,8 @@
         "roleSource": "auto",
         "missing": 29,
         "distinct": 33,
-        "levels": null
+        "levels": null,
+        "toggle": "exclude"
       },
       {
         "name": "BPMeds",
@@ -101,7 +106,8 @@
         "levels": [
           "0",
           "1"
-        ]
+        ],
+        "toggle": "exclude"
       },
       {
         "name": "prevalentStroke",
@@ -115,7 +121,8 @@
         "levels": [
           "0",
           "1"
-        ]
+        ],
+        "toggle": "exclude"
       },
       {
         "name": "prevalentHyp",
@@ -129,7 +136,8 @@
         "levels": [
           "0",
           "1"
-        ]
+        ],
+        "toggle": "exclude"
       },
       {
         "name": "diabetes",
@@ -143,7 +151,8 @@
         "levels": [
           "0",
           "1"
-        ]
+        ],
+        "toggle": "exclude"
       },
       {
         "name": "totChol",
@@ -154,7 +163,8 @@
         "roleSource": "auto",
         "missing": 50,
         "distinct": 248,
-        "levels": null
+        "levels": null,
+        "toggle": "exclude"
       },
       {
         "name": "sysBP",
@@ -165,7 +175,8 @@
         "roleSource": "auto",
         "missing": 0,
         "distinct": 234,
-        "levels": null
+        "levels": null,
+        "toggle": "exclude"
       },
       {
         "name": "diaBP",
@@ -176,7 +187,8 @@
         "roleSource": "auto",
         "missing": 0,
         "distinct": 146,
-        "levels": null
+        "levels": null,
+        "toggle": "exclude"
       },
       {
         "name": "BMI",
@@ -187,7 +199,8 @@
         "roleSource": "auto",
         "missing": 19,
         "distinct": 1364,
-        "levels": null
+        "levels": null,
+        "toggle": "exclude"
       },
       {
         "name": "heartRate",
@@ -198,7 +211,8 @@
         "roleSource": "auto",
         "missing": 1,
         "distinct": 73,
-        "levels": null
+        "levels": null,
+        "toggle": "exclude"
       },
       {
         "name": "glucose",
@@ -209,7 +223,8 @@
         "roleSource": "auto",
         "missing": 388,
         "distinct": 143,
-        "levels": null
+        "levels": null,
+        "toggle": "exclude"
       },
       {
         "name": "TenYearCHD",
@@ -223,7 +238,8 @@
         "levels": [
           "No CHD within 10 years",
           "CHD within 10 years"
-        ]
+        ],
+        "toggle": null
       }
     ],
     "target": {

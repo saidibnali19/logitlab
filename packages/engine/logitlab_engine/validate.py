@@ -47,7 +47,7 @@ NESTED: dict[tuple[str, str], list[str]] = {
 }
 
 ITEMS: dict[tuple[str, ...], list[str]] = {
-    ("dataGlance", "columns"): ["name", "label", "type", "role", "roleReason", "roleSource", "missing", "distinct", "levels"],
+    ("dataGlance", "columns"): ["name", "label", "type", "role", "roleReason", "roleSource", "missing", "distinct", "levels", "toggle"],
     ("hygiene", "imputations"): ["column", "label", "method", "skewness", "fillValue", "reason", "before", "after"],
     ("hygiene", "decisionLog"): ["id", "step", "decision", "reason", "automatic", "alternative"],
     ("eda", "histograms"): ["column", "label", "edges", "negative", "positive"],

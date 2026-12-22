@@ -141,6 +141,18 @@ class ColumnInfo:
     auto_reference: str | None = None  # the automatic reference level, set only when the visitor chose another
 
 
+def column_toggle(col: ColumnInfo) -> str | None:
+    """What a visitor may do with this column: leave a predictor out, or put an excluded one back.
+
+    An ID, a constant or free text cannot enter a regression, so it has no toggle. Neither does the outcome.
+    """
+    if col.role == "predictor":
+        return "exclude"
+    if col.role == "excluded" and col.type not in ("id", "constant", "text"):
+        return "include"
+    return None
+
+
 @dataclass
 class Profile:
     columns: list[ColumnInfo]
@@ -522,6 +534,7 @@ def glance_block(profile: Profile, rows: int) -> dict:
                 "missing": c.missing,
                 "distinct": c.distinct,
                 "levels": c.levels,
+                "toggle": column_toggle(c),
             }
             for c in profile.columns
         ],

@@ -34,7 +34,8 @@
         "levels": [
           "Not currently using contraception",
           "Currently using contraception"
-        ]
+        ],
+        "toggle": null
       },
       {
         "name": "age",
@@ -45,7 +46,8 @@
         "roleSource": "auto",
         "missing": 0,
         "distinct": 36,
-        "levels": null
+        "levels": null,
+        "toggle": "exclude"
       },
       {
         "name": "school",
@@ -63,7 +65,8 @@
           "University",
           "Post-primary vocational",
           "Never"
-        ]
+        ],
+        "toggle": "exclude"
       },
       {
         "name": "marital_status",
@@ -80,7 +83,8 @@
           "Divorced or separated",
           "Living with partner",
           "Widowed"
-        ]
+        ],
+        "toggle": "exclude"
       },
       {
         "name": "urban",
@@ -94,7 +98,8 @@
         "levels": [
           "0",
           "1"
-        ]
+        ],
+        "toggle": "exclude"
       }
     ],
     "target": {
