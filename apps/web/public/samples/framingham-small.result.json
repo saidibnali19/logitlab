@@ -402,7 +402,7 @@
         }
       ],
       "action": "kept",
-      "reason": "Extreme values were kept. A value outside the fences is unusual, not necessarily wrong, and in clinical data the extremes are often the high-risk cases a model should learn from."
+      "reason": "Extreme values were kept. A value outside the fences is unusual, not necessarily wrong, and the extremes are often real cases, sometimes the ones a model most needs to learn from."
     },
     "decisionLog": [
       {
@@ -489,7 +489,7 @@
         "id": "d11",
         "step": "outliers",
         "decision": "Flagged unusual values but kept them: Systolic BP (7), Glucose (4), Total cholesterol (3), BMI (3), Heart rate (1).",
-        "reason": "Extreme values were kept. A value outside the fences is unusual, not necessarily wrong, and in clinical data the extremes are often the high-risk cases a model should learn from.",
+        "reason": "Extreme values were kept. A value outside the fences is unusual, not necessarily wrong, and the extremes are often real cases, sometimes the ones a model most needs to learn from.",
         "automatic": true,
         "alternative": "capping the flagged values at the fences"
       },

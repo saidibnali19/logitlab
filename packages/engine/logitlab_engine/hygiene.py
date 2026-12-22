@@ -236,7 +236,7 @@ def hygiene_block(
             "from all rows."
             if capped
             else "Extreme values were kept. A value outside the fences is unusual, not necessarily wrong, "
-            "and in clinical data the extremes are often the high-risk cases a model should learn from."
+            "and the extremes are often real cases, sometimes the ones a model most needs to learn from."
         ),
     }
 
