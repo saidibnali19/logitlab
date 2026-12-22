@@ -50,6 +50,31 @@ class OneSidedColumns(unittest.TestCase):
         self.assertNotIn("rare_note", {f["column"] for f in result["dataGlance"]["flags"]})
 
 
+class NearPerfectCategories(unittest.TestCase):
+    def frame(self, flip: float) -> pd.DataFrame:
+        """Framingham plus a Yes/No text column that copies the outcome, with a share of rows flipped."""
+        df = framingham().copy()
+        rng = np.random.default_rng(5)
+        copy = np.where(df["TenYearCHD"] == 1, "Yes", "No")
+        flipped = rng.random(len(df)) < flip
+        df["recorded_as"] = np.where(flipped, np.where(copy == "Yes", "No", "Yes"), copy)
+        return df
+
+    def test_a_text_column_that_copies_the_outcome_is_flagged_but_kept(self):
+        result = analyse(self.frame(0.01))
+        flag = next(f for f in result["dataGlance"]["flags"] if f["column"] == "recorded_as")
+        self.assertEqual((flag["kind"], flag["level"]), ("leakage", "warn"))
+        column = next(c for c in result["dataGlance"]["columns"] if c["name"] == "recorded_as")
+        self.assertEqual(column["role"], "predictor")  # a warning, never a silent drop
+
+    def test_a_weak_category_is_not_flagged(self):
+        result = analyse(self.frame(0.5))
+        self.assertNotIn("recorded_as", {f["column"] for f in result["dataGlance"]["flags"]})
+
+    def test_framingham_gets_no_leakage_flags(self):
+        self.assertEqual([f for f in analyse()["dataGlance"]["flags"] if f["kind"] == "leakage"], [])
+
+
 class PuttingItBack(unittest.TestCase):
     def test_it_enters_the_model_and_the_choice_is_recorded(self):
         df = with_follow_up()

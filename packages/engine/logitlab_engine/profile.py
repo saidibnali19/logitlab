@@ -374,6 +374,18 @@ def _apply_fill_choices(profile: Profile, options: Options) -> None:
             )
 
 
+def _leakage_flag(col: ColumnInfo, auc: float) -> dict:
+    return {
+        "column": col.name,
+        "related": [],
+        "kind": "leakage",
+        "level": "warn",
+        "message": f"'{col.label}' separates the outcome almost perfectly on its own "
+        f"(single-variable AUC {auc:.2f}). That usually means it is "
+        "recorded after, or derived from, the outcome.",
+    }
+
+
 def _add_flags(profile: Profile, df: pd.DataFrame, y: pd.Series) -> None:
     flags = profile.flags
     predictors = profile.predictors()
@@ -383,17 +395,18 @@ def _add_flags(profile: Profile, df: pd.DataFrame, y: pd.Series) -> None:
     for col in numeric:
         auc = auc_vs_target(df[col.name], y)
         if auc is not None and (auc >= config.LEAKAGE_AUC or auc <= 1 - config.LEAKAGE_AUC):
-            flags.append(
-                {
-                    "column": col.name,
-                    "related": [],
-                    "kind": "leakage",
-                    "level": "warn",
-                    "message": f"'{col.label}' separates the outcome almost perfectly on its own "
-                    f"(single-variable AUC {max(auc, 1 - auc):.2f}). That usually means it is "
-                    "recorded after, or derived from, the outcome.",
-                }
-            )
+            flags.append(_leakage_flag(col, max(auc, 1 - auc)))
+
+    # The same test for categories, text as well as numbers: score each row by the event rate of its level.
+    for col in predictors:
+        is_text_binary = col.type == "binary" and not pd.api.types.is_numeric_dtype(df[col.name])
+        if col.type != "categorical" and not is_text_binary:
+            continue
+        known = df[col.name].notna()
+        rates = y[known].groupby(df.loc[known, col.name]).mean()
+        auc = auc_vs_target(df.loc[known, col.name].map(rates), y[known])
+        if auc is not None and auc >= config.LEAKAGE_AUC:
+            flags.append(_leakage_flag(col, auc))
 
     # Structural redundancy: a 0/1 indicator that equals (amount > 0).
     taken: set[frozenset[str]] = set()
