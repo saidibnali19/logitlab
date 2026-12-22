@@ -3,6 +3,11 @@
 ENGINE_VERSION = "0.1.0"
 SCHEMA_VERSION = 1
 
+# Uploads (version 2)
+UPLOAD_MAX_BYTES = 5_000_000  # a file bigger than this is refused before it is read
+UPLOAD_MAX_ROWS = 50_000
+UPLOAD_MAX_COLUMNS = 60
+
 # Column typing
 CATEGORICAL_MAX_LEVELS = 5  # integer-coded columns with up to this many levels
 TEXT_MAX_LEVELS = 12  # text columns with more levels are treated as free text
