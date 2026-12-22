@@ -3,6 +3,9 @@ import { SCHEMA_VERSION, type AnalysisResult } from "./types";
 /** Where the Framingham sample result lives. Fetched at runtime, never bundled. */
 export const SAMPLE_URL = "/samples/framingham.result.json";
 
+/** The id the analysis service knows the main example by. */
+export const SAMPLE_ID = "framingham";
+
 /** A small Framingham sample the engine refuses: too few events per term. */
 export const REFUSED_SAMPLE_URL = "/samples/framingham-small.result.json";
 

@@ -4,6 +4,7 @@ import { RotateCcw } from "lucide-react";
 
 import type { Meta } from "@/lib/report/types";
 
+import { ChoiceStatus } from "./ChoiceStatus";
 import { useReport } from "./ReportProvider";
 
 /** The slim header shown in place of the hero once a result exists. */
@@ -45,6 +46,8 @@ export function ReportBanner({ meta }: { meta: Meta }) {
             Start over
           </button>
         </div>
+
+        <ChoiceStatus changed={meta.choicesChanged} showReset />
 
         {meta.notes.length > 0 ? (
           <details className="text-ink-muted text-sm">

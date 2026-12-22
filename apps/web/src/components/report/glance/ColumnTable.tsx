@@ -1,4 +1,7 @@
+import { ColumnToggle } from "@/components/report/glance/ColumnToggle";
+import { ChoiceStatus } from "@/components/report/ChoiceStatus";
 import { formatInt, formatPercent } from "@/lib/format";
+import { API_ENABLED } from "@/lib/report/api";
 import type { DataColumn, ColumnRole } from "@/lib/report/types";
 
 // Full class names written out, so Tailwind can always see them.
@@ -28,6 +31,16 @@ export function ColumnTable({
   return (
     <div>
       <h3 className="text-lg font-semibold">Your columns</h3>
+      {/* Only with the analysis service on: the buttons below re-run the analysis. */}
+      {API_ENABLED ? (
+        <div className="mt-2 space-y-2">
+          <p className="text-ink-muted text-sm">
+            You can leave a column out of the model, or put one back. The
+            analysis runs again and the decision log records the change.
+          </p>
+          <ChoiceStatus />
+        </div>
+      ) : null}
       <div className="border-line bg-surface rounded-card mt-3 overflow-x-auto border">
         <table className="w-full min-w-152 text-left text-sm">
           <caption className="sr-only">
@@ -50,6 +63,11 @@ export function ColumnTable({
               <th scope="col" className="px-4 py-3 text-right font-medium">
                 Distinct values
               </th>
+              {API_ENABLED ? (
+                <th scope="col" className="px-4 py-3 text-right font-medium">
+                  In the model
+                </th>
+              ) : null}
             </tr>
           </thead>
           <tbody className="divide-line divide-y">
@@ -85,6 +103,11 @@ export function ColumnTable({
                 <td className="px-4 py-3 text-right tabular-nums">
                   {formatInt(column.distinct)}
                 </td>
+                {API_ENABLED ? (
+                  <td className="px-4 py-3 text-right">
+                    <ColumnToggle column={column} />
+                  </td>
+                ) : null}
               </tr>
             ))}
           </tbody>

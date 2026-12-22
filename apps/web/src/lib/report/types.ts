@@ -59,6 +59,8 @@ export type DataColumn = {
   missing: number;
   distinct: number;
   levels: string[] | null; // categorical levels, reference level first
+  /** What the visitor may do with this column: leave a predictor out, or put a set-aside one back. Null if neither. */
+  toggle: "exclude" | "include" | null;
 };
 
 export type DataFlag = {

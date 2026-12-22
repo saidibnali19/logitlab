@@ -25,13 +25,16 @@ export function DecisionLog({ entries }: { entries: DecisionLogEntry[] }) {
     else groups.push({ step: entry.step, items: [entry] });
   }
 
+  const yours = entries.filter((entry) => !entry.automatic).length;
+
   // Open by default: the log is the heart of this section, not a footnote.
   return (
     <details open className="border-line bg-surface rounded-card group border">
       <summary className="focus-visible:outline-focus rounded-card cursor-pointer px-5 py-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2">
         Decision log
         <span className="text-ink-muted ml-2 text-sm font-normal">
-          {entries.length} automatic choices, each with its reason
+          {entries.length - yours} automatic choices
+          {yours > 0 ? ` and ${yours} of yours` : ""}, each with its reason
         </span>
       </summary>
 
@@ -55,7 +58,14 @@ export function DecisionLog({ entries }: { entries: DecisionLogEntry[] }) {
             <ol className="mt-2 space-y-3">
               {group.items.map((entry) => (
                 <li key={entry.id} className="text-sm">
-                  <p className="font-medium">{entry.decision}</p>
+                  <p className="font-medium">
+                    {entry.decision}
+                    {entry.automatic ? null : (
+                      <span className="badge badge-brand ml-2 align-middle">
+                        Your choice
+                      </span>
+                    )}
+                  </p>
                   <p className="text-ink-muted">{entry.reason}</p>
                   {/* Plain text on purpose: version 1 cannot change a choice, so nothing here may look like a control. */}
                   {entry.alternative ? (
