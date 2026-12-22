@@ -18,6 +18,7 @@ ROOT = ENGINE.parents[1]
 SAMPLES = ROOT / "apps" / "web" / "public" / "samples"
 sys.path.insert(0, str(ENGINE))
 
+from logitlab_engine.dataset import DatasetMeta  # noqa: E402
 from logitlab_engine.pipeline import run_analysis  # noqa: E402
 from logitlab_engine.serialize import clean  # noqa: E402
 from logitlab_engine.validate import validate_result  # noqa: E402
@@ -28,9 +29,12 @@ def framingham() -> pd.DataFrame:
     return pd.read_csv(SAMPLES / "framingham.csv")
 
 
+FRAMINGHAM_META = DatasetMeta.load("framingham")
+
+
 def analyse(df: pd.DataFrame | None = None, options=None, name: str = "Framingham Heart Study") -> dict:
     """Runs the engine and returns the result as the JSON a client would read, after the contract check."""
-    result, _ = run_analysis(framingham() if df is None else df, name, "sample", csv_name="framingham.csv", options=options)
+    result, _ = run_analysis(framingham() if df is None else df, name, "sample", csv_name="framingham.csv", options=options, dataset=FRAMINGHAM_META)
     plain = json.loads(json.dumps(clean(result)))
     problems = validate_result(plain)
     assert not problems, problems

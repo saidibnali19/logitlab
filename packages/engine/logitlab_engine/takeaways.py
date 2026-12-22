@@ -25,7 +25,7 @@ def _lead(c: dict, term: dict) -> str:
     return f"{c['label']}: {c['orRaw']:.2f} times the odds (95% CI {c['orRawLo']:.2f} to {c['orRawHi']:.2f})."
 
 
-def takeaways_block(result: dict) -> dict:
+def takeaways_block(result: dict, extra_caveats: tuple[str, ...] = ()) -> dict:
     model, sens, perf = result["model"], result["sensitivity"], result["performance"]
     assumptions, positive = result["assumptions"], result["dataGlance"]["target"]["positiveLabel"]
     term_of = {t["name"]: t for t in model["terms"]}
@@ -80,6 +80,7 @@ def takeaways_block(result: dict) -> dict:
         "Independence of rows is assumed, not tested.",
         f"The model learns from one dataset ({result['meta']['datasetName']}). Check it on other populations before relying on it.",
         "The cut-off was tuned by cross-validation on the training rows; the hold-out test rows were used once.",
+        *extra_caveats,
     ]
     for check in assumptions["checks"]:
         if check["verdict"]["level"] == "warn":

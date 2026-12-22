@@ -9,12 +9,13 @@ import numpy as np
 import pandas as pd
 
 from . import config
+from .dataset import DatasetMeta
 from .options import MISSING_LEVEL, OPTION_SETS, Options, OptionsError
 
 
-def pretty(name: str) -> str:
-    if name in config.LABELS:
-        return config.LABELS[name]
+def pretty(name: str, labels: dict[str, str] | None = None) -> str:
+    if labels and name in labels:
+        return labels[name]
     spaced = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", name.replace("_", " "))
     return spaced.capitalize()
 
@@ -53,7 +54,10 @@ def detect_type(series: pd.Series, name: str) -> str:
     return "continuous"
 
 
-def choose_target(df: pd.DataFrame, requested: str | None) -> tuple[str, str]:
+def choose_target(
+    df: pd.DataFrame, requested: str | None, declared: tuple[str, str] | None = None
+) -> tuple[str, str]:
+    """The outcome column and why. `declared` is a prepared dataset's own (column, reason)."""
     binary = [c for c in df.columns if df[c].dropna().nunique() == 2]
     if requested is not None:
         if requested not in df.columns:
@@ -65,6 +69,8 @@ def choose_target(df: pd.DataFrame, requested: str | None) -> tuple[str, str]:
             )
         return requested, "You chose this column."
 
+    if declared is not None and declared[0] in binary:
+        return declared
     hinted = [c for c in binary if any(h in c.lower() for h in config.TARGET_HINTS)]
     if hinted:
         pick = hinted[-1]
@@ -79,7 +85,9 @@ def choose_target(df: pd.DataFrame, requested: str | None) -> tuple[str, str]:
     )
 
 
-def encode_target(series: pd.Series, name: str, event: str | None = None) -> tuple[pd.Series, str, str, object]:
+def encode_target(
+    series: pd.Series, name: str, event: str | None = None, target_labels: tuple[str, str] | None = None
+) -> tuple[pd.Series, str, str, object]:
     """Recodes the outcome to 0/1. By default the larger value is the event; `event` flips that."""
     values = sorted(series.dropna().unique(), key=lambda v: (str(type(v)), v))
     texts = [level_text(v) for v in values]
@@ -91,8 +99,8 @@ def encode_target(series: pd.Series, name: str, event: str | None = None) -> tup
     if flipped:
         values = values[::-1]
     mapping = {values[0]: 0, values[1]: 1}
-    if name in config.TARGET_LABELS:
-        negative, positive = config.TARGET_LABELS[name]
+    if target_labels is not None:
+        negative, positive = target_labels
         if flipped:
             negative, positive = positive, negative
     else:
@@ -135,6 +143,7 @@ class Profile:
     counts: dict
     positive_value: object = None  # the raw outcome value counted as 1
     target_user: bool = False  # the visitor picked the outcome column
+    units: dict[str, str] = field(default_factory=dict)  # column -> unit, from the dataset's description
     fill: dict[str, str] = field(default_factory=dict)  # column -> fill method the visitor chose
     cap: dict[str, tuple[float, float]] = field(default_factory=dict)  # column -> (low, high) fences when capping
     flags: list[dict] = field(default_factory=list)
@@ -203,15 +212,17 @@ def build_profile(
     options: Options | None = None,
     positive_value: object = None,
     target_user: bool = False,
+    meta: DatasetMeta | None = None,
 ) -> Profile:
     options = options or Options()
+    meta = meta or DatasetMeta()
     _check_choices(df, target, options)
     columns: list[ColumnInfo] = []
     for name in df.columns:
         series = df[name]
         distinct = int(series.dropna().nunique())
         missing = int(series.isna().sum())
-        label = pretty(name)
+        label = pretty(name, meta.labels)
 
         if name == target:
             columns.append(
@@ -276,6 +287,7 @@ def build_profile(
         counts={"negative": int((y == 0).sum()), "positive": int((y == 1).sum())},
         positive_value=positive_value,
         target_user=target_user,
+        units=dict(meta.units),
     )
     _add_flags(profile, df, y)
     _apply_fill_choices(profile, options)

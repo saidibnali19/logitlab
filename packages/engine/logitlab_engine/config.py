@@ -10,6 +10,7 @@ TEXT_MAX_LEVELS = 12  # text columns with more levels are treated as free text
 # Imputation
 SKEW_THRESHOLD = 1.0  # |skewness| above this -> median, otherwise mean
 HIGH_MISSING_FRACTION = 0.05  # a column missing more than this earns a warning
+MANY_DUPLICATES_FRACTION = 0.10  # more duplicate rows than this share is explained, not just counted
 
 # Flags
 RARE_FRACTION = 0.01  # a binary predictor with a minority group below this
@@ -65,50 +66,14 @@ TARGET_HINTS = (
     "response",
 )
 
-# Display metadata for the Framingham sample. Unknown columns fall back to a
-# prettified version of their name, so uploads still look reasonable.
-LABELS = {
-    "male": "Male (vs female)",
-    "age": "Age",
-    "education": "Education level",
-    "currentSmoker": "Current smoker",
-    "cigsPerDay": "Cigarettes per day",
-    "BPMeds": "On BP medication",
-    "prevalentStroke": "Prior stroke",
-    "prevalentHyp": "Hypertension",
-    "diabetes": "Diabetes",
-    "totChol": "Total cholesterol",
-    "sysBP": "Systolic BP",
-    "diaBP": "Diastolic BP",
-    "BMI": "BMI",
-    "heartRate": "Heart rate",
-    "glucose": "Glucose",
-    "TenYearCHD": "10-year CHD",
-}
-
-UNITS = {
-    "age": "years",
-    "cigsPerDay": "cigarettes",
-    "totChol": "mg/dL",
-    "sysBP": "mmHg",
-    "diaBP": "mmHg",
-    "BMI": "kg/m²",
-    "heartRate": "bpm",
-    "glucose": "mg/dL",
-}
-
 # Units that change in the singular, so a sentence can say "per year", not "per 1 years".
 UNIT_SINGULAR = {
     "years": "year",
     "cigarettes": "cigarette",
 }
 
-TARGET_LABELS = {
-    "TenYearCHD": ("No CHD within 10 years", "CHD within 10 years"),
-}
 
-
-def sample_notes(rows: int, changed: int = 0) -> list[str]:
+def sample_notes(rows: int, changed: int = 0, preparation: tuple[str, ...] = ()) -> list[str]:
     """Plain notes about how the sample analysis was run. Changed choices make the usual notes untrue, so they replace them."""
     if changed:
         plural = "choice differs" if changed == 1 else "choices differ"
@@ -117,8 +82,15 @@ def sample_notes(rows: int, changed: int = 0) -> list[str]:
             "The decision log lists each change.",
             "Coefficients come from an unweighted fit on the rows that were used, with no class weighting.",
         ]
+    # A prepared file was filtered before the engine saw it, so "no rows are removed" would be half the story.
+    rows_note = (
+        f"All {rows:,} rows of this prepared file are used. The engine removes none."
+        if preparation
+        else f"All {rows:,} rows are used. No rows are removed."
+    )
     return [
-        f"All {rows:,} rows are used. No rows are removed.",
+        *preparation,
+        rows_note,
         "No predictor is removed. When an assumption check fails, the tool warns "
         "and runs a sensitivity check instead of dropping the predictor.",
         "Coefficients come from an unweighted fit on all rows, with no class weighting.",

@@ -1,0 +1,34 @@
+{
+  "name": "Framingham Heart Study",
+  "target": null,
+  "targetLabels": ["No CHD within 10 years", "CHD within 10 years"],
+  "labels": {
+    "male": "Male (vs female)",
+    "age": "Age",
+    "education": "Education level",
+    "currentSmoker": "Current smoker",
+    "cigsPerDay": "Cigarettes per day",
+    "BPMeds": "On BP medication",
+    "prevalentStroke": "Prior stroke",
+    "prevalentHyp": "Hypertension",
+    "diabetes": "Diabetes",
+    "totChol": "Total cholesterol",
+    "sysBP": "Systolic BP",
+    "diaBP": "Diastolic BP",
+    "BMI": "BMI",
+    "heartRate": "Heart rate",
+    "glucose": "Glucose",
+    "TenYearCHD": "10-year CHD"
+  },
+  "units": {
+    "age": "years",
+    "cigsPerDay": "cigarettes",
+    "totChol": "mg/dL",
+    "sysBP": "mmHg",
+    "diaBP": "mmHg",
+    "BMI": "kg/m²",
+    "heartRate": "bpm",
+    "glucose": "mg/dL"
+  },
+  "preparation": []
+}

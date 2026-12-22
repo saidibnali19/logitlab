@@ -262,13 +262,17 @@ def hygiene_block(
     if removed_duplicates:
         add(
             "ingest",
-            f"Removed {removed_duplicates} exact duplicate rows.",
+            f"Removed {removed_duplicates:,} exact duplicate rows.",
             "You chose to remove them. Identical rows can be genuine, so the automatic choice keeps them.",
             "keeping the duplicate rows",
             automatic=False,
         )
     elif duplicates:
-        add("ingest", f"Found {duplicates} exact duplicate rows and kept them.", "Identical rows can be genuine, so none are removed without your say-so.", "removing the duplicate rows")
+        reason = "Identical rows can be genuine, so none are removed without your say-so."
+        if duplicates / max(read, 1) > config.MANY_DUPLICATES_FRACTION:
+            # With a handful of coarse columns, many different people share every answer.
+            reason += " Here many rows match because the columns have few distinct values, so they are probably different people, not copies."
+        add("ingest", f"Found {duplicates:,} exact duplicate rows and kept them.", reason, "removing the duplicate rows")
     else:
         add("ingest", "No exact duplicate rows were found.", "Nothing needed removing.")
 

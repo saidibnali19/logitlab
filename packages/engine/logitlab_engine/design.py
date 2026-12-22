@@ -22,7 +22,7 @@ def build_design(imputed: pd.DataFrame, profile: Profile) -> tuple[pd.DataFrame,
 
     for col in profile.predictors():
         series = imputed[col.name]
-        unit = config.UNITS.get(col.name)
+        unit = profile.units.get(col.name)
 
         if col.type == "continuous":
             values = series.astype(float)

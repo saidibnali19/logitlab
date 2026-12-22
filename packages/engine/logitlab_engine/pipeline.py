@@ -8,6 +8,7 @@ import pandas as pd
 
 from . import config
 from .assumptions import build_assumptions
+from .dataset import DatasetMeta
 from .design import build_design
 from .eda import eda_block
 from .hygiene import Imputer, hygiene_block, outlier_fences
@@ -47,8 +48,12 @@ def _sorted_values(series: pd.Series) -> list:
     return sorted(series.dropna().unique(), key=lambda v: (str(type(v)), v))
 
 
-def prepare(df: pd.DataFrame, options: Options | None = None) -> tuple[Prepared, int, int]:
+def prepare(
+    df: pd.DataFrame, options: Options | None = None, meta: DatasetMeta | None = None
+) -> tuple[Prepared, int, int]:
     options = options or Options()
+    meta = meta or DatasetMeta()
+    declared = (meta.target, meta.target_reason) if meta.target else None
     read_rows = len(df)
     duplicates = int(df.duplicated().sum())
     removed_duplicates = 0
@@ -57,25 +62,25 @@ def prepare(df: pd.DataFrame, options: Options | None = None) -> tuple[Prepared,
         removed_duplicates = duplicates
 
     try:
-        automatic = choose_target(df, None)
+        automatic = choose_target(df, None, declared)
     except ValueError:
         automatic = None  # no obvious outcome: only a chosen one can work
     if options.target is not None and (automatic is None or options.target != automatic[0]):
-        name, reason = choose_target(df, options.target)
+        name, reason = choose_target(df, options.target, declared)
         target_user = True
     else:
-        name, reason = automatic if automatic is not None else choose_target(df, None)
+        name, reason = automatic if automatic is not None else choose_target(df, None, declared)
         target_user = False
 
     data = df.copy()
     dropped = int(data[name].isna().sum())
     data = data[data[name].notna()].reset_index(drop=True)
 
-    y, negative, positive, positive_value = encode_target(data[name], name, options.event)
+    y, negative, positive, positive_value = encode_target(data[name], name, options.event, meta.target_labels)
     event_changed = options.event is not None and positive_value != _sorted_values(data[name])[1]
     data[name] = y.astype(int)
 
-    profile = build_profile(data, data[name], name, reason, negative, positive, options, positive_value, target_user)
+    profile = build_profile(data, data[name], name, reason, negative, positive, options, positive_value, target_user, meta)
 
     uncapped = None
     if options.cap_outliers:
@@ -113,11 +118,13 @@ def run_analysis(
     target: str | None = None,
     csv_name: str = "data.csv",
     options: Options | None = None,
+    dataset: DatasetMeta | None = None,
 ) -> tuple[dict, Prepared]:
     options = options or Options()
+    dataset = dataset or DatasetMeta()
     if target is not None and options.target is None:
         options = replace(options, target=target)
-    prepared, dropped, duplicates = prepare(df, options)
+    prepared, dropped, duplicates = prepare(df, options, dataset)
     profile, data = prepared.profile, prepared.data
     rows = len(data)
 
@@ -148,7 +155,7 @@ def run_analysis(
         "prevalence": profile.counts["positive"] / rows,
         "status": "complete",
         "refusal": None,
-        "notes": config.sample_notes(rows, changed) if source == "sample" else [],
+        "notes": config.sample_notes(rows, changed, dataset.preparation) if source == "sample" else [],
         "choicesChanged": changed,
     }
 
@@ -182,7 +189,7 @@ def run_analysis(
         )
         result["performance"] = performance_block(prepared.data, profile)
         result["whatIf"] = whatif_block(prepared.design, prepared.terms, fit, prepared.imputed, prepared.data, profile)
-        result["takeaways"] = takeaways_block(result)
+        result["takeaways"] = takeaways_block(result, dataset.caveats)
         result["takeaways"]["script"] = script_block(df, prepared, dataset_name, csv_name)
     else:
         result["model"] = result["sensitivity"] = result["performance"] = result["whatIf"] = None
