@@ -1,0 +1,27 @@
+{
+  "name": "Kenya contraceptive use survey",
+  "target": "current_user",
+  "targetReason": "This example is built to explain who is currently using contraception.",
+  "targetLabels": [
+    "Not currently using contraception",
+    "Currently using contraception"
+  ],
+  "labels": {
+    "current_user": "Current contraceptive use",
+    "age": "Age",
+    "school": "Schooling",
+    "marital_status": "Marital status",
+    "urban": "Urban (vs rural)"
+  },
+  "units": {
+    "age": "years"
+  },
+  "preparation": [
+    "This file was filtered before the analysis. Women who did not consent, women who were pregnant (they were not asked about current use) and women who gave no answer about current use were removed, so the results describe the women who remain, not all women.",
+    "Answers such as \"No response\" were turned into gaps, not guessed. The preparation script lists how many rows each step removed."
+  ],
+  "caveats": [
+    "This survey was done by phone and the analysis does not use survey weights, so the results describe these respondents, not Kenyan women as a whole.",
+    "Whether a woman is sexually active is not in this file. 'Never in union' may mostly reflect that, so read its large odds ratio as a pattern in who is asked and who needs contraception, not as marital status acting alone."
+  ]
+}

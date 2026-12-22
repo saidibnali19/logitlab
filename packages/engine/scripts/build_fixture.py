@@ -14,13 +14,17 @@ ENGINE = Path(__file__).resolve().parents[1]
 ROOT = ENGINE.parents[1]
 sys.path.insert(0, str(ENGINE))
 
+from logitlab_engine.dataset import DatasetMeta  # noqa: E402
 from logitlab_engine.pipeline import run_analysis  # noqa: E402
 from logitlab_engine.preview import preview_block  # noqa: E402
 from logitlab_engine.serialize import write_json  # noqa: E402
 from logitlab_engine.validate import validate_result  # noqa: E402
 
-CSV = ROOT / "apps" / "web" / "public" / "samples" / "framingham.csv"
-OUT = ROOT / "apps" / "web" / "public" / "samples" / "framingham.result.json"
+SAMPLES = ROOT / "apps" / "web" / "public" / "samples"
+CSV = SAMPLES / "framingham.csv"
+OUT = SAMPLES / "framingham.result.json"
+CONTRACEPTIVES_CSV = SAMPLES / "contraceptives.csv"
+CONTRACEPTIVES_OUT = SAMPLES / "contraceptives.result.json"
 PREVIEW_OUT = ROOT / "apps" / "web" / "src" / "lib" / "preview.generated.json"
 
 # A small seeded sample with too few events, so the refusal path has a real result to render.
@@ -47,14 +51,14 @@ def write_checked(result: dict, path: Path) -> dict:
     return written
 
 
-def check_script(result: dict) -> None:
+def check_script(result: dict, csv: Path = CSV) -> None:
     """Runs the generated script on the real CSV and stops the build if its model differs."""
     script = result["takeaways"]["script"]
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / script["filename"]
         path.write_text(script["code"], encoding="utf-8")
         argv = sys.argv
-        sys.argv = [str(path), str(CSV)]
+        sys.argv = [str(path), str(csv)]
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 namespace = runpy.run_path(str(path), run_name="__main__")
@@ -71,17 +75,31 @@ def check_script(result: dict) -> None:
 
 def main() -> None:
     df = pd.read_csv(CSV)
-    result, prepared = run_analysis(df, "Framingham Heart Study", "sample", csv_name=CSV.name)
+    framingham = DatasetMeta.load("framingham")
+    result, prepared = run_analysis(df, framingham.name, "sample", csv_name=CSV.name, dataset=framingham)
     written = write_checked(result, OUT)
     check_script(written)
 
     small = df.sample(REFUSED_ROWS, random_state=REFUSED_SEED).reset_index(drop=True)
-    refused, _ = run_analysis(small, f"Framingham Heart Study, {REFUSED_ROWS}-row sample (too few events)", "sample")
+    refused, _ = run_analysis(
+        small, f"Framingham Heart Study, {REFUSED_ROWS}-row sample (too few events)", "sample", dataset=framingham
+    )
     if refused["meta"]["status"] != "refused":
         print(f"The {REFUSED_ROWS}-row sample was not refused, so it cannot demonstrate a refusal.")
         sys.exit(1)
     write_checked(refused, REFUSED_OUT)
     print(f"  Refused: {refused['meta']['refusal']['title']}")
+
+    if CONTRACEPTIVES_CSV.exists():
+        contraceptives = DatasetMeta.load("contraceptives")
+        survey, _ = run_analysis(
+            pd.read_csv(CONTRACEPTIVES_CSV),
+            contraceptives.name,
+            "sample",
+            csv_name=CONTRACEPTIVES_CSV.name,
+            dataset=contraceptives,
+        )
+        check_script(write_checked(survey, CONTRACEPTIVES_OUT), CONTRACEPTIVES_CSV)
 
     if written["meta"]["status"] == "complete":
         write_json(preview_block(written), PREVIEW_OUT)

@@ -1,0 +1,5622 @@
+current_user,age,school,marital_status,urban
+0,33,Primary,Married,0
+0,22,College,Married,1
+0,30,Primary,Married,1
+1,45,Primary,Married,0
+0,23,Post-primary vocational,Married,0
+0,29,Primary,Married,0
+0,48,Primary,Widowed,0
+1,21,Secondary,Never in union,1
+1,37,College,Married,1
+0,29,College,Never in union,0
+1,25,University,Never in union,1
+1,25,Primary,Married,0
+1,23,College,Married,1
+1,29,Primary,Divorced or separated,0
+0,47,Primary,Married,0
+1,19,Primary,Married,0
+1,42,Secondary,Married,0
+1,23,Secondary,Married,1
+1,33,Primary,Married,0
+0,46,University,Never in union,1
+1,43,Post-primary vocational,Married,0
+1,37,College,Married,0
+0,30,Primary,Divorced or separated,1
+1,17,Secondary,Never in union,1
+0,37,Primary,Married,0
+0,47,Secondary,Never in union,0
+0,34,Primary,Married,0
+0,48,Primary,Divorced or separated,0
+1,30,Primary,Married,0
+1,29,Secondary,Married,1
+0,16,Secondary,Divorced or separated,1
+1,28,Primary,Married,0
+1,32,Primary,Living with partner,0
+0,43,Primary,Widowed,0
+0,17,Primary,Married,0
+1,38,Secondary,Married,0
+1,36,Primary,Married,0
+1,42,Secondary,Married,0
+0,30,Primary,Married,1
+1,42,Post-primary vocational,Married,0
+1,42,Secondary,Married,0
+0,43,Secondary,Widowed,0
+1,34,Primary,Married,1
+0,30,Primary,Divorced or separated,1
+0,28,Primary,Divorced or separated,0
+1,25,University,Married,0
+0,46,Primary,Married,0
+1,44,Primary,Living with partner,0
+1,25,Primary,Married,0
+0,38,Primary,Married,0
+1,43,Secondary,Widowed,0
+1,31,College,Married,1
+1,39,Secondary,Never in union,0
+1,36,Primary,Divorced or separated,0
+1,27,Secondary,Married,0
+0,22,Secondary,Never in union,0
+0,33,College,Never in union,0
+0,22,Secondary,Living with partner,1
+1,47,College,Married,0
+1,34,Primary,Married,0
+1,21,Post-primary vocational,Married,0
+0,26,Secondary,Married,0
+1,26,Secondary,Married,1
+1,46,College,Married,0
+0,15,Secondary,Never in union,1
+1,25,Secondary,Married,1
+1,41,Primary,Married,1
+0,43,Primary,Married,0
+0,43,Primary,Married,0
+0,22,Secondary,Never in union,0
+1,20,Secondary,Never in union,0
+0,21,College,Never in union,0
+0,17,Primary,Never in union,0
+1,34,Primary,Married,1
+0,40,Primary,Married,0
+1,30,Never,Divorced or separated,0
+1,20,Primary,Married,0
+1,26,Primary,Married,0
+1,27,Post-primary vocational,Married,0
+1,40,Primary,Married,0
+0,29,University,Never in union,0
+1,25,College,Married,1
+0,41,Never,Married,1
+1,26,Secondary,Married,0
+1,36,Primary,Married,0
+0,38,College,Never in union,1
+1,24,Secondary,Married,1
+1,29,Secondary,Married,0
+1,43,Primary,Married,1
+1,34,Primary,Married,0
+1,23,Secondary,Never in union,0
+0,26,Secondary,Never in union,1
+0,23,Primary,Married,0
+1,45,University,Married,1
+1,39,Secondary,Married,1
+0,41,Primary,Married,0
+1,33,Secondary,Married,0
+0,19,Secondary,Never in union,0
+1,27,Secondary,Married,1
+0,21,Primary,Married,0
+1,35,Primary,Living with partner,0
+0,45,Primary,Married,1
+1,42,Primary,Married,1
+1,22,Secondary,Married,1
+1,42,Primary,Married,0
+1,25,Secondary,Living with partner,0
+1,38,College,Married,1
+0,33,Never,Married,0
+0,25,College,Married,1
+1,23,College,Married,0
+1,20,Secondary,Married,1
+1,44,Primary,Married,0
+1,30,Primary,Married,0
+1,41,Secondary,Married,0
+1,48,Primary,Married,0
+0,30,Primary,Married,0
+1,42,Never,Widowed,1
+1,36,Primary,Married,0
+0,39,College,Married,0
+1,28,Primary,Divorced or separated,0
+1,32,College,Never in union,0
+0,33,Primary,Married,1
+1,24,College,Living with partner,1
+0,16,Primary,Never in union,0
+1,27,Secondary,Divorced or separated,1
+1,46,Secondary,Married,1
+1,37,University,Married,0
+1,34,Primary,Married,0
+0,18,Primary,Never in union,1
+1,21,College,Never in union,0
+1,47,Primary,Married,0
+1,39,Primary,Married,0
+1,36,Primary,Married,0
+1,21,University,Living with partner,1
+0,24,Secondary,Divorced or separated,1
+1,34,Primary,Married,0
+1,20,Secondary,Never in union,0
+1,27,Primary,Married,0
+0,18,Secondary,Never in union,1
+1,43,Primary,Married,1
+1,34,Primary,Widowed,0
+1,32,Primary,Married,1
+1,23,Post-primary vocational,Married,0
+0,20,Secondary,Never in union,0
+1,25,Secondary,Never in union,0
+0,41,Secondary,Divorced or separated,1
+0,36,College,Married,1
+0,21,College,Never in union,1
+1,25,Secondary,Married,1
+1,33,College,Married,1
+1,35,Secondary,Married,0
+1,18,Secondary,Never in union,1
+0,25,Secondary,Never in union,1
+1,23,Primary,Never in union,0
+1,41,Primary,Married,0
+1,31,Primary,Married,0
+0,22,Primary,Married,0
+0,25,Primary,Married,0
+1,33,Primary,Married,0
+0,40,Primary,Married,1
+1,46,Primary,Divorced or separated,0
+0,31,Primary,Married,1
+1,31,Primary,Married,0
+1,44,College,Married,1
+1,32,Primary,Married,0
+0,42,Secondary,Married,1
+0,30,Never,Married,0
+1,33,Primary,Married,0
+1,45,Primary,Married,1
+0,17,Secondary,Never in union,0
+0,28,Primary,Living with partner,1
+1,28,Primary,Married,0
+0,20,Secondary,Never in union,0
+1,24,Primary,Married,0
+1,32,Post-primary vocational,Married,1
+1,33,Secondary,Divorced or separated,1
+0,39,Secondary,Divorced or separated,0
+1,31,Primary,Living with partner,1
+0,27,Secondary,Married,0
+0,28,Primary,Married,0
+0,29,Secondary,Living with partner,1
+0,33,Primary,Married,1
+1,20,Secondary,Never in union,1
+1,41,Primary,Married,0
+0,38,University,Married,0
+1,27,Secondary,Married,1
+1,36,Primary,Married,0
+1,32,Secondary,Married,0
+1,35,Primary,Married,0
+1,33,Primary,Married,0
+1,38,Primary,Married,0
+0,43,Post-primary vocational,Married,0
+1,37,Primary,Divorced or separated,1
+1,27,Primary,Married,0
+0,31,Primary,Divorced or separated,0
+1,27,College,Married,0
+0,22,Primary,Married,1
+1,32,Primary,Married,1
+1,39,Primary,Married,0
+1,45,Primary,Widowed,0
+1,49,Primary,Married,0
+1,22,College,Never in union,1
+1,29,Secondary,Married,1
+0,29,College,Divorced or separated,1
+0,48,Primary,Married,0
+1,19,Post-primary vocational,Married,0
+1,28,Primary,Married,1
+1,38,Secondary,Divorced or separated,1
+1,32,Secondary,Married,1
+1,45,Primary,Never in union,0
+0,19,Primary,Never in union,0
+0,49,Primary,Married,0
+1,48,Primary,Married,0
+1,36,Primary,Married,0
+0,33,College,Married,0
+1,33,Secondary,Married,0
+1,26,College,Never in union,1
+1,40,Primary,Married,0
+1,30,Primary,Married,1
+1,32,College,Married,1
+0,46,Primary,Married,0
+1,30,Primary,Married,0
+0,26,College,Married,1
+1,27,Primary,Married,1
+0,43,Primary,Married,0
+1,29,Secondary,Married,1
+1,47,College,Married,1
+0,48,Secondary,Married,0
+0,43,College,Married,0
+1,31,Primary,Married,0
+0,31,Never,Divorced or separated,1
+1,23,Secondary,Never in union,0
+1,28,Primary,Married,1
+1,36,Primary,Married,0
+0,47,Never,Married,1
+1,33,Primary,Married,0
+0,34,College,Divorced or separated,0
+1,24,Primary,Married,0
+1,24,College,Married,1
+1,28,Primary,Married,1
+0,23,College,Divorced or separated,1
+1,46,College,Married,1
+1,43,Secondary,Married,1
+0,32,College,Living with partner,0
+0,26,College,Never in union,0
+0,43,Primary,Divorced or separated,1
+0,37,Primary,Married,0
+1,49,Primary,Married,0
+1,37,Primary,Married,1
+0,20,Primary,Married,0
+1,37,Primary,Married,1
+1,42,Primary,Married,0
+0,38,Secondary,Widowed,0
+1,47,Primary,Married,0
+0,46,Primary,Divorced or separated,0
+1,24,Secondary,Married,0
+0,27,College,Living with partner,1
+1,23,Primary,Married,1
+0,45,Primary,Divorced or separated,1
+0,18,University,Never in union,1
+0,48,Primary,Divorced or separated,1
+1,37,Post-primary vocational,Married,1
+1,42,Secondary,Divorced or separated,0
+1,26,University,Married,0
+1,26,College,Married,1
+1,31,Primary,Married,0
+1,20,Secondary,Married,0
+1,36,Primary,Living with partner,1
+1,35,Secondary,Married,0
+0,21,Secondary,Never in union,0
+1,21,Primary,Married,0
+0,25,Primary,Living with partner,0
+1,28,Primary,Never in union,0
+0,20,Secondary,Never in union,0
+1,31,Primary,Married,0
+1,36,Primary,Married,0
+0,23,College,Never in union,1
+1,33,Secondary,Married,0
+1,45,Primary,Married,1
+0,25,Post-primary vocational,Married,0
+1,23,University,Living with partner,1
+1,34,Primary,Married,0
+1,22,Secondary,Married,0
+0,38,College,Divorced or separated,0
+1,30,Primary,Married,1
+0,47,Secondary,Married,0
+1,25,Secondary,Married,0
+1,24,University,Married,1
+0,45,Secondary,Widowed,0
+0,39,Primary,Divorced or separated,1
+0,20,Secondary,Never in union,0
+0,16,Primary,Never in union,0
+0,24,University,Never in union,1
+1,27,Secondary,Married,1
+0,46,Primary,Married,1
+1,24,College,Married,0
+1,37,College,Married,1
+1,28,Primary,Married,1
+1,35,Secondary,Married,0
+0,15,Secondary,Never in union,0
+1,23,College,Never in union,1
+1,24,Secondary,Married,0
+0,19,Secondary,Never in union,0
+1,27,Primary,Married,0
+1,22,Post-primary vocational,Married,0
+0,45,Never,Married,0
+1,37,Secondary,Married,0
+1,29,Primary,Married,0
+1,34,Primary,Married,1
+0,31,College,Married,0
+1,27,Post-primary vocational,Divorced or separated,0
+1,41,Primary,Married,0
+0,44,College,Married,1
+0,33,Secondary,Divorced or separated,1
+1,33,Primary,Living with partner,1
+1,27,Post-primary vocational,Married,0
+1,35,Primary,Married,1
+1,20,Secondary,Married,0
+0,34,Secondary,Divorced or separated,1
+0,30,Secondary,Married,0
+1,28,Secondary,Married,0
+0,30,Secondary,Never in union,1
+0,48,Secondary,Married,1
+0,16,Secondary,Never in union,1
+0,30,Primary,Married,0
+0,22,Primary,Married,0
+0,33,Primary,Divorced or separated,0
+1,27,College,Married,0
+1,42,Primary,Married,0
+1,33,Secondary,Married,0
+1,40,Primary,Married,1
+0,17,Secondary,Never in union,0
+0,19,Secondary,Never in union,1
+1,38,Primary,Married,0
+0,38,Secondary,Divorced or separated,0
+0,19,Secondary,Never in union,1
+1,48,Secondary,Married,0
+1,40,Secondary,Living with partner,1
+1,25,Secondary,Living with partner,0
+0,15,Secondary,Never in union,1
+0,35,College,Married,0
+1,46,Primary,Divorced or separated,0
+0,40,Primary,Married,0
+1,35,Primary,Married,0
+1,29,Primary,Married,0
+1,24,Secondary,Married,1
+0,17,Secondary,Never in union,0
+0,18,Secondary,Never in union,1
+1,24,College,Married,1
+0,18,Secondary,Never in union,1
+0,25,Primary,Living with partner,0
+1,35,Primary,Married,0
+0,42,Primary,Married,0
+0,19,Secondary,Never in union,0
+0,46,Secondary,Never in union,0
+0,20,Primary,Married,1
+1,26,Secondary,Married,0
+0,34,Secondary,Never in union,1
+0,48,Primary,Divorced or separated,1
+0,34,College,Never in union,0
+0,21,College,Never in union,0
+0,32,Secondary,Married,0
+1,30,Primary,Married,0
+1,29,Secondary,Never in union,1
+1,44,Primary,Married,1
+1,40,College,Married,1
+1,40,Primary,Married,0
+0,17,Secondary,Never in union,1
+0,17,College,Never in union,1
+0,26,Secondary,Married,0
+0,22,College,Never in union,0
+1,22,Secondary,Never in union,0
+0,41,Primary,Married,0
+1,37,Never,Married,1
+0,17,Secondary,Never in union,1
+1,40,College,Married,0
+1,19,Secondary,Never in union,1
+1,31,Secondary,Married,0
+0,17,Secondary,Never in union,0
+1,35,Primary,Divorced or separated,0
+0,27,Primary,Married,1
+0,34,University,Divorced or separated,1
+0,46,Primary,Widowed,0
+0,26,Primary,Married,0
+0,17,Secondary,Never in union,1
+0,30,University,Married,1
+1,23,Primary,Married,0
+0,39,Primary,Widowed,1
+1,31,Secondary,Married,0
+1,38,Primary,Married,0
+0,43,Primary,Never in union,0
+0,22,Secondary,Never in union,0
+0,43,Primary,Widowed,0
+1,19,Secondary,Married,1
+1,37,Primary,Married,0
+0,24,University,Never in union,0
+0,19,Secondary,Never in union,1
+0,46,Primary,Married,0
+1,32,Primary,Divorced or separated,0
+1,28,Primary,Married,0
+0,38,Primary,Married,0
+0,19,Secondary,Never in union,0
+1,47,College,Married,1
+0,50,College,Married,0
+1,21,Primary,Married,1
+1,47,Secondary,Married,0
+1,30,Primary,Living with partner,0
+1,45,Secondary,Widowed,0
+1,25,Primary,Married,0
+1,41,Primary,Widowed,0
+1,47,Secondary,Married,0
+1,22,College,Never in union,1
+0,26,Secondary,Never in union,1
+1,41,Primary,Widowed,0
+1,41,Primary,Divorced or separated,1
+1,22,Secondary,Never in union,0
+0,47,Primary,Divorced or separated,1
+1,43,Primary,Married,1
+1,33,Primary,Married,0
+1,26,Primary,Married,0
+1,28,Primary,Married,1
+0,25,University,Married,1
+0,31,Primary,Divorced or separated,0
+0,26,Secondary,Married,1
+1,34,Secondary,Married,0
+0,42,Never,Living with partner,0
+1,37,Primary,Married,0
+0,44,Primary,Married,0
+1,37,Primary,Never in union,1
+1,21,Primary,Married,0
+1,22,Secondary,Living with partner,0
+1,22,College,Living with partner,1
+0,22,College,Never in union,0
+1,25,Secondary,Married,0
+0,48,Secondary,Divorced or separated,1
+1,37,Secondary,Married,1
+1,45,College,Married,0
+1,25,College,Married,0
+0,18,Secondary,Never in union,1
+1,29,Primary,Divorced or separated,0
+1,24,Primary,Married,0
+1,30,Secondary,Married,1
+0,22,College,Married,1
+0,26,College,Living with partner,0
+1,20,Primary,Married,1
+0,48,Secondary,Married,1
+0,25,Primary,Divorced or separated,0
+1,38,Secondary,Married,0
+1,42,Primary,Married,1
+0,22,Secondary,Never in union,0
+0,23,College,Married,0
+1,43,Primary,Married,0
+0,28,College,Married,1
+0,36,Secondary,Married,0
+0,40,Primary,Never in union,0
+1,24,Secondary,Married,0
+1,33,College,Married,1
+0,36,Secondary,Divorced or separated,1
+1,34,Secondary,Married,0
+0,48,Primary,Married,0
+0,25,University,Never in union,1
+0,33,Primary,Never in union,0
+1,47,Primary,Widowed,0
+1,48,Never,Married,1
+1,42,Primary,Married,0
+1,22,Secondary,Never in union,0
+1,29,Primary,Living with partner,1
+0,42,Secondary,Married,0
+1,26,College,Married,1
+1,30,Primary,Married,1
+1,31,Primary,Married,0
+1,22,College,Never in union,0
+1,19,Secondary,Living with partner,0
+1,31,Secondary,Married,0
+1,28,Secondary,Married,1
+1,30,Primary,Divorced or separated,1
+1,38,Primary,Married,0
+1,33,Primary,Divorced or separated,1
+0,42,Primary,Widowed,0
+1,34,University,Married,0
+0,21,Secondary,Never in union,0
+1,24,Secondary,Married,1
+1,23,Secondary,Divorced or separated,1
+1,27,Secondary,Married,0
+1,29,Primary,Married,1
+1,24,Secondary,Living with partner,1
+1,43,Primary,Married,0
+1,23,Primary,Married,0
+1,31,College,Married,0
+0,33,Primary,Widowed,1
+0,38,Secondary,Divorced or separated,1
+0,28,College,Married,0
+0,28,Secondary,Never in union,1
+1,32,Primary,Married,0
+0,19,Secondary,Never in union,1
+0,25,Secondary,Married,0
+1,34,Primary,Married,1
+0,24,Secondary,Never in union,0
+0,45,Primary,Divorced or separated,0
+0,19,College,Never in union,0
+1,30,Primary,Married,0
+1,31,Secondary,Married,0
+1,39,Primary,Married,0
+1,35,Primary,Married,0
+0,15,Primary,Never in union,0
+0,32,Primary,Married,1
+1,19,Primary,Married,0
+0,25,Secondary,Married,0
+1,44,Primary,Married,1
+1,30,Secondary,Never in union,0
+0,16,Secondary,Never in union,0
+0,25,College,Never in union,1
+1,36,Primary,Married,0
+1,36,Secondary,Living with partner,1
+1,37,Secondary,Married,0
+1,32,Never,Married,1
+0,36,Primary,Divorced or separated,0
+0,18,Primary,Never in union,0
+1,36,Secondary,Married,1
+1,27,Secondary,Married,1
+1,27,Primary,Married,0
+0,49,Primary,Married,0
+0,28,Primary,Never in union,0
+1,21,Post-primary vocational,Married,1
+1,22,Secondary,Married,1
+0,15,Primary,Never in union,0
+1,40,Secondary,Married,1
+0,25,Primary,Married,1
+1,35,Primary,Married,0
+0,45,University,Married,1
+0,17,Secondary,Never in union,1
+0,45,College,Married,0
+0,31,Primary,Widowed,1
+1,24,Secondary,Living with partner,1
+0,37,Secondary,Married,0
+0,49,Primary,Married,0
+1,24,Secondary,Never in union,1
+1,29,Primary,Divorced or separated,0
+0,24,University,Never in union,1
+0,17,Secondary,Never in union,0
+0,43,Primary,Married,0
+1,32,Secondary,Married,1
+1,35,Primary,Married,1
+0,25,Secondary,Married,1
+1,34,Primary,Married,1
+0,20,Secondary,Never in union,1
+1,25,Secondary,Married,1
+1,31,Primary,Married,0
+1,39,Never,Married,0
+1,37,Primary,Married,0
+1,36,Primary,Married,1
+0,41,College,Married,0
+0,48,Primary,Married,0
+1,27,Primary,Living with partner,1
+1,28,Primary,Living with partner,0
+1,33,College,Married,0
+1,22,Primary,Married,0
+1,31,Secondary,Married,0
+1,20,Secondary,Married,1
+0,41,Post-primary vocational,Married,0
+1,36,Primary,Married,1
+1,25,Never,Married,0
+1,22,Secondary,Never in union,0
+1,40,Primary,Married,0
+1,34,College,Divorced or separated,1
+0,20,Secondary,Never in union,1
+1,22,Secondary,Never in union,0
+0,42,Primary,Married,0
+1,30,Primary,Married,1
+1,32,College,Married,0
+1,20,Secondary,Never in union,0
+1,46,Primary,Married,0
+1,32,Primary,Married,1
+0,27,College,Never in union,1
+1,24,Secondary,Married,0
+1,30,Secondary,Married,0
+1,41,Secondary,Married,0
+0,33,University,Never in union,1
+1,41,Primary,Married,0
+1,23,Secondary,Never in union,1
+1,27,University,Never in union,1
+1,46,Primary,Married,0
+1,49,Primary,Married,0
+1,20,Secondary,Never in union,0
+1,24,Primary,Married,0
+1,23,Secondary,Married,0
+0,30,College,Married,1
+1,32,Secondary,Living with partner,0
+1,29,Secondary,Married,0
+1,32,College,Married,0
+1,37,Primary,Married,0
+1,26,University,Married,1
+1,25,Primary,Divorced or separated,0
+0,33,Primary,Divorced or separated,1
+1,35,College,Never in union,1
+1,33,Primary,Married,0
+0,30,Post-primary vocational,Married,0
+0,38,Primary,Married,0
+0,34,Primary,Married,0
+1,37,College,Married,1
+1,36,Secondary,Married,0
+0,25,College,Married,1
+0,38,Primary,Married,0
+1,32,Primary,Married,0
+1,22,Secondary,Never in union,1
+1,39,Primary,Divorced or separated,0
+0,45,Primary,Divorced or separated,0
+0,43,Primary,Divorced or separated,0
+1,31,Secondary,Married,1
+0,42,Never,Divorced or separated,0
+1,47,Secondary,Married,0
+0,46,Primary,Widowed,0
+0,31,College,Married,1
+0,48,Secondary,Married,0
+1,21,Secondary,Married,0
+0,18,Secondary,Never in union,0
+0,40,Secondary,,0
+0,45,Primary,Married,0
+1,38,Primary,Widowed,0
+0,29,Primary,Married,0
+0,19,Never,Married,0
+1,34,Primary,Married,0
+1,23,Secondary,Married,0
+0,43,College,Widowed,0
+1,25,College,Married,1
+1,30,Primary,Divorced or separated,0
+0,27,Secondary,Married,0
+1,20,Secondary,Never in union,0
+1,25,College,Married,0
+1,29,Primary,Married,0
+0,46,Primary,Widowed,0
+1,24,College,Never in union,1
+1,24,Secondary,Never in union,0
+1,48,Primary,Married,0
+1,22,Secondary,Divorced or separated,0
+1,41,Secondary,Married,0
+1,37,Primary,Married,1
+1,37,Secondary,Married,1
+0,32,Primary,Widowed,1
+0,40,Never,Married,0
+0,29,Secondary,Married,1
+1,25,Post-primary vocational,Married,0
+1,34,Primary,Married,0
+1,28,College,Married,0
+1,25,Secondary,Married,0
+0,41,Primary,Married,0
+0,25,Primary,Married,0
+1,30,College,Married,1
+1,47,College,Widowed,0
+1,30,Secondary,Married,0
+0,22,Secondary,Married,0
+1,35,Primary,Married,0
+1,29,Primary,Married,1
+1,20,Secondary,Living with partner,0
+0,43,Primary,Divorced or separated,1
+0,25,Primary,Married,0
+0,47,Secondary,Married,0
+1,20,Primary,Married,0
+1,44,Primary,Widowed,0
+1,34,Never,Married,1
+1,25,Primary,Living with partner,0
+1,43,Secondary,Married,1
+1,33,Primary,Married,0
+1,39,Secondary,Married,1
+0,46,Primary,Married,0
+1,35,College,Married,1
+1,25,Primary,Living with partner,0
+0,23,College,Never in union,0
+1,42,Primary,Married,0
+1,21,Secondary,Divorced or separated,0
+1,45,Primary,Married,1
+1,47,Primary,Living with partner,0
+0,19,Primary,Never in union,1
+1,21,College,Never in union,1
+0,31,Primary,Married,0
+1,48,Secondary,Married,1
+0,34,Secondary,Divorced or separated,0
+0,18,Primary,Never in union,0
+1,27,College,Living with partner,0
+0,17,Secondary,Never in union,0
+1,19,Primary,Married,0
+0,31,University,Never in union,1
+0,36,Primary,Married,1
+0,29,College,Living with partner,1
+1,24,Secondary,Living with partner,1
+1,20,College,Married,0
+1,37,Primary,Married,0
+0,17,Secondary,Never in union,1
+0,36,College,Divorced or separated,0
+1,41,Primary,Divorced or separated,1
+1,23,Secondary,Living with partner,1
+1,28,College,Married,0
+1,21,College,Never in union,0
+1,31,Primary,Married,0
+1,30,Secondary,Living with partner,0
+1,23,Primary,Married,1
+1,46,Secondary,Married,1
+1,38,Primary,Married,0
+1,21,University,Married,1
+1,31,Primary,Married,0
+1,34,Primary,Married,0
+1,23,Secondary,Never in union,1
+1,36,College,Married,1
+1,29,Secondary,Married,0
+1,37,Primary,Married,0
+1,21,Secondary,Never in union,0
+0,32,Primary,Married,0
+0,21,College,Never in union,0
+1,41,Primary,Married,1
+1,25,Secondary,Never in union,1
+1,28,Primary,Married,0
+0,25,College,Living with partner,0
+1,24,Primary,Married,1
+1,33,Primary,Married,0
+1,38,Primary,Married,1
+0,48,Secondary,Divorced or separated,1
+1,36,Primary,Married,0
+0,45,Primary,Divorced or separated,0
+1,26,Primary,Married,0
+1,23,Secondary,Married,0
+1,33,Primary,Married,0
+1,19,Secondary,Never in union,0
+0,40,Never,Divorced or separated,0
+1,37,Primary,Married,1
+1,23,College,Married,0
+0,24,College,Never in union,1
+0,17,Primary,Never in union,0
+1,27,Secondary,Never in union,0
+1,46,Secondary,Married,0
+1,27,Secondary,Married,0
+0,34,Primary,Married,0
+0,35,College,Married,0
+1,29,Primary,Married,1
+0,31,Secondary,Divorced or separated,0
+1,30,Primary,Married,0
+1,41,Primary,Married,0
+0,36,Secondary,Married,0
+1,27,Secondary,Married,1
+0,23,University,Never in union,0
+1,18,Secondary,Never in union,0
+1,30,College,Married,0
+0,30,Primary,Married,0
+1,28,Primary,Living with partner,0
+1,26,College,Living with partner,1
+1,45,Primary,Married,0
+1,32,Primary,Married,0
+0,18,Secondary,Married,0
+1,41,Secondary,Married,0
+1,43,Secondary,Married,0
+1,29,Primary,Married,1
+0,38,Never,Married,0
+1,43,Secondary,Married,0
+1,27,College,Married,1
+1,24,Secondary,Married,0
+1,35,Secondary,Married,0
+0,32,Secondary,Married,0
+0,22,College,Never in union,0
+1,26,Primary,Married,0
+0,44,Primary,Widowed,1
+0,25,Secondary,Never in union,1
+1,37,Primary,Married,0
+1,28,Secondary,Married,0
+0,48,Primary,Widowed,0
+0,30,Primary,Married,0
+1,21,Secondary,Never in union,0
+1,28,Secondary,Married,1
+1,38,Primary,Divorced or separated,1
+1,28,College,Married,0
+1,22,Primary,Married,1
+0,47,Primary,Widowed,0
+1,27,Secondary,Divorced or separated,1
+1,45,Secondary,Married,1
+1,31,Secondary,Married,1
+1,23,College,Married,0
+0,19,Primary,Never in union,1
+1,18,Secondary,Never in union,0
+0,19,Secondary,Never in union,0
+0,17,Secondary,Never in union,0
+1,23,Secondary,Married,1
+1,45,Primary,Married,0
+1,26,Primary,Living with partner,0
+1,30,Primary,Married,1
+0,47,Primary,Married,0
+0,19,Secondary,Never in union,0
+0,18,Secondary,Never in union,1
+1,29,Primary,Never in union,1
+1,39,Secondary,Married,0
+1,27,University,Married,1
+0,42,Never,Married,0
+0,20,College,Never in union,1
+1,36,Never,Married,1
+1,29,Secondary,Married,1
+1,22,Secondary,Living with partner,0
+0,39,Secondary,Divorced or separated,1
+0,34,Primary,Living with partner,1
+1,24,Secondary,Never in union,1
+1,30,University,Married,0
+1,49,College,Married,0
+0,24,Primary,Married,1
+1,22,Secondary,Never in union,0
+1,23,Primary,Married,0
+0,17,Secondary,Never in union,1
+1,44,Primary,Married,1
+1,20,Primary,Never in union,0
+1,15,Secondary,Never in union,0
+1,20,University,Never in union,1
+1,30,Primary,Married,1
+0,26,Primary,Married,0
+0,27,Secondary,Married,1
+1,18,Secondary,Never in union,1
+1,28,Secondary,Married,0
+1,19,Secondary,Married,1
+0,25,Secondary,Married,0
+0,19,Secondary,Never in union,0
+1,20,Primary,Divorced or separated,0
+1,34,Secondary,Married,1
+0,38,Secondary,Married,0
+1,25,College,Never in union,0
+1,26,College,Living with partner,0
+1,29,Primary,Married,1
+1,23,Primary,Married,0
+1,23,College,Married,0
+1,41,Secondary,Married,0
+0,25,University,Divorced or separated,1
+0,18,Secondary,Never in union,0
+1,41,Secondary,Married,0
+1,20,Secondary,Never in union,1
+1,27,Primary,Married,1
+1,17,Secondary,Never in union,0
+1,18,Primary,Never in union,0
+1,37,Primary,Living with partner,1
+1,41,Primary,Married,0
+1,37,Primary,Married,0
+1,39,Secondary,Divorced or separated,1
+0,29,College,Married,1
+1,29,Primary,Married,0
+1,30,Primary,Married,0
+0,25,Primary,Married,1
+1,29,College,Never in union,0
+1,34,Primary,Married,0
+1,49,Primary,Married,0
+1,32,Primary,Married,1
+0,19,Secondary,Never in union,0
+0,32,Secondary,Married,1
+0,32,Primary,Widowed,0
+0,15,Secondary,Never in union,1
+1,34,Secondary,Married,1
+1,43,Secondary,Never in union,0
+0,17,Primary,Never in union,1
+1,35,Primary,Married,0
+1,29,College,Married,0
+1,38,University,Married,1
+0,47,College,Married,0
+0,35,Primary,Married,0
+1,33,Secondary,Married,0
+1,35,Primary,Married,0
+1,42,Secondary,Married,0
+0,42,Primary,Widowed,0
+0,28,Secondary,Divorced or separated,1
+1,32,Secondary,Married,0
+1,36,College,Married,1
+1,29,Primary,Married,0
+1,32,Primary,Married,0
+0,28,College,Never in union,1
+0,30,Secondary,Married,0
+1,39,Secondary,Married,0
+1,30,Primary,Married,0
+0,43,Secondary,Never in union,0
+1,22,Secondary,Married,0
+1,26,Secondary,Married,1
+0,29,College,Married,0
+1,48,Secondary,Married,1
+1,32,College,Married,1
+0,26,University,Divorced or separated,1
+0,20,Secondary,Married,0
+1,27,Primary,Divorced or separated,0
+0,19,Primary,Married,1
+1,34,Never,Married,0
+1,18,Primary,Never in union,1
+0,18,Secondary,Never in union,1
+0,19,Secondary,Never in union,0
+0,42,University,Married,1
+0,19,Post-primary vocational,Never in union,0
+1,23,Primary,Living with partner,1
+1,32,Primary,Married,0
+0,20,Post-primary vocational,Never in union,0
+1,31,Primary,Living with partner,1
+1,28,Secondary,Married,0
+0,46,Primary,Widowed,0
+1,35,Secondary,Married,1
+1,45,Primary,Married,1
+1,32,Primary,Married,0
+1,31,Primary,Married,0
+1,40,Primary,Married,0
+1,24,Primary,Living with partner,1
+1,43,Primary,Married,0
+0,46,Primary,Married,0
+0,27,College,Married,0
+1,24,Secondary,Living with partner,0
+1,27,Secondary,Married,0
+1,45,Secondary,Widowed,0
+1,45,Secondary,Married,0
+1,45,Primary,Married,1
+0,28,Secondary,Never in union,1
+1,38,College,Married,1
+1,20,Secondary,Never in union,0
+0,19,Secondary,Never in union,0
+0,16,Secondary,Never in union,1
+0,17,Secondary,Never in union,0
+1,39,University,Married,1
+1,33,College,Married,1
+1,27,Secondary,Married,1
+0,17,Secondary,Never in union,1
+0,21,Secondary,Never in union,1
+1,33,University,Married,1
+1,45,Primary,Married,0
+1,34,College,Married,1
+1,22,Secondary,Never in union,0
+1,30,Post-primary vocational,Married,0
+1,45,Primary,Divorced or separated,1
+1,38,Secondary,Married,1
+0,20,College,Never in union,1
+1,49,College,Married,0
+1,36,Primary,Married,0
+1,36,Primary,Married,0
+1,27,College,Married,1
+0,39,Primary,Never in union,0
+1,26,Primary,Married,1
+0,28,Secondary,Married,0
+0,24,College,Living with partner,1
+1,38,Primary,Married,0
+1,26,Post-primary vocational,Living with partner,0
+0,40,College,Married,0
+1,45,Primary,Married,1
+1,22,Post-primary vocational,Married,0
+0,34,Primary,Married,1
+0,44,Primary,Married,0
+0,18,Secondary,Never in union,0
+0,46,Primary,Married,1
+1,35,Primary,Married,0
+0,31,Secondary,Married,1
+0,47,Primary,Married,1
+1,22,Secondary,Never in union,0
+1,27,College,Married,0
+1,35,College,Married,1
+0,39,Primary,Married,0
+0,23,College,Never in union,0
+1,37,Secondary,Married,0
+0,27,Primary,Married,0
+0,49,Primary,Widowed,0
+0,26,College,Never in union,1
+1,25,Secondary,Married,0
+1,21,Secondary,Living with partner,0
+0,31,Secondary,Married,0
+0,25,Secondary,Never in union,1
+1,35,Primary,Married,0
+0,34,Secondary,Married,0
+0,23,University,Never in union,1
+1,36,Primary,Married,0
+0,28,Secondary,Married,0
+0,16,Secondary,Never in union,0
+0,42,Primary,Married,0
+0,15,Primary,Never in union,1
+0,20,Secondary,Widowed,0
+1,22,Secondary,Never in union,0
+1,33,University,Never in union,1
+1,15,Primary,Living with partner,0
+1,41,Primary,Married,1
+0,37,Primary,Married,0
+1,31,Primary,Never in union,0
+1,40,Primary,Married,0
+1,30,Secondary,Married,1
+1,20,Secondary,Never in union,0
+1,21,Secondary,Never in union,1
+1,36,Primary,Married,0
+1,39,Primary,Married,0
+0,25,Primary,Divorced or separated,1
+0,48,Primary,Married,0
+1,31,Primary,Married,0
+1,27,Secondary,Married,1
+1,26,College,Married,1
+1,38,Never,Married,0
+1,46,Secondary,Married,0
+1,38,College,Married,0
+0,25,Secondary,Married,0
+1,35,Primary,Married,0
+1,30,Primary,Married,1
+1,27,Primary,Never in union,0
+1,32,Primary,Married,0
+1,33,College,Married,0
+1,31,Primary,Married,0
+0,36,University,Living with partner,0
+0,40,Post-primary vocational,Never in union,1
+1,19,Secondary,Divorced or separated,0
+0,24,College,Never in union,0
+1,32,Primary,Married,0
+1,38,Primary,Married,0
+1,32,Primary,Living with partner,0
+0,45,College,Married,1
+1,29,Secondary,Married,0
+1,20,Secondary,Never in union,0
+1,27,Primary,Divorced or separated,0
+1,23,University,Never in union,1
+0,41,Secondary,Married,0
+1,37,Secondary,Married,0
+1,26,Primary,Married,0
+1,29,Primary,Divorced or separated,0
+1,27,Primary,Divorced or separated,1
+1,25,Post-primary vocational,Married,1
+1,25,Never,Living with partner,1
+0,48,Secondary,Married,1
+1,40,Secondary,Living with partner,0
+1,37,Secondary,Married,1
+1,34,Secondary,Living with partner,0
+0,25,Secondary,Divorced or separated,0
+0,21,Primary,Never in union,0
+1,43,Primary,Married,0
+1,32,College,Married,0
+0,29,Primary,Married,0
+1,45,Primary,Living with partner,0
+0,36,College,Married,1
+0,47,Primary,Married,0
+1,27,Primary,Living with partner,0
+1,44,Primary,Widowed,1
+1,43,Secondary,Married,1
+1,45,Secondary,Married,0
+0,28,College,Married,1
+1,43,Primary,Married,0
+1,45,Primary,Married,0
+1,37,Primary,Never in union,0
+1,34,Primary,Married,0
+1,43,Primary,Married,0
+0,43,Secondary,Married,0
+1,41,Secondary,Married,0
+1,30,Primary,Married,0
+1,25,Primary,Never in union,1
+1,22,Secondary,Married,1
+1,25,Primary,Married,0
+1,33,University,Married,1
+1,48,Primary,Married,0
+1,38,Primary,Married,0
+1,34,Primary,Married,0
+1,26,Primary,Divorced or separated,1
+0,47,Primary,Widowed,0
+0,36,Secondary,Divorced or separated,1
+1,20,Primary,Married,0
+1,33,College,Married,1
+0,25,Secondary,Married,1
+0,33,Never,Divorced or separated,0
+1,41,Primary,Married,1
+1,29,Primary,Married,0
+1,40,Primary,Married,0
+1,25,College,Married,0
+1,46,Primary,Married,1
+1,42,Primary,Married,0
+0,33,Secondary,Never in union,1
+1,30,Primary,Divorced or separated,1
+1,40,Secondary,Married,0
+1,45,Secondary,Married,0
+1,30,Primary,Married,1
+1,22,Secondary,Living with partner,0
+1,25,Primary,Married,0
+1,40,College,Married,1
+1,33,College,Married,1
+0,23,College,Never in union,0
+0,38,Secondary,Married,0
+0,22,Secondary,Married,1
+1,26,Primary,Married,0
+1,38,Primary,Married,1
+1,30,Never,Married,0
+0,41,Primary,Divorced or separated,1
+1,22,Primary,Married,0
+0,28,Secondary,Never in union,1
+1,23,Primary,Married,0
+1,27,Secondary,Married,1
+1,21,Secondary,Married,0
+1,49,Secondary,Married,0
+0,21,College,Never in union,1
+1,38,Primary,Divorced or separated,1
+1,17,Primary,Married,0
+0,40,Primary,Divorced or separated,0
+0,28,Secondary,Married,1
+0,24,Secondary,Never in union,1
+1,29,Never,Divorced or separated,0
+0,17,Secondary,Never in union,0
+0,27,College,Married,1
+1,41,Primary,Married,0
+0,16,Secondary,Never in union,1
+1,23,Secondary,Married,1
+0,34,Secondary,Married,0
+1,25,Primary,Married,0
+1,37,College,Married,0
+0,23,College,Divorced or separated,1
+1,22,Secondary,Married,1
+0,32,Primary,Married,0
+1,29,Secondary,Married,1
+0,19,Primary,Never in union,1
+1,24,Primary,Married,0
+1,44,Primary,Married,0
+0,27,College,Married,1
+1,28,Primary,Divorced or separated,0
+1,28,University,Living with partner,1
+1,22,Secondary,Married,0
+1,36,Primary,Married,0
+1,39,Primary,Married,1
+1,29,Primary,Married,0
+1,37,Primary,Married,0
+0,36,Primary,Widowed,0
+1,29,Secondary,Married,1
+0,38,Primary,Living with partner,1
+1,35,Primary,Married,0
+1,41,Primary,Married,0
+1,19,Primary,Married,0
+1,31,Primary,Married,0
+1,21,Secondary,Married,0
+0,29,Primary,Married,1
+1,24,Primary,Married,0
+1,46,Never,Married,0
+0,23,Secondary,Never in union,1
+1,20,Secondary,Never in union,0
+1,32,Primary,Married,0
+0,28,University,Never in union,1
+1,38,Primary,Divorced or separated,1
+0,41,Primary,Married,0
+1,18,Primary,Living with partner,1
+1,36,Primary,Married,0
+0,17,Secondary,Never in union,1
+1,42,Primary,Married,0
+1,30,Secondary,Married,1
+0,40,Primary,Married,0
+1,36,University,Married,0
+1,22,College,Never in union,1
+1,34,Primary,Married,1
+0,47,Secondary,Married,0
+1,34,University,Married,0
+1,25,College,Never in union,1
+1,33,Secondary,Living with partner,1
+1,29,Primary,Married,0
+1,36,Primary,Living with partner,0
+0,24,Secondary,Married,0
+1,39,Primary,Married,0
+0,48,Secondary,Divorced or separated,0
+0,46,Secondary,Married,0
+0,35,Primary,Married,0
+1,40,Primary,Married,0
+1,34,College,Married,1
+1,45,Secondary,Married,0
+1,32,Primary,Married,0
+0,19,Secondary,Never in union,1
+1,28,University,Married,0
+1,35,Primary,Married,0
+1,31,Secondary,Married,1
+1,42,Secondary,Married,1
+1,24,Secondary,Married,0
+1,39,Primary,Married,0
+1,39,Primary,Married,1
+1,21,Secondary,Married,0
+1,28,College,Married,1
+0,41,Primary,Married,0
+1,45,Secondary,Married,0
+1,24,Primary,Divorced or separated,0
+0,36,Secondary,Divorced or separated,0
+1,36,College,Married,0
+1,27,College,Married,0
+0,31,Primary,Married,0
+1,47,Secondary,Married,1
+1,40,Primary,Married,1
+0,24,College,Never in union,0
+1,41,Primary,Divorced or separated,1
+1,43,College,Married,1
+1,30,Primary,Married,0
+1,26,Primary,Never in union,1
+1,25,College,Married,1
+1,32,University,Married,0
+1,26,Primary,Married,1
+1,30,Primary,Married,1
+0,37,Never,Married,1
+0,24,College,Never in union,0
+1,27,Secondary,Divorced or separated,1
+1,32,Primary,Never in union,1
+1,31,University,Married,1
+1,27,Primary,Married,0
+0,26,Secondary,Never in union,0
+1,32,University,Married,1
+1,43,Primary,Married,0
+0,39,Primary,Married,0
+1,25,Secondary,Married,0
+0,18,Secondary,Never in union,0
+1,34,Secondary,Divorced or separated,1
+1,34,Secondary,Married,1
+1,29,Primary,Married,0
+0,29,College,Living with partner,0
+1,43,Secondary,Married,1
+1,30,College,Married,0
+0,33,Primary,Divorced or separated,1
+0,24,College,Never in union,1
+1,32,Secondary,Married,0
+0,44,College,Never in union,0
+0,35,Primary,Widowed,1
+1,31,Primary,Married,1
+1,26,Secondary,Married,0
+1,30,Primary,Married,0
+1,39,College,Married,1
+0,17,Secondary,Never in union,1
+1,32,Primary,Married,1
+1,29,Secondary,Married,1
+0,26,Primary,Divorced or separated,0
+1,22,University,Never in union,0
+0,43,Primary,Widowed,0
+1,33,Primary,Married,1
+1,33,Secondary,Married,0
+1,44,Secondary,Married,0
+1,25,College,Married,0
+1,33,Secondary,Married,0
+1,35,Primary,Married,0
+0,27,College,Married,1
+1,36,Secondary,Married,0
+1,32,Primary,Married,1
+1,26,Secondary,Divorced or separated,0
+1,35,Primary,Divorced or separated,0
+0,30,Primary,Married,0
+1,32,Secondary,Married,0
+1,45,Secondary,Married,0
+0,47,Primary,Married,1
+1,37,Primary,Married,0
+0,45,Primary,Married,1
+0,47,Primary,Widowed,0
+0,23,Secondary,Never in union,1
+0,18,Secondary,Married,0
+1,41,Primary,Living with partner,0
+1,42,College,Married,1
+1,41,Primary,Married,0
+1,21,Secondary,Living with partner,0
+1,25,Primary,Married,0
+1,28,Post-primary vocational,Married,0
+1,34,Primary,Married,0
+0,31,Primary,Married,0
+0,27,Secondary,Never in union,1
+1,45,Primary,Widowed,0
+1,46,Primary,Married,0
+1,41,Secondary,Married,1
+1,37,Primary,Married,0
+0,21,Secondary,Living with partner,1
+0,39,Primary,Widowed,1
+1,38,Secondary,Married,0
+1,28,Secondary,Never in union,0
+0,21,Secondary,Married,1
+1,27,College,Married,0
+1,35,Primary,Married,1
+1,44,Secondary,Married,1
+1,38,Primary,Married,0
+1,43,Secondary,Married,0
+1,20,Primary,Divorced or separated,0
+1,32,Primary,Married,1
+1,33,Primary,Married,1
+0,19,Secondary,Never in union,0
+0,29,Primary,Married,0
+1,40,Primary,Married,0
+1,21,Secondary,Never in union,1
+0,15,Secondary,Never in union,1
+0,50,College,Married,1
+1,47,Primary,Married,0
+0,16,Secondary,Never in union,0
+1,23,Secondary,Never in union,0
+0,34,Secondary,Married,0
+0,40,College,Married,1
+0,20,Secondary,Never in union,1
+1,27,Primary,Married,0
+1,26,College,Married,1
+1,20,Secondary,Never in union,0
+0,20,Secondary,Never in union,0
+0,41,Secondary,Never in union,0
+1,34,Primary,Married,0
+1,37,Secondary,Married,1
+1,46,Secondary,Married,1
+0,36,College,Married,0
+1,44,College,Married,1
+1,29,Secondary,Married,1
+0,16,Secondary,Never in union,0
+0,29,Primary,Married,0
+1,22,College,Never in union,1
+1,26,Secondary,Married,0
+0,23,Primary,Married,1
+1,26,Primary,Married,0
+1,21,Primary,Married,0
+0,36,Primary,Widowed,1
+1,37,Secondary,Divorced or separated,1
+1,21,Secondary,Never in union,0
+0,33,Primary,Divorced or separated,0
+0,30,College,Divorced or separated,1
+1,19,Secondary,Married,1
+1,26,Secondary,Married,0
+0,30,Primary,Divorced or separated,0
+0,43,Primary,Divorced or separated,0
+1,34,Primary,Married,0
+1,25,Secondary,Married,1
+0,21,Secondary,Never in union,1
+1,31,Secondary,Married,1
+1,33,Primary,Living with partner,0
+1,39,Primary,Living with partner,1
+1,32,Primary,Married,1
+0,42,Primary,Married,0
+1,27,Primary,Married,0
+0,25,Primary,Married,0
+1,39,Secondary,Married,1
+1,32,Primary,Never in union,0
+1,43,Primary,Married,0
+0,47,Primary,Married,0
+1,16,Primary,Never in union,0
+0,23,Secondary,Married,0
+1,20,Secondary,Never in union,0
+1,29,Secondary,Married,0
+1,26,Secondary,Married,1
+0,48,Primary,Widowed,0
+1,38,Primary,Married,0
+1,28,Primary,Divorced or separated,1
+1,30,Primary,Married,0
+0,16,Primary,Never in union,0
+1,23,Secondary,Never in union,0
+1,22,University,Living with partner,0
+1,20,Primary,Never in union,1
+0,38,Primary,Widowed,1
+1,48,College,Married,0
+0,35,Primary,Never in union,0
+0,19,Secondary,Never in union,0
+1,23,Secondary,Never in union,1
+1,29,Secondary,Divorced or separated,0
+1,37,College,Divorced or separated,1
+1,30,Secondary,Divorced or separated,1
+0,35,Primary,Married,1
+0,16,Secondary,Never in union,0
+1,29,Primary,Married,1
+1,23,Primary,Divorced or separated,0
+0,47,Never,Widowed,0
+0,37,College,Widowed,1
+1,47,Primary,Married,1
+1,27,Primary,Married,0
+1,29,Secondary,Married,0
+0,18,Primary,Divorced or separated,1
+0,26,Primary,Never in union,0
+1,24,University,Married,0
+1,29,Primary,Married,0
+0,21,College,Never in union,0
+1,25,Secondary,Married,0
+1,24,Secondary,Never in union,0
+1,27,College,Married,0
+1,35,Primary,Widowed,0
+1,27,Primary,Married,0
+0,17,Secondary,Never in union,0
+0,32,Primary,Never in union,0
+0,33,Never,Married,0
+1,41,Primary,Married,0
+1,30,Post-primary vocational,Married,0
+1,36,College,Married,0
+1,32,Primary,Married,0
+1,21,College,Never in union,0
+1,21,Primary,Divorced or separated,1
+0,28,Primary,Divorced or separated,0
+1,41,Primary,Married,0
+1,22,Primary,Married,0
+1,33,Secondary,Married,1
+1,29,Primary,Married,0
+1,22,Secondary,Never in union,0
+0,20,Secondary,Never in union,1
+1,45,Primary,Married,0
+0,45,Primary,Married,0
+1,34,Primary,Married,1
+0,21,Primary,Divorced or separated,1
+1,33,Primary,Married,0
+0,25,University,Never in union,0
+1,30,Primary,Married,0
+0,47,Primary,Married,1
+0,21,Secondary,Never in union,0
+0,41,Secondary,Married,0
+1,30,College,Married,0
+1,31,Secondary,Married,0
+1,22,College,Never in union,0
+0,39,Primary,Married,0
+0,17,Primary,Never in union,0
+1,25,Primary,Married,1
+0,20,Secondary,Never in union,0
+0,17,Secondary,Never in union,0
+0,24,Primary,Married,1
+0,30,College,Married,1
+0,35,College,Never in union,0
+0,41,Secondary,Married,0
+1,38,College,Married,0
+1,38,Secondary,Married,0
+0,41,Primary,Widowed,0
+0,40,Primary,Married,0
+0,30,Secondary,Married,0
+1,35,Primary,Married,0
+1,24,Secondary,Divorced or separated,1
+0,41,Primary,Never in union,0
+0,38,Secondary,Married,0
+1,30,Primary,Married,0
+0,36,Primary,Married,0
+1,36,Primary,Divorced or separated,0
+0,39,Never,Married,0
+1,45,Primary,Married,0
+1,37,Primary,Divorced or separated,1
+1,35,Secondary,Married,0
+0,22,Secondary,Never in union,1
+1,36,Primary,Married,0
+1,17,Primary,Never in union,1
+1,29,Secondary,Married,0
+0,41,Primary,Divorced or separated,0
+1,30,Secondary,Married,0
+1,47,Primary,Married,0
+0,48,Primary,Widowed,0
+0,49,Primary,Married,0
+0,27,Secondary,Married,0
+0,25,College,Married,0
+0,15,Primary,Never in union,0
+0,23,Secondary,Married,1
+1,32,Secondary,Married,1
+1,31,Secondary,Married,1
+1,42,Primary,Divorced or separated,0
+0,22,Primary,Never in union,0
+0,26,University,Never in union,0
+1,30,Primary,Married,0
+0,26,University,Married,1
+1,36,Primary,Married,0
+1,41,Primary,Widowed,0
+1,26,Secondary,Married,1
+0,41,Primary,Divorced or separated,0
+1,23,Secondary,Never in union,0
+0,49,Primary,Married,0
+0,33,Never,Married,0
+0,23,Secondary,Married,0
+0,34,Secondary,Divorced or separated,0
+1,23,Secondary,Married,0
+1,34,Never,Married,0
+0,16,Secondary,Never in union,0
+0,18,Secondary,Living with partner,0
+1,47,Primary,Widowed,0
+0,24,Secondary,Married,0
+1,45,Primary,Married,1
+1,41,Secondary,Living with partner,1
+1,24,Primary,Married,0
+1,25,Primary,Married,0
+1,44,Secondary,Married,0
+1,20,Secondary,Married,1
+1,39,Secondary,Married,0
+1,23,Primary,Living with partner,0
+1,18,Secondary,Never in union,1
+0,24,Primary,Married,0
+1,42,Primary,Married,1
+1,27,Primary,Married,0
+1,45,Post-primary vocational,Married,1
+1,38,Primary,Living with partner,0
+1,22,University,Married,1
+1,28,Primary,Married,0
+1,28,Primary,Married,0
+0,43,Primary,Divorced or separated,0
+1,34,Secondary,Married,1
+1,32,University,Married,1
+1,35,Secondary,Married,0
+1,36,Primary,Widowed,0
+1,31,Primary,Married,0
+1,32,Primary,Married,0
+1,29,Primary,Married,0
+0,29,Secondary,Married,1
+1,45,Primary,Married,0
+1,26,Secondary,Married,1
+1,43,Primary,Married,0
+1,22,Primary,Married,1
+0,25,Post-primary vocational,Married,0
+0,24,University,Divorced or separated,0
+0,39,Post-primary vocational,Married,0
+0,21,Primary,Married,1
+1,44,Primary,Married,0
+0,47,Primary,Married,1
+1,39,Primary,Married,0
+1,27,Primary,Married,1
+1,40,Primary,Married,0
+1,35,Primary,Married,1
+0,49,Primary,Married,0
+0,42,Primary,Divorced or separated,0
+0,31,Secondary,Married,0
+0,41,Never,Widowed,1
+1,45,Primary,Living with partner,0
+1,23,Secondary,Living with partner,0
+0,37,Primary,Widowed,1
+0,35,Primary,Married,0
+0,33,Primary,Married,0
+1,40,College,Married,1
+0,42,Primary,Widowed,0
+0,33,Primary,Married,1
+1,45,Secondary,Married,0
+1,39,Secondary,Married,0
+0,38,Primary,Married,1
+0,19,Secondary,Never in union,0
+1,23,Secondary,Married,1
+0,18,Primary,Never in union,0
+1,32,Primary,Married,0
+1,33,Secondary,Widowed,0
+0,24,College,Never in union,1
+0,48,Primary,Widowed,1
+0,24,Secondary,Married,0
+1,29,Secondary,Married,1
+1,48,Primary,Married,0
+1,31,Secondary,Married,0
+0,29,College,Never in union,1
+0,33,Primary,Married,0
+0,46,Primary,Divorced or separated,1
+1,45,Secondary,Divorced or separated,1
+0,37,Secondary,Married,1
+1,23,Primary,Living with partner,0
+1,40,College,Married,0
+1,32,Secondary,Married,1
+1,25,Primary,Married,1
+1,40,Primary,Married,0
+1,24,Secondary,Married,0
+1,45,Primary,Widowed,0
+1,45,Primary,Divorced or separated,1
+0,20,University,Never in union,1
+1,24,Secondary,Never in union,0
+0,17,Primary,Never in union,0
+1,32,University,Married,1
+0,24,Secondary,Married,0
+1,36,Primary,Married,0
+1,19,Secondary,Never in union,0
+1,28,Secondary,Married,1
+0,30,Primary,Widowed,1
+0,44,Secondary,Widowed,0
+1,46,College,Married,0
+1,35,Primary,Married,1
+1,36,Primary,Married,0
+1,41,College,Divorced or separated,1
+0,22,Secondary,Never in union,1
+1,34,Primary,Married,1
+1,38,Primary,Married,0
+0,41,Primary,Widowed,0
+1,22,Primary,Married,1
+0,33,College,Married,1
+1,25,Secondary,Married,0
+1,28,Secondary,Living with partner,0
+1,36,Primary,Married,1
+1,30,Secondary,Married,1
+1,42,College,Married,0
+0,45,Primary,Married,0
+1,26,Primary,Living with partner,0
+1,22,Primary,Living with partner,1
+1,41,Primary,Married,0
+0,44,Primary,Married,0
+0,23,University,Living with partner,1
+1,42,Never,Married,1
+1,19,Primary,Married,1
+0,17,Secondary,Never in union,0
+1,33,Primary,Married,0
+1,38,College,Married,1
+1,43,Secondary,Widowed,1
+0,22,Secondary,Married,0
+0,43,Primary,Divorced or separated,0
+1,37,Secondary,Divorced or separated,0
+0,48,Primary,Widowed,0
+1,42,Primary,Married,0
+0,42,Secondary,Married,1
+0,48,Primary,Married,0
+1,28,Primary,Married,0
+1,28,Primary,Married,1
+0,40,Never,Living with partner,0
+0,20,College,Never in union,0
+1,28,Secondary,Married,1
+0,30,Primary,Divorced or separated,1
+1,21,Secondary,Never in union,0
+1,27,College,Married,0
+1,41,Primary,Married,0
+0,19,Secondary,Never in union,1
+1,49,Primary,Living with partner,0
+1,31,University,Married,0
+0,19,Secondary,Never in union,1
+0,22,Primary,Married,0
+0,31,Primary,Living with partner,1
+1,21,Secondary,Married,1
+0,25,Secondary,Never in union,0
+1,44,Primary,Married,0
+0,38,University,Married,1
+1,35,Secondary,Married,0
+1,43,Primary,Married,0
+1,44,Primary,Married,0
+1,32,College,Married,1
+0,43,Primary,Married,0
+0,27,College,Married,0
+0,18,Secondary,Never in union,0
+1,29,Primary,Married,0
+0,31,Primary,Married,0
+1,48,Primary,Married,1
+1,18,Primary,Married,1
+1,30,Primary,Never in union,0
+1,25,Primary,Married,1
+0,27,Secondary,Married,0
+1,46,Primary,Married,1
+0,29,Secondary,Never in union,0
+1,45,Secondary,Married,0
+1,23,Primary,Living with partner,0
+1,44,Primary,Widowed,0
+1,27,Primary,Married,0
+0,48,Primary,Married,0
+0,19,Secondary,Never in union,1
+0,17,Secondary,Never in union,0
+0,35,Never,Married,0
+1,18,Secondary,Never in union,0
+0,22,Secondary,Married,0
+0,16,Secondary,Never in union,1
+1,27,Primary,Married,0
+0,19,University,Never in union,1
+0,31,Primary,Married,0
+1,34,Post-primary vocational,Divorced or separated,1
+0,35,Primary,Married,0
+0,24,College,Never in union,0
+1,32,Primary,Divorced or separated,0
+0,21,College,Never in union,0
+0,21,Primary,Never in union,1
+1,32,Primary,Married,1
+0,22,College,Never in union,0
+1,26,College,Married,1
+1,48,University,Married,1
+1,25,College,Living with partner,1
+1,37,Secondary,Living with partner,1
+0,35,Primary,Married,0
+1,45,Primary,Married,0
+0,20,Secondary,Never in union,1
+1,28,College,Married,1
+1,47,Secondary,Married,0
+1,38,Primary,Married,0
+0,47,Primary,Married,0
+0,18,Secondary,Never in union,1
+0,26,Primary,Divorced or separated,1
+1,45,Primary,Married,0
+1,30,Primary,Living with partner,0
+1,26,Secondary,Never in union,1
+1,34,Primary,Married,0
+0,32,Primary,Divorced or separated,0
+1,27,Primary,Married,0
+0,41,College,Divorced or separated,1
+1,19,Primary,Married,0
+0,38,Primary,Married,0
+0,26,Primary,Married,1
+0,19,Secondary,Never in union,0
+1,29,Primary,Married,0
+1,38,Primary,Married,0
+1,20,Primary,Married,0
+1,41,Secondary,Married,1
+1,25,College,Married,0
+0,48,Primary,Divorced or separated,1
+1,17,Secondary,Never in union,1
+0,27,University,Married,1
+0,15,Primary,Never in union,1
+1,37,Primary,Married,0
+1,20,Primary,Married,0
+1,31,Primary,Married,0
+0,21,College,Never in union,1
+1,35,Primary,Married,0
+1,21,Secondary,Married,1
+1,21,Secondary,Never in union,1
+0,19,Secondary,Never in union,0
+0,28,College,Never in union,1
+0,22,College,Never in union,0
+0,44,Primary,Married,0
+0,21,College,Never in union,1
+1,36,Primary,Married,0
+0,23,University,Never in union,1
+1,32,Secondary,Married,0
+1,18,Secondary,Never in union,1
+0,16,Secondary,Never in union,0
+0,30,Secondary,Living with partner,1
+1,40,Secondary,Widowed,0
+1,24,Secondary,Married,1
+0,46,Primary,Married,0
+0,48,Primary,Married,0
+1,28,Primary,Divorced or separated,1
+0,49,Secondary,Married,1
+0,46,Primary,Widowed,0
+1,27,Secondary,Married,0
+1,23,Primary,Never in union,0
+1,26,Primary,Never in union,1
+1,22,Secondary,Married,0
+1,40,Secondary,Married,0
+1,34,Primary,Living with partner,0
+1,35,Secondary,Married,1
+1,31,Primary,Married,0
+1,26,Secondary,Married,1
+0,33,College,Married,1
+0,26,Primary,Divorced or separated,1
+0,23,College,Never in union,1
+1,36,Post-primary vocational,Married,1
+0,19,Primary,Never in union,0
+1,44,University,Married,1
+1,30,Secondary,Married,0
+0,39,Secondary,Married,0
+1,23,Primary,Married,1
+1,22,Primary,Divorced or separated,1
+1,28,College,Married,1
+1,38,Secondary,Married,0
+0,29,College,Married,0
+1,46,Primary,Married,0
+1,45,Secondary,Married,0
+1,47,Primary,Married,0
+1,21,Secondary,Married,1
+0,27,Primary,Married,1
+1,29,University,Never in union,0
+0,23,Secondary,Married,0
+1,42,Primary,Married,0
+1,45,University,Married,1
+0,38,Primary,Married,0
+0,20,Secondary,Never in union,1
+1,37,Primary,Married,0
+1,26,Secondary,Married,0
+0,26,Secondary,Divorced or separated,1
+0,16,Secondary,Never in union,0
+0,45,Primary,Married,0
+0,42,Secondary,Widowed,0
+1,29,Primary,Never in union,1
+0,18,Secondary,Never in union,0
+0,18,Secondary,Never in union,0
+1,24,Secondary,Married,0
+1,23,Primary,Married,0
+0,24,Primary,Never in union,0
+1,31,Primary,Married,1
+0,33,Secondary,Divorced or separated,1
+1,48,College,Married,0
+0,18,Post-primary vocational,Never in union,0
+1,29,Primary,Married,0
+1,35,Secondary,Married,0
+1,31,Primary,Married,0
+1,31,Primary,Married,1
+0,25,College,Never in union,1
+1,28,Primary,Married,1
+0,19,Secondary,Never in union,0
+1,26,Secondary,Divorced or separated,1
+0,35,Primary,Married,0
+1,35,Primary,Married,1
+0,47,Secondary,Living with partner,1
+1,43,Primary,Married,0
+0,42,Never,Married,0
+1,29,College,Married,1
+1,23,Secondary,Married,0
+0,47,Primary,Widowed,1
+0,19,Secondary,Never in union,0
+0,35,College,Living with partner,1
+1,42,Secondary,Married,0
+1,24,Secondary,Married,0
+1,20,Primary,Married,0
+1,32,Primary,Married,1
+0,21,College,Never in union,1
+0,17,Secondary,Never in union,1
+0,49,Primary,Never in union,1
+1,21,Secondary,Never in union,0
+1,32,Primary,Married,0
+1,36,Secondary,Married,1
+1,38,College,Married,1
+1,22,Secondary,Married,1
+1,41,Primary,Divorced or separated,0
+0,27,Secondary,Living with partner,0
+0,15,Primary,Never in union,1
+1,27,Secondary,Married,0
+1,35,Secondary,Married,0
+1,27,Secondary,Living with partner,1
+0,46,Primary,Married,1
+1,26,Secondary,Married,0
+1,33,Primary,Married,0
+0,36,College,Divorced or separated,1
+1,33,Secondary,Married,1
+1,32,Secondary,Married,0
+1,40,Secondary,Divorced or separated,1
+1,23,Secondary,Never in union,1
+0,25,College,Never in union,1
+0,28,Secondary,Married,1
+0,35,Primary,Divorced or separated,1
+1,40,Primary,Married,0
+1,19,Primary,Living with partner,0
+1,35,Primary,Married,0
+0,45,Primary,Married,0
+0,26,College,Married,1
+1,43,Primary,Living with partner,0
+1,26,Primary,Married,0
+1,45,Primary,Married,0
+1,29,Primary,Married,0
+1,46,Primary,Married,0
+1,26,College,Never in union,0
+1,31,Secondary,Married,1
+0,31,Primary,Divorced or separated,1
+1,31,Primary,Married,0
+1,35,Secondary,Married,1
+1,48,College,Widowed,0
+0,22,Primary,Married,0
+1,23,University,Never in union,1
+0,41,Primary,Married,0
+1,27,Primary,Living with partner,1
+0,43,Primary,Never in union,0
+1,39,Primary,Married,1
+1,31,Never,Married,0
+0,22,College,Never in union,0
+0,17,Secondary,Never in union,1
+1,37,Primary,Married,1
+1,19,Secondary,Never in union,1
+1,40,Primary,Married,0
+0,50,Primary,Widowed,0
+1,27,College,Married,1
+1,30,College,Married,1
+0,49,Primary,Married,0
+0,26,Secondary,Never in union,0
+1,17,Secondary,Never in union,0
+0,41,Primary,Married,0
+1,23,College,Never in union,0
+1,22,Secondary,Married,0
+0,16,Secondary,Never in union,0
+1,30,College,Married,0
+1,36,College,Divorced or separated,1
+1,44,Secondary,Widowed,1
+1,47,Primary,Married,1
+1,35,Primary,Married,0
+1,25,Secondary,Married,0
+0,33,Primary,Never in union,0
+1,32,University,Married,1
+0,28,Primary,Never in union,1
+1,35,Secondary,Married,1
+1,23,Secondary,Married,1
+1,21,Secondary,Never in union,0
+1,22,Primary,Married,0
+1,24,Secondary,Divorced or separated,1
+1,24,Secondary,Married,0
+0,40,Secondary,Widowed,0
+0,46,Primary,Married,0
+1,36,College,Married,1
+1,29,Primary,Married,0
+1,30,Primary,Married,0
+1,19,Secondary,Married,1
+1,38,Primary,Married,0
+0,41,Primary,Married,0
+0,28,Never,Divorced or separated,1
+0,46,Primary,Married,1
+1,38,Post-primary vocational,Married,0
+1,21,Primary,Married,0
+1,31,Primary,Never in union,0
+1,27,Secondary,Living with partner,0
+1,22,Secondary,Married,0
+1,34,Primary,Married,0
+1,33,Secondary,Married,0
+0,19,Secondary,Never in union,1
+1,34,College,Married,0
+1,36,Primary,Married,0
+1,25,College,Married,0
+1,28,Primary,Divorced or separated,0
+1,47,Primary,Married,1
+1,26,University,Never in union,1
+0,41,Primary,Divorced or separated,0
+1,24,Post-primary vocational,Married,0
+1,32,Primary,Never in union,0
+1,22,Secondary,Married,1
+0,29,Secondary,Married,0
+1,26,Primary,Married,0
+0,37,Primary,Divorced or separated,0
+1,48,Primary,Married,1
+0,20,Secondary,Divorced or separated,1
+0,46,Never,Divorced or separated,1
+0,26,College,Married,1
+0,33,Primary,Married,0
+1,36,Secondary,Married,0
+1,39,Secondary,Never in union,0
+0,39,College,Divorced or separated,1
+0,20,College,Never in union,0
+0,43,Primary,Married,0
+1,20,Secondary,Married,0
+1,41,Secondary,Married,1
+1,32,Secondary,Married,1
+0,31,Primary,Married,0
+1,23,College,Never in union,0
+0,21,Secondary,Never in union,0
+1,45,Secondary,Married,0
+0,23,Primary,Living with partner,0
+0,31,Primary,Married,0
+1,39,College,Married,1
+1,19,Secondary,Never in union,0
+1,20,Secondary,Never in union,1
+1,32,Primary,Divorced or separated,0
+0,46,Primary,Married,1
+1,32,Primary,Married,0
+0,27,Primary,Married,1
+1,20,Primary,Never in union,1
+1,21,Secondary,Never in union,0
+0,25,Secondary,Never in union,0
+0,46,Secondary,Married,1
+0,35,Primary,Divorced or separated,0
+1,21,Primary,Married,0
+0,44,Primary,Divorced or separated,1
+0,25,Secondary,Never in union,1
+1,24,Primary,Married,1
+1,38,Primary,Divorced or separated,0
+1,46,Secondary,Married,0
+0,34,College,Widowed,0
+0,40,College,Never in union,1
+1,29,College,Married,0
+1,34,Secondary,Widowed,0
+1,33,Secondary,Married,0
+0,21,Secondary,Married,1
+1,48,College,Married,1
+1,42,College,Married,0
+1,33,College,Married,0
+0,29,University,Married,0
+0,18,Secondary,Never in union,1
+0,40,Secondary,Married,1
+0,40,College,Divorced or separated,0
+1,33,College,Married,1
+1,22,Primary,Married,0
+1,27,Primary,Divorced or separated,1
+1,45,Secondary,Married,0
+1,30,Primary,Married,0
+1,21,College,Never in union,0
+0,21,Secondary,Married,1
+1,21,Primary,Living with partner,1
+0,30,Never,Married,0
+0,45,Primary,Widowed,0
+0,17,Secondary,Never in union,1
+0,18,Primary,Never in union,0
+1,38,Post-primary vocational,Married,0
+0,32,Primary,Married,0
+0,45,Primary,Divorced or separated,1
+0,29,Secondary,Divorced or separated,1
+0,16,Secondary,Never in union,1
+1,30,Primary,Divorced or separated,1
+0,19,Secondary,Never in union,0
+0,22,College,Never in union,1
+0,18,Secondary,Never in union,1
+1,38,Primary,Widowed,0
+1,26,Primary,Married,0
+0,38,Secondary,Divorced or separated,0
+1,33,Primary,Married,0
+0,46,Primary,Never in union,0
+1,32,College,Married,0
+0,31,Never,Married,0
+1,23,Secondary,Married,0
+1,26,Secondary,Married,0
+0,16,Primary,Never in union,0
+0,22,College,Never in union,1
+1,34,Secondary,Married,0
+0,47,Primary,Never in union,1
+1,33,Primary,Married,0
+0,27,College,Living with partner,0
+1,23,College,Married,1
+1,37,Primary,Married,1
+0,46,Primary,Married,1
+1,33,College,Married,0
+1,20,Secondary,Never in union,0
+0,15,Secondary,Never in union,0
+0,17,Primary,Never in union,0
+1,33,Primary,Married,0
+1,27,Secondary,Living with partner,1
+1,19,Secondary,Never in union,1
+0,35,Primary,Married,0
+1,23,Secondary,Married,1
+1,41,Secondary,Married,0
+1,24,Secondary,Divorced or separated,0
+0,41,University,Never in union,1
+0,41,Primary,Married,0
+1,44,Secondary,Married,0
+1,37,Secondary,Married,1
+1,33,Secondary,Married,1
+1,47,Secondary,Married,0
+1,44,Primary,Married,0
+0,17,Secondary,Never in union,0
+1,27,Primary,Living with partner,1
+0,23,Never,Married,0
+0,43,Primary,Living with partner,1
+1,22,Primary,Living with partner,0
+1,32,Secondary,Married,0
+1,35,Primary,Married,0
+0,21,Secondary,Never in union,0
+0,26,Primary,Living with partner,0
+0,31,Secondary,Married,0
+1,35,College,Never in union,0
+1,49,Primary,Married,0
+1,22,College,Married,0
+0,27,Secondary,Married,0
+1,33,Secondary,Married,0
+1,42,Never,Married,0
+0,17,Secondary,Never in union,0
+0,48,College,Widowed,0
+1,42,Secondary,Married,1
+1,20,Primary,Married,1
+1,46,Secondary,Married,0
+1,30,Primary,Married,0
+1,24,Primary,Married,1
+1,46,Primary,Divorced or separated,0
+0,21,Post-primary vocational,Married,0
+1,21,Primary,Married,0
+1,39,Secondary,Married,0
+0,23,Primary,Divorced or separated,1
+1,28,Post-primary vocational,Married,0
+0,33,Primary,Married,0
+0,19,Secondary,Never in union,1
+0,50,Primary,Married,0
+0,44,Secondary,Never in union,0
+0,36,Secondary,Living with partner,0
+1,31,Secondary,Married,0
+1,26,Secondary,Married,1
+1,33,College,Married,1
+1,30,Secondary,Married,1
+1,26,Secondary,Married,0
+1,37,Primary,Married,0
+1,33,Primary,Married,0
+1,21,Primary,Married,0
+1,30,Primary,Married,0
+1,39,Post-primary vocational,Divorced or separated,0
+1,35,Primary,Married,0
+0,19,University,Never in union,1
+1,34,Primary,Married,0
+1,41,Primary,Married,0
+1,29,Secondary,Married,1
+0,18,Secondary,Never in union,0
+1,20,Primary,Married,0
+1,21,Secondary,Never in union,0
+1,45,Primary,Married,1
+1,38,Primary,Married,0
+1,37,Primary,Married,0
+1,21,Primary,Married,0
+1,22,Primary,Married,0
+0,40,College,Married,0
+0,39,Secondary,Married,0
+1,45,Secondary,Married,0
+0,27,Primary,Married,1
+1,30,Primary,Married,0
+1,28,Secondary,Married,1
+1,29,Secondary,Married,1
+1,33,Primary,Married,1
+0,45,Never,Widowed,1
+1,33,Primary,Divorced or separated,1
+1,43,Secondary,Married,0
+0,19,Secondary,Never in union,1
+0,47,Primary,Married,0
+1,26,Primary,Married,1
+0,21,College,Married,1
+1,25,College,Married,1
+0,48,Secondary,Never in union,0
+1,19,Post-primary vocational,Never in union,0
+1,40,Primary,Married,0
+1,31,Primary,Married,0
+1,20,Secondary,Married,0
+0,37,Secondary,Never in union,1
+1,35,Primary,Married,1
+0,25,Primary,Divorced or separated,0
+1,18,Primary,Married,0
+1,25,Primary,Living with partner,0
+1,44,Primary,Married,0
+1,32,College,Living with partner,0
+1,46,Secondary,Married,1
+1,44,Primary,Married,0
+0,43,Primary,Married,0
+0,17,Secondary,Never in union,0
+0,21,Primary,Married,0
+0,32,Primary,Divorced or separated,1
+1,43,College,Married,0
+0,35,Secondary,Divorced or separated,1
+1,25,Secondary,Married,1
+1,19,Secondary,Never in union,0
+0,34,Secondary,Married,1
+1,30,Secondary,Married,1
+0,17,Secondary,Never in union,1
+1,30,Primary,Married,0
+0,37,Primary,Divorced or separated,0
+1,34,Primary,Married,1
+0,42,Primary,Living with partner,0
+1,21,Secondary,Never in union,1
+0,39,Secondary,Divorced or separated,0
+0,21,Secondary,Married,1
+1,25,College,Never in union,1
+1,34,Primary,Married,1
+1,38,Primary,Married,0
+1,43,Secondary,Married,1
+0,43,Secondary,Never in union,0
+0,39,Secondary,Never in union,0
+1,44,Primary,Divorced or separated,1
+1,36,Primary,Married,0
+1,27,College,Married,1
+1,39,Primary,Married,0
+1,29,College,Living with partner,0
+1,33,Primary,Married,1
+0,47,Primary,Married,0
+0,46,Secondary,Never in union,1
+0,22,Secondary,Never in union,1
+1,32,Primary,Married,0
+0,20,Secondary,Divorced or separated,1
+0,30,Primary,Married,0
+0,40,Primary,Married,0
+1,22,Secondary,Married,0
+1,32,Primary,Married,0
+1,33,College,Married,0
+1,41,Secondary,Married,1
+1,43,Secondary,Married,1
+1,26,Secondary,Married,1
+1,35,Primary,Married,1
+0,24,University,Never in union,1
+0,20,Primary,Never in union,0
+0,16,Secondary,Never in union,0
+1,37,Primary,Married,0
+1,37,Primary,Married,0
+1,40,Secondary,Never in union,0
+0,15,Secondary,Never in union,0
+1,27,Secondary,Married,1
+0,44,Secondary,Divorced or separated,0
+0,38,Primary,Widowed,1
+1,20,University,Never in union,0
+1,39,College,Married,0
+1,19,Secondary,Never in union,0
+1,31,Primary,Married,0
+1,23,Secondary,Living with partner,1
+0,40,College,Married,0
+1,32,Primary,Married,1
+1,30,University,Married,1
+0,23,Primary,Widowed,1
+1,36,Primary,Married,1
+1,44,Primary,Married,0
+0,33,Primary,Married,1
+1,40,College,Living with partner,0
+1,45,Primary,Married,0
+0,32,Primary,Married,0
+0,26,Secondary,Never in union,1
+1,41,Secondary,Married,0
+1,34,Primary,Married,0
+1,30,Primary,Married,0
+1,32,Secondary,Married,1
+1,40,Secondary,Married,0
+1,43,College,Married,1
+1,40,Primary,Married,0
+1,31,Never,Married,0
+0,23,Secondary,Never in union,0
+1,21,Primary,Never in union,0
+1,48,University,Widowed,1
+0,27,Secondary,Never in union,1
+0,46,Primary,Married,0
+1,45,Primary,Married,0
+1,48,Primary,Widowed,1
+0,46,Secondary,Married,1
+0,40,Secondary,Married,0
+0,47,Secondary,Married,1
+0,29,Primary,Married,0
+0,35,College,Married,0
+0,22,Post-primary vocational,Living with partner,0
+1,21,Secondary,Married,1
+1,41,Primary,Married,0
+0,18,Primary,Never in union,1
+0,26,University,Never in union,0
+1,25,Secondary,Married,0
+1,19,Secondary,Never in union,0
+1,25,Primary,Divorced or separated,0
+1,35,Primary,Married,0
+1,23,Primary,Married,1
+1,48,Primary,Married,0
+1,26,Secondary,Married,1
+1,21,College,Never in union,0
+1,46,Secondary,Married,0
+1,34,Secondary,Married,1
+1,38,Primary,Married,1
+1,26,Secondary,Never in union,1
+1,43,Secondary,Divorced or separated,1
+0,25,University,Divorced or separated,1
+1,32,College,Married,0
+1,29,College,Married,1
+1,25,College,Living with partner,1
+1,21,Primary,Married,0
+1,21,Primary,Married,0
+1,20,Primary,Living with partner,0
+1,24,Secondary,Divorced or separated,1
+1,40,Primary,Living with partner,0
+1,37,Primary,Married,0
+1,21,Secondary,Married,0
+0,40,Secondary,Never in union,0
+1,36,Primary,Married,0
+0,31,Secondary,Divorced or separated,0
+0,21,College,Never in union,1
+0,27,Secondary,Never in union,1
+0,48,Never,Married,0
+1,33,Primary,Married,0
+1,38,Primary,Married,0
+1,29,College,Never in union,1
+0,42,Primary,Living with partner,1
+1,39,Secondary,Divorced or separated,0
+0,45,Secondary,Married,0
+0,31,Primary,Divorced or separated,1
+1,22,Primary,Married,0
+1,30,Primary,Married,0
+1,22,Secondary,Married,1
+0,29,Primary,Divorced or separated,0
+1,45,Primary,Divorced or separated,0
+1,47,Secondary,Married,1
+0,36,Primary,Married,0
+1,20,Secondary,Married,0
+1,30,Secondary,Married,0
+0,19,Secondary,Never in union,0
+0,21,Secondary,Married,0
+1,38,Primary,Married,0
+1,31,Secondary,Married,1
+1,18,Secondary,Never in union,0
+1,27,Secondary,Married,1
+1,23,Secondary,Married,0
+1,34,College,Divorced or separated,1
+1,35,Primary,Married,0
+0,28,Secondary,Never in union,0
+0,44,Primary,Married,0
+1,36,Primary,Never in union,1
+1,34,Primary,Married,0
+1,36,Primary,Married,0
+1,30,Primary,Never in union,0
+0,41,Never,Married,0
+1,27,Primary,Married,1
+1,40,Primary,Divorced or separated,1
+0,16,Primary,Never in union,0
+1,47,Secondary,Living with partner,0
+1,48,Primary,Divorced or separated,0
+0,49,Secondary,Married,0
+0,37,Primary,Widowed,0
+1,28,Primary,Married,1
+0,25,Secondary,Married,0
+1,25,College,Never in union,1
+1,31,College,Married,1
+0,48,Primary,Married,0
+1,38,Primary,Married,1
+0,47,Primary,Married,0
+1,39,Secondary,Married,1
+1,34,Primary,Married,0
+0,45,Primary,Married,0
+1,30,University,Married,1
+0,20,Secondary,Never in union,1
+0,31,University,Never in union,0
+1,42,Secondary,Married,1
+1,29,Secondary,Married,0
+1,36,Primary,Married,1
+1,36,Primary,Married,0
+1,36,Primary,Married,0
+1,23,Secondary,Never in union,1
+1,33,Secondary,Married,0
+0,48,Primary,Married,0
+0,45,Primary,Widowed,0
+1,34,College,Married,1
+0,47,Primary,Married,0
+1,17,Secondary,Never in union,0
+1,30,Secondary,Married,0
+1,32,Primary,Married,1
+1,32,Secondary,Married,1
+1,20,Secondary,Never in union,0
+0,32,Never,Married,0
+1,33,Primary,Married,0
+1,35,Secondary,Married,0
+1,18,Secondary,Never in union,0
+0,48,Primary,Married,0
+1,33,Post-primary vocational,Married,0
+0,18,Secondary,Never in union,0
+0,31,Primary,Married,0
+0,30,Secondary,Married,1
+1,27,Primary,Married,1
+1,42,Primary,Married,1
+1,23,Primary,Married,0
+0,48,Secondary,Married,0
+1,24,College,Never in union,1
+1,43,University,Married,0
+0,24,Secondary,Never in union,0
+0,45,Primary,Married,0
+1,27,Primary,Divorced or separated,1
+0,17,Secondary,Never in union,0
+1,34,College,Married,0
+1,27,Secondary,Married,1
+1,33,Primary,Widowed,1
+0,44,Secondary,Divorced or separated,1
+1,34,University,Divorced or separated,1
+1,18,Primary,Married,1
+0,19,Secondary,Never in union,1
+1,29,College,Married,1
+0,19,Secondary,Never in union,0
+1,38,Secondary,Married,1
+1,23,Primary,Married,1
+0,36,Primary,Married,0
+1,46,Primary,Married,0
+1,26,Primary,Married,1
+1,28,Secondary,Married,1
+0,21,College,Never in union,0
+0,39,College,Married,1
+0,26,Primary,Divorced or separated,0
+0,17,Secondary,Never in union,0
+0,15,Primary,Never in union,0
+1,17,Post-primary vocational,Never in union,0
+1,27,College,Married,1
+1,35,Primary,Divorced or separated,0
+1,32,Primary,Married,0
+0,41,Secondary,Never in union,1
+0,20,College,Never in union,1
+1,22,Primary,Married,1
+0,40,Secondary,Married,0
+1,19,Secondary,Never in union,0
+1,43,College,Married,0
+0,44,University,Married,1
+1,31,Primary,Married,0
+0,31,Never,Married,1
+1,25,Primary,Divorced or separated,1
+1,26,Primary,Married,0
+0,21,College,Never in union,1
+0,30,Primary,Married,1
+1,21,Primary,Living with partner,0
+1,32,Secondary,Living with partner,0
+0,41,Primary,Married,0
+1,40,College,Married,1
+1,45,Primary,Married,0
+0,24,College,Married,0
+0,35,Primary,Never in union,0
+1,28,Secondary,Married,1
+1,41,Secondary,Married,1
+0,16,Secondary,Never in union,0
+0,39,Primary,Divorced or separated,1
+0,44,Primary,Widowed,0
+0,19,College,Never in union,0
+0,40,University,Married,0
+1,37,Primary,Married,0
+0,32,Post-primary vocational,Living with partner,0
+0,35,College,Widowed,1
+0,19,Secondary,Never in union,0
+0,34,College,Married,1
+0,40,Primary,Widowed,0
+0,20,Secondary,Never in union,0
+1,36,Primary,Married,1
+1,29,Secondary,Married,1
+0,27,University,Never in union,1
+0,18,Secondary,Never in union,0
+1,41,College,Married,1
+1,29,Primary,Married,0
+1,45,Primary,Married,0
+0,21,College,Never in union,1
+0,47,Primary,Married,0
+1,36,Secondary,Married,0
+1,32,Secondary,Married,1
+1,31,University,Married,1
+0,23,Secondary,Never in union,0
+0,33,Secondary,Widowed,1
+0,16,Secondary,Never in union,0
+0,23,Secondary,Divorced or separated,0
+1,39,Primary,Married,1
+1,19,Secondary,Never in union,0
+1,30,Primary,Married,0
+1,31,Secondary,Married,0
+1,31,College,Never in union,0
+0,25,College,Never in union,0
+1,33,Primary,Married,0
+1,33,Primary,Married,1
+1,43,Primary,Married,0
+0,34,Primary,Divorced or separated,1
+1,26,Secondary,Never in union,1
+1,34,Primary,Divorced or separated,0
+1,38,Primary,Married,0
+0,22,Secondary,Married,0
+0,31,College,Never in union,0
+1,27,College,Married,0
+0,23,Secondary,Never in union,0
+1,34,Primary,Married,1
+0,38,Secondary,Married,0
+0,21,Secondary,Never in union,1
+1,24,University,Never in union,0
+1,27,Secondary,Married,1
+0,29,University,Divorced or separated,1
+0,46,Primary,Married,0
+1,34,Primary,Married,0
+1,28,Primary,Married,0
+1,22,Secondary,Married,0
+0,43,Primary,Married,0
+1,38,College,Married,1
+1,22,Secondary,Married,0
+1,44,Primary,Married,1
+0,22,Secondary,Divorced or separated,1
+0,18,Secondary,Never in union,0
+1,29,Primary,Married,0
+1,21,Secondary,Never in union,0
+1,30,Primary,Divorced or separated,1
+1,26,College,Married,0
+0,19,Secondary,Never in union,1
+1,24,Secondary,Never in union,1
+1,18,Primary,Married,0
+1,34,Primary,Married,0
+1,32,Secondary,Married,1
+1,22,Secondary,Married,0
+1,20,Primary,Never in union,0
+0,32,Post-primary vocational,Widowed,0
+1,42,Never,Married,0
+1,25,Secondary,Married,0
+1,34,College,Married,1
+0,41,Primary,Married,0
+1,38,Primary,Married,1
+1,27,Secondary,Living with partner,1
+1,28,College,Married,0
+1,22,Secondary,Living with partner,0
+0,24,Primary,Never in union,1
+1,31,Post-primary vocational,Married,0
+0,18,Secondary,Never in union,0
+0,31,Primary,Married,1
+1,30,Primary,Married,1
+1,36,Primary,Divorced or separated,0
+1,41,University,Married,1
+1,21,Primary,Married,0
+1,30,Primary,Married,1
+1,29,College,Married,0
+1,40,Primary,Widowed,1
+0,40,Primary,Widowed,0
+0,33,Primary,Married,0
+1,31,Primary,Divorced or separated,0
+1,31,Secondary,Married,1
+0,45,Secondary,Married,1
+1,25,University,Never in union,0
+0,43,Never,Divorced or separated,1
+1,19,Primary,Married,1
+1,36,Primary,Married,0
+1,33,College,Married,0
+0,38,Primary,Never in union,0
+1,30,Primary,Married,0
+1,38,Secondary,Married,0
+1,28,University,Married,1
+0,22,Primary,Married,0
+1,25,Secondary,Married,1
+0,45,Post-primary vocational,Married,0
+0,21,Secondary,Never in union,1
+0,32,Secondary,Divorced or separated,1
+1,23,College,Married,1
+1,24,Secondary,Married,0
+1,21,College,Married,0
+1,31,Primary,Never in union,0
+0,20,Secondary,Never in union,1
+0,41,University,Living with partner,0
+0,31,College,Never in union,0
+0,45,Primary,Married,0
+1,36,College,Married,0
+0,45,Primary,Widowed,0
+1,29,Primary,Married,0
+1,27,Primary,Married,0
+0,29,College,Never in union,1
+1,24,University,Never in union,0
+1,43,Primary,Married,0
+1,40,Post-primary vocational,Married,1
+1,23,Secondary,Married,1
+1,30,Secondary,Married,0
+0,19,Secondary,Never in union,0
+1,33,Primary,Married,0
+1,32,Secondary,Married,0
+1,29,Secondary,Living with partner,1
+1,23,Secondary,Married,0
+1,46,Primary,Married,0
+1,30,Primary,Married,0
+1,30,Secondary,Married,0
+0,23,College,Never in union,1
+1,45,Primary,Married,0
+0,22,College,Never in union,0
+0,24,Secondary,Married,0
+1,31,Primary,Living with partner,1
+1,31,Primary,Married,0
+1,28,College,Married,1
+0,26,Primary,Married,0
+1,17,Secondary,Never in union,1
+1,41,Primary,Married,0
+1,37,Primary,Married,0
+1,38,Secondary,Married,0
+0,46,Secondary,Married,0
+1,23,Secondary,Never in union,1
+1,43,Secondary,Married,1
+0,20,Primary,Married,0
+1,26,Secondary,Never in union,1
+1,29,Primary,Married,0
+1,35,Secondary,Married,0
+0,37,University,Never in union,1
+1,28,Secondary,Married,1
+1,41,Primary,Married,0
+1,18,Secondary,Never in union,0
+0,20,Secondary,Married,1
+0,22,Primary,Married,0
+1,38,Primary,Married,0
+1,30,Primary,Married,0
+1,30,Secondary,Married,0
+0,33,Primary,Married,0
+1,32,College,Married,1
+1,20,Secondary,Married,1
+1,36,Primary,Married,0
+0,24,Primary,Married,0
+0,27,Secondary,Never in union,1
+0,26,Secondary,Never in union,0
+1,41,Primary,Living with partner,0
+1,24,Primary,Married,1
+1,35,College,Married,0
+1,18,Secondary,Never in union,1
+1,26,Secondary,Married,0
+0,40,Post-primary vocational,Divorced or separated,1
+1,28,Primary,Married,0
+0,47,Primary,Married,0
+0,26,Primary,Married,0
+1,47,Secondary,Married,0
+1,49,Primary,Never in union,0
+1,46,Primary,Married,0
+1,35,Primary,Widowed,0
+1,32,Primary,Married,0
+1,27,University,Never in union,0
+1,33,College,Married,1
+1,23,Secondary,Married,1
+1,20,Secondary,Divorced or separated,0
+0,40,Never,Married,0
+1,39,Primary,Married,0
+1,48,Never,Married,0
+1,32,Primary,Married,1
+1,30,University,Married,0
+1,26,Secondary,Married,1
+0,21,Secondary,Never in union,0
+1,47,Primary,Married,0
+1,31,Primary,Married,0
+0,36,Primary,Married,1
+1,16,Secondary,Never in union,0
+0,16,Secondary,Never in union,1
+0,36,Primary,Married,0
+1,28,University,Married,1
+1,24,Secondary,Living with partner,1
+0,44,Primary,Married,0
+0,20,Secondary,Never in union,0
+0,32,Primary,Married,0
+1,32,Primary,Living with partner,1
+0,18,Secondary,Never in union,0
+1,23,College,Never in union,0
+1,19,Secondary,Never in union,1
+0,38,Secondary,Divorced or separated,0
+1,47,Primary,Married,0
+1,30,Primary,Married,0
+1,19,Secondary,Never in union,0
+1,18,Secondary,Married,0
+1,33,Primary,Divorced or separated,1
+1,26,Secondary,Married,0
+0,26,Secondary,Married,0
+1,29,Primary,Never in union,0
+0,42,Primary,Married,0
+0,29,Secondary,Never in union,1
+1,33,Secondary,Married,1
+1,26,Primary,Married,0
+0,20,Secondary,Never in union,0
+1,37,Secondary,Married,0
+1,47,Post-primary vocational,Married,0
+1,30,Primary,Married,0
+1,27,College,Married,0
+1,28,Primary,Married,1
+1,24,Secondary,Married,0
+1,33,Secondary,Married,0
+1,32,College,Living with partner,1
+0,48,Secondary,Divorced or separated,1
+1,31,Primary,Married,0
+0,39,Primary,Divorced or separated,1
+0,40,Primary,Never in union,0
+0,40,Primary,Married,0
+1,36,University,Married,0
+0,42,Secondary,Living with partner,1
+1,41,Primary,Married,0
+1,40,Primary,Divorced or separated,0
+0,46,College,Never in union,1
+1,42,Primary,Married,0
+1,23,Secondary,Married,0
+0,21,College,Never in union,0
+1,33,Primary,Married,0
+0,23,College,Married,0
+1,34,Primary,Married,0
+0,26,College,Married,0
+0,47,Secondary,Married,0
+0,33,Primary,Married,0
+1,29,Primary,Married,0
+1,41,Primary,Divorced or separated,1
+0,35,Primary,Married,0
+1,42,College,Married,1
+1,20,College,Married,0
+0,28,College,Married,0
+1,36,Primary,Married,0
+0,35,College,Married,0
+0,22,Secondary,Married,1
+1,20,Primary,Never in union,0
+1,44,Secondary,Divorced or separated,1
+0,21,Secondary,Never in union,1
+1,29,Secondary,Married,0
+1,45,Secondary,Married,1
+0,34,Never,Married,0
+1,28,Secondary,Married,0
+1,43,Primary,Married,0
+0,48,University,Never in union,1
+1,45,Primary,Living with partner,1
+1,31,Secondary,Widowed,1
+1,24,University,Never in union,1
+0,40,Primary,Married,0
+0,45,Primary,Widowed,0
+1,44,Primary,Never in union,0
+1,41,College,Married,0
+1,38,Secondary,Married,0
+1,36,Primary,Married,1
+0,24,Secondary,Never in union,0
+0,18,Secondary,Never in union,0
+1,38,Secondary,Living with partner,1
+0,45,Secondary,Married,1
+1,30,Primary,Living with partner,1
+0,19,Primary,Never in union,0
+1,29,Secondary,Never in union,1
+0,38,Primary,Widowed,1
+0,22,College,Never in union,0
+0,43,Secondary,Married,0
+1,35,College,Married,1
+1,35,Secondary,Married,0
+0,46,Secondary,Widowed,0
+1,27,Secondary,Married,1
+0,15,Secondary,Never in union,1
+1,44,Primary,Married,0
+1,27,Primary,Married,0
+0,17,Secondary,Never in union,1
+0,46,Secondary,Living with partner,1
+1,23,College,Married,1
+1,34,College,Married,1
+1,21,College,Married,0
+1,37,Primary,Married,0
+1,33,Secondary,Married,0
+0,37,Secondary,Married,1
+0,16,Primary,Never in union,0
+0,38,Primary,Divorced or separated,1
+0,40,College,Divorced or separated,1
+1,23,Post-primary vocational,Divorced or separated,1
+1,25,College,Never in union,0
+1,30,Secondary,Married,0
+1,23,Primary,Married,0
+0,32,Secondary,Married,0
+0,30,Secondary,Never in union,1
+1,35,Primary,Married,0
+1,33,Secondary,Married,0
+1,25,College,Never in union,1
+1,27,Primary,Married,1
+1,32,Primary,Married,0
+1,42,Primary,Never in union,0
+0,35,Primary,Married,0
+1,40,Primary,Widowed,0
+1,43,Primary,Married,0
+1,40,Secondary,Married,0
+1,21,Primary,Married,0
+0,20,Secondary,Never in union,1
+1,20,Secondary,Never in union,1
+0,33,Primary,Divorced or separated,0
+1,23,Secondary,Divorced or separated,1
+1,38,Secondary,Married,0
+0,47,Secondary,Divorced or separated,1
+0,45,Secondary,Widowed,0
+0,19,Secondary,Never in union,0
+0,19,College,Never in union,0
+1,38,Secondary,Married,1
+0,42,Primary,Married,1
+1,35,Primary,Married,0
+0,43,Secondary,Married,0
+0,26,Primary,Married,0
+1,17,Secondary,Divorced or separated,0
+1,41,Primary,Married,0
+1,24,Primary,Married,0
+1,22,Secondary,Married,1
+0,44,Secondary,Living with partner,0
+1,41,Primary,Married,0
+1,26,Primary,Married,0
+0,48,Primary,Divorced or separated,0
+1,34,Primary,Married,0
+1,24,University,Married,0
+0,36,College,Married,1
+0,24,Primary,Never in union,1
+0,29,Never,Divorced or separated,1
+1,25,Primary,Married,0
+0,45,Secondary,Living with partner,1
+1,28,Secondary,Never in union,1
+0,44,College,Married,1
+1,42,Primary,Widowed,0
+1,35,Primary,Divorced or separated,0
+1,24,Primary,Married,0
+1,33,College,Married,1
+1,23,College,Married,1
+1,21,Primary,Married,1
+1,28,Primary,Widowed,0
+1,22,Primary,Married,0
+1,37,Primary,Married,0
+0,21,Secondary,Never in union,1
+0,43,Primary,Married,0
+1,26,Secondary,Married,0
+0,33,Primary,Divorced or separated,1
+1,46,Primary,Married,0
+0,30,Never,Married,0
+1,27,Primary,Living with partner,0
+1,31,Primary,Married,0
+1,38,Primary,Married,0
+0,32,Primary,Married,0
+0,47,Secondary,Living with partner,0
+1,39,Secondary,Married,0
+1,19,Secondary,Never in union,0
+1,35,University,Never in union,1
+0,48,Primary,Married,0
+0,39,Primary,Divorced or separated,1
+1,30,Secondary,Married,1
+1,27,Secondary,Married,0
+0,19,Secondary,Never in union,1
+0,23,Secondary,Never in union,1
+1,35,Primary,Married,0
+1,24,Secondary,Married,1
+0,25,Primary,Married,0
+1,24,Primary,Never in union,0
+1,37,Primary,Married,0
+1,42,College,Married,0
+0,34,Primary,Married,0
+0,39,Secondary,Living with partner,1
+1,38,College,Married,0
+1,33,Primary,Married,0
+1,22,College,Never in union,1
+0,39,College,Married,1
+1,33,College,Living with partner,0
+0,16,Secondary,Never in union,0
+1,33,Primary,Married,1
+0,17,Secondary,Never in union,0
+1,23,Secondary,Married,1
+1,30,Secondary,Married,0
+1,29,Primary,Married,0
+1,32,Secondary,Married,1
+1,32,Primary,Divorced or separated,0
+1,32,Primary,Living with partner,0
+0,31,Secondary,Divorced or separated,0
+1,38,Primary,Married,0
+1,46,Primary,Married,1
+1,25,Primary,Married,1
+0,25,Secondary,Married,1
+1,29,College,Married,0
+1,42,College,Married,0
+1,42,Primary,Widowed,0
+1,29,Secondary,Married,1
+1,29,Primary,Married,0
+1,27,Primary,Married,0
+0,22,Secondary,Divorced or separated,1
+1,26,College,Married,1
+1,29,Primary,Married,0
+1,36,Primary,Married,0
+1,29,Secondary,Divorced or separated,1
+0,33,Primary,Living with partner,0
+0,20,Secondary,Never in union,0
+1,39,Secondary,Married,1
+0,41,Primary,Married,1
+0,38,Secondary,Divorced or separated,0
+1,33,Primary,Married,0
+0,45,Secondary,Widowed,0
+0,35,Primary,Divorced or separated,1
+1,30,Primary,Married,0
+1,41,Primary,Married,0
+1,29,Primary,Married,0
+1,32,Primary,Married,1
+0,20,Secondary,Never in union,0
+0,45,Primary,Married,0
+0,20,College,Never in union,1
+0,31,Secondary,Divorced or separated,1
+1,43,Secondary,Married,0
+1,18,Secondary,Never in union,0
+1,22,Primary,Married,1
+0,25,Secondary,Living with partner,1
+0,35,Primary,Married,0
+1,23,College,Never in union,0
+1,38,College,Married,1
+1,24,Primary,Divorced or separated,1
+0,16,Secondary,Never in union,1
+1,18,Secondary,Living with partner,0
+1,31,Secondary,Living with partner,0
+1,22,Secondary,Never in union,1
+1,42,Secondary,Married,0
+1,39,Primary,Widowed,1
+0,34,College,Married,0
+1,32,Primary,Married,1
+1,35,Secondary,Widowed,0
+0,33,Primary,Married,0
+1,31,Primary,Married,0
+1,37,College,Married,0
+1,26,Secondary,Married,1
+0,31,Secondary,Never in union,0
+0,34,Secondary,Never in union,0
+1,29,Primary,Married,0
+1,38,Primary,Married,1
+1,30,Primary,Married,1
+1,26,Primary,Married,0
+1,32,Secondary,Married,1
+0,40,Secondary,Married,1
+0,41,College,Never in union,1
+0,50,College,Married,0
+1,17,Secondary,Never in union,1
+1,24,Secondary,Never in union,1
+0,32,College,Married,1
+1,37,University,Married,1
+1,30,Primary,Married,0
+0,26,Primary,Married,1
+1,45,Primary,Living with partner,1
+1,32,Primary,Married,1
+1,23,Primary,Never in union,0
+0,44,Secondary,Married,0
+0,45,Primary,Married,0
+1,29,College,Living with partner,1
+1,32,Primary,Living with partner,0
+1,27,Secondary,Married,1
+0,31,Never,Married,0
+1,41,Secondary,Married,0
+1,22,Primary,Married,0
+1,24,College,Never in union,0
+1,24,Secondary,Married,1
+0,25,College,Never in union,0
+0,48,Primary,Married,0
+1,30,Primary,Married,0
+1,40,Primary,Divorced or separated,0
+1,26,Primary,Married,0
+1,21,Secondary,Living with partner,0
+1,35,Secondary,Married,0
+0,40,Never,Married,0
+1,23,Secondary,Married,1
+1,24,Secondary,Divorced or separated,0
+1,27,Primary,Married,0
+1,35,Primary,Married,0
+1,30,College,Married,0
+0,46,Primary,Never in union,0
+1,33,Primary,Married,0
+1,43,Secondary,Married,0
+1,41,Primary,Married,0
+1,47,Secondary,Divorced or separated,1
+1,28,Primary,Married,0
+1,33,Primary,Living with partner,1
+0,36,Primary,Married,1
+1,22,Secondary,Married,1
+0,18,Secondary,Never in union,0
+0,46,Secondary,Married,0
+1,20,Secondary,Never in union,0
+1,39,University,Divorced or separated,1
+1,39,Primary,Married,0
+1,25,Secondary,Married,0
+1,29,Primary,Divorced or separated,1
+1,27,Primary,Living with partner,0
+1,30,Primary,Married,1
+1,34,College,Married,1
+1,32,Secondary,Married,1
+0,24,Secondary,Married,0
+0,36,Primary,Married,0
+0,41,Primary,Married,0
+0,18,Secondary,Never in union,0
+1,29,Primary,Married,0
+0,24,University,Married,1
+0,18,Secondary,Never in union,0
+1,41,Secondary,Married,1
+1,21,Primary,Living with partner,0
+1,19,Secondary,Married,0
+1,21,Post-primary vocational,Married,0
+1,30,Primary,Married,0
+1,45,Secondary,Married,0
+1,40,College,Divorced or separated,0
+0,28,Secondary,Married,0
+1,49,University,Married,1
+1,26,Secondary,Never in union,0
+1,21,Secondary,Never in union,0
+0,46,Secondary,Married,0
+0,44,Post-primary vocational,Married,0
+0,37,Primary,Divorced or separated,1
+0,28,College,Never in union,1
+1,34,Never,Married,1
+1,23,University,Never in union,1
+0,21,Primary,Living with partner,0
+0,30,Secondary,Divorced or separated,1
+1,26,University,Married,0
+1,39,Primary,Married,0
+1,30,Primary,Married,0
+1,34,College,Divorced or separated,0
+1,34,Primary,Married,1
+1,27,Secondary,Married,0
+1,40,University,Married,1
+1,26,Secondary,Married,0
+1,40,Primary,Living with partner,0
+0,24,College,Never in union,1
+1,18,Primary,Married,1
+1,19,Secondary,Never in union,0
+1,25,Secondary,Married,0
+0,31,Primary,Married,0
+1,25,Primary,Married,1
+0,20,Secondary,Never in union,1
+1,22,Secondary,Married,1
+1,24,Secondary,Married,1
+1,35,Primary,Living with partner,1
+1,21,Primary,Married,1
+1,40,Secondary,Living with partner,0
+1,25,University,Married,1
+0,46,Primary,Married,0
+0,47,Primary,Married,0
+0,19,Secondary,Never in union,1
+1,21,Primary,Living with partner,0
+1,36,Primary,Married,0
+0,44,Primary,Married,1
+1,32,Primary,Divorced or separated,1
+1,26,Secondary,Never in union,1
+0,47,Never,Married,0
+1,45,Primary,Married,0
+0,29,Secondary,Married,1
+0,40,Secondary,Married,0
+0,23,Primary,Never in union,0
+0,15,Secondary,Never in union,1
+1,37,Primary,Married,1
+1,42,Primary,Divorced or separated,0
+1,37,Primary,Married,0
+1,25,Secondary,Married,1
+1,29,Never,Married,0
+1,21,Primary,Married,1
+1,33,Primary,Divorced or separated,1
+1,28,Secondary,Married,1
+1,27,Secondary,Married,0
+1,28,Primary,Married,0
+1,23,Secondary,Married,1
+0,16,Secondary,Never in union,0
+1,17,Primary,Married,0
+0,31,Secondary,Married,0
+0,48,Primary,Married,0
+1,28,Secondary,Married,1
+1,26,Secondary,Living with partner,1
+0,29,Never,Married,0
+1,20,Secondary,Never in union,0
+0,44,Secondary,Married,1
+1,36,Post-primary vocational,Married,1
+0,24,College,Never in union,0
+1,24,College,Never in union,0
+0,33,Secondary,Never in union,0
+1,28,Primary,Married,0
+1,33,Primary,Married,0
+1,29,Secondary,Married,0
+1,34,Primary,Married,1
+1,42,College,Widowed,0
+1,34,Secondary,Married,0
+1,35,Secondary,Married,0
+1,25,College,Married,1
+1,33,Primary,Married,1
+1,33,College,Married,0
+1,28,College,Living with partner,1
+0,17,Secondary,Never in union,1
+1,32,Primary,Married,0
+1,40,Primary,Married,0
+1,45,Primary,Widowed,0
+0,15,Secondary,Never in union,1
+1,30,Primary,Never in union,1
+0,45,Primary,Married,0
+0,27,Primary,Living with partner,1
+0,45,Primary,Married,1
+1,47,Secondary,Married,0
+1,39,Primary,Married,1
+0,30,Secondary,Never in union,0
+1,30,Secondary,Married,0
+1,27,Primary,Married,0
+1,25,University,Married,1
+0,30,Primary,Married,0
+1,21,Secondary,Never in union,0
+1,23,Secondary,Married,0
+1,26,College,Married,1
+1,40,Secondary,Married,0
+1,26,College,Divorced or separated,0
+0,46,Primary,Married,0
+1,26,Primary,Married,0
+0,50,Primary,Married,1
+0,22,Primary,Married,0
+1,25,Secondary,Divorced or separated,0
+0,27,Primary,Married,1
+0,22,Secondary,Never in union,0
+1,35,Secondary,Married,0
+1,24,College,Never in union,0
+1,28,Primary,Married,1
+1,34,Primary,Married,0
+1,44,Primary,Widowed,0
+0,24,Secondary,Married,0
+1,19,Secondary,Never in union,1
+1,23,Post-primary vocational,Married,0
+1,41,Primary,Married,0
+0,25,Secondary,Never in union,1
+1,39,Primary,Married,0
+0,16,Secondary,Never in union,0
+1,27,Secondary,Married,0
+0,39,Primary,Divorced or separated,1
+0,40,Primary,Married,1
+0,21,Secondary,Never in union,0
+1,40,Primary,Married,0
+1,36,Secondary,Married,1
+1,24,Secondary,Married,0
+0,41,Post-primary vocational,Married,1
+0,18,Secondary,Never in union,1
+0,31,Primary,Never in union,1
+1,28,College,Never in union,1
+1,35,Primary,Living with partner,1
+1,27,Secondary,Married,0
+1,27,College,Married,1
+1,22,Secondary,Never in union,1
+0,21,College,Never in union,1
+1,33,Primary,Married,0
+1,37,Primary,Married,0
+1,20,Secondary,Married,1
+0,20,College,Never in union,0
+0,16,Secondary,Never in union,0
+0,20,Post-primary vocational,Never in union,0
+0,48,Primary,Widowed,0
+1,31,Secondary,Married,1
+0,30,Secondary,Divorced or separated,1
+1,34,Primary,Married,1
+1,26,Secondary,Married,1
+1,35,Primary,Married,0
+0,19,Primary,Never in union,1
+1,32,College,Married,0
+1,24,Secondary,Never in union,0
+1,27,Secondary,Married,0
+1,17,Secondary,Never in union,0
+1,40,Primary,Married,0
+1,24,Primary,Married,0
+0,18,Secondary,Never in union,0
+1,26,Secondary,Married,1
+0,45,College,Married,0
+1,21,Secondary,Married,0
+1,35,Primary,Married,0
+1,27,Primary,Married,0
+1,40,Primary,Married,0
+0,17,Primary,Never in union,0
+0,24,Secondary,Married,0
+0,17,Secondary,Never in union,1
+1,43,Primary,Widowed,0
+1,35,Primary,Married,0
+0,25,Primary,Married,0
+1,28,Primary,Married,0
+1,27,Secondary,Married,0
+0,15,Primary,Never in union,0
+1,31,College,Married,1
+0,45,Primary,Married,0
+0,17,Secondary,Never in union,1
+0,44,Primary,Married,0
+1,27,Secondary,Married,1
+1,20,Secondary,Never in union,0
+1,30,Secondary,Married,0
+1,34,Primary,Widowed,1
+0,29,Primary,Divorced or separated,1
+1,28,University,Married,1
+1,31,College,Married,0
+0,19,Secondary,Never in union,0
+1,43,Secondary,Married,1
+1,30,College,Married,0
+1,47,Primary,Married,0
+1,35,Secondary,Married,1
+0,28,University,Never in union,1
+1,26,Primary,Divorced or separated,0
+0,43,Primary,Divorced or separated,0
+1,33,Never,Married,0
+1,30,Primary,Married,0
+1,37,Post-primary vocational,Married,0
+1,24,Secondary,Divorced or separated,0
+1,45,Primary,Married,0
+1,36,Secondary,Married,1
+1,24,Secondary,Married,1
+0,25,Secondary,Never in union,0
+1,28,Primary,Married,0
+1,22,Secondary,Married,1
+0,45,Primary,Married,0
+0,43,Primary,Living with partner,0
+0,37,Primary,Never in union,0
+0,17,Secondary,Never in union,1
+1,18,Post-primary vocational,Never in union,0
+1,29,College,Married,1
+0,22,Primary,Never in union,0
+1,24,Secondary,Married,1
+1,42,Primary,Married,1
+1,29,College,Married,0
+1,30,Secondary,Married,0
+1,24,Secondary,Married,0
+1,36,College,Married,1
+0,46,Primary,Married,0
+0,24,Secondary,Married,1
+0,23,College,Never in union,0
+0,34,Post-primary vocational,Married,0
+1,21,Secondary,Never in union,1
+1,26,Secondary,Married,1
+0,23,Secondary,Never in union,0
+0,21,Primary,Living with partner,0
+0,41,Primary,Widowed,0
+1,42,Primary,Married,0
+0,26,Secondary,Married,0
+0,27,Primary,Married,0
+0,46,Secondary,Married,0
+1,25,Primary,Married,0
+1,28,Secondary,Living with partner,0
+1,31,College,Never in union,1
+1,37,Primary,Married,1
+1,46,Primary,Married,0
+0,20,Secondary,Never in union,0
+1,22,Primary,Married,0
+1,31,Secondary,Married,1
+0,35,Secondary,Married,0
+0,23,Primary,Married,0
+0,21,College,Never in union,0
+1,41,Primary,Never in union,0
+1,26,Primary,Married,0
+1,31,College,Married,0
+0,30,College,Married,0
+0,44,Never,Divorced or separated,0
+0,26,College,Married,0
+1,23,Secondary,Married,0
+1,21,Secondary,Married,1
+0,27,College,Never in union,1
+1,38,Secondary,Married,0
+1,22,Primary,Married,0
+0,23,Secondary,Never in union,1
+1,27,Secondary,Married,0
+1,27,Secondary,Married,1
+0,19,University,Never in union,1
+1,31,Secondary,Never in union,0
+0,41,Primary,Widowed,0
+1,43,Primary,Married,0
+1,31,College,Married,1
+1,35,Secondary,Married,0
+0,26,Secondary,Married,0
+0,33,Never,Married,0
+1,37,Primary,Married,1
+1,37,Primary,Married,0
+0,40,Primary,Married,0
+1,19,Secondary,Divorced or separated,0
+0,34,Primary,Married,0
+1,19,Primary,Divorced or separated,1
+0,37,Primary,Married,0
+1,24,Primary,Married,0
+1,24,Primary,Married,1
+0,49,Post-primary vocational,Never in union,0
+1,46,College,Married,1
+0,20,Secondary,Never in union,0
+1,19,Secondary,Never in union,0
+1,46,Primary,Married,1
+0,47,Primary,Married,0
+1,38,Secondary,Married,0
+1,41,Secondary,Married,1
+1,26,College,Married,0
+1,46,College,Married,0
+0,40,Primary,Married,1
+1,26,Secondary,Married,0
+1,39,College,Widowed,1
+1,39,Primary,Divorced or separated,0
+0,46,Primary,Married,0
+1,29,College,Married,1
+1,24,Primary,Married,0
+0,46,Secondary,Married,0
+1,30,Primary,Married,0
+0,43,Primary,Widowed,0
+0,32,Primary,Married,0
+1,40,College,Married,1
+1,29,Secondary,Married,1
+0,18,Primary,Never in union,0
+1,40,Secondary,Married,0
+0,18,Secondary,Never in union,0
+1,27,Primary,Married,0
+1,20,Primary,Living with partner,0
+1,27,Secondary,Married,1
+1,31,Secondary,Living with partner,0
+1,20,Secondary,Never in union,1
+1,29,Secondary,Married,1
+1,20,Secondary,Married,0
+1,26,College,Married,1
+1,23,Secondary,Never in union,1
+1,22,Secondary,Never in union,0
+1,28,Secondary,Married,0
+0,20,Secondary,Married,0
+1,39,Primary,Married,1
+1,27,Primary,Married,1
+1,45,Secondary,Married,0
+0,23,College,Divorced or separated,1
+1,43,Primary,Married,0
+1,50,Primary,Widowed,0
+1,28,Secondary,Never in union,0
+1,42,Primary,Divorced or separated,0
+1,28,Primary,Living with partner,1
+1,34,Primary,Married,1
+0,19,Secondary,Never in union,1
+1,26,Primary,Married,0
+0,29,Primary,Divorced or separated,1
+1,37,Primary,Married,0
+1,20,Primary,Living with partner,1
+1,25,Primary,Married,0
+1,32,Primary,Married,0
+1,41,Secondary,Married,0
+1,47,Secondary,Married,1
+1,32,Post-primary vocational,Married,0
+0,22,College,Living with partner,1
+0,31,Post-primary vocational,Married,0
+1,20,Primary,Married,1
+1,31,Primary,Married,0
+1,32,Primary,Married,1
+0,18,Secondary,Never in union,0
+0,47,Primary,Living with partner,0
+1,27,College,Married,1
+0,20,Secondary,Never in union,1
+1,43,Primary,Living with partner,0
+1,21,College,Married,0
+1,32,College,Never in union,0
+1,35,Primary,Married,0
+1,22,College,Divorced or separated,1
+0,24,University,Never in union,1
+1,45,Primary,Married,0
+0,42,Primary,Widowed,0
+1,18,Secondary,Married,0
+1,36,Never,Widowed,1
+0,49,Secondary,Married,0
+1,30,Primary,Married,1
+1,24,Primary,Married,1
+1,38,Primary,Married,0
+1,19,Primary,Divorced or separated,0
+1,33,Primary,Married,1
+1,40,Primary,Married,1
+0,22,University,Never in union,1
+1,43,Secondary,Married,0
+1,22,Secondary,Never in union,1
+1,28,Secondary,Married,0
+1,39,Secondary,Living with partner,0
+1,30,University,Never in union,1
+0,34,Primary,Married,0
+0,40,Primary,Married,1
+1,23,Secondary,Married,0
+0,42,University,Divorced or separated,1
+1,46,Secondary,Married,1
+1,20,Primary,Married,0
+1,40,Post-primary vocational,Married,0
+1,34,College,Married,1
+1,47,Secondary,Married,0
+1,22,Primary,Married,1
+1,40,Primary,Married,1
+0,49,Secondary,Married,1
+0,35,College,Married,0
+0,42,College,Married,1
+1,34,Secondary,Divorced or separated,1
+0,37,Primary,Married,0
+1,38,Secondary,Married,1
+0,38,Primary,Married,1
+1,45,Primary,Married,1
+1,19,College,Married,0
+0,20,Secondary,Living with partner,1
+0,27,College,Never in union,0
+1,41,Secondary,Married,1
+1,22,Primary,Married,0
+0,19,Secondary,Never in union,0
+1,45,College,Married,0
+1,35,Primary,Married,1
+1,37,Primary,Married,0
+1,28,College,Divorced or separated,1
+1,28,Primary,Married,0
+1,36,Primary,Married,0
+1,38,Primary,Widowed,0
+1,46,Primary,Married,1
+0,35,College,Married,1
+1,25,Secondary,Married,1
+1,19,Secondary,Married,0
+1,23,Primary,Married,0
+1,29,Secondary,Married,1
+1,18,Secondary,Never in union,1
+0,33,Primary,Divorced or separated,1
+1,30,College,Married,0
+1,34,Primary,Married,1
+1,43,Post-primary vocational,Married,0
+0,38,College,Married,0
+1,28,College,Married,0
+1,24,Secondary,Married,1
+1,38,Secondary,Never in union,1
+1,32,Secondary,Married,0
+0,22,College,Never in union,1
+0,27,Primary,Married,0
+0,18,Primary,Never in union,0
+0,48,Never,Married,0
+0,16,Secondary,Never in union,0
+0,17,Secondary,Never in union,1
+0,15,Secondary,Never in union,1
+1,39,Primary,Divorced or separated,0
+1,23,Primary,Divorced or separated,0
+1,45,Never,Married,0
+1,30,College,Never in union,1
+1,43,Primary,Married,0
+1,29,Primary,Married,0
+1,25,University,Never in union,1
+0,48,Primary,Widowed,1
+1,28,Primary,Married,0
+1,42,Primary,Widowed,0
+0,40,Primary,Never in union,0
+1,27,Primary,Married,0
+1,20,Secondary,Married,0
+0,31,College,Divorced or separated,1
+1,24,Primary,Married,0
+1,40,Post-primary vocational,Living with partner,0
+1,38,Primary,Married,0
+0,23,College,Divorced or separated,0
+1,23,College,Married,1
+1,19,Primary,Never in union,1
+1,25,University,Never in union,1
+1,18,Primary,Married,0
+0,28,Primary,Married,0
+0,21,University,Never in union,1
+0,24,University,Never in union,1
+0,49,Primary,Married,0
+1,23,Primary,Married,0
+0,20,University,Never in union,0
+0,29,Never,Married,0
+1,22,University,Never in union,0
+1,43,Primary,Married,1
+1,39,Primary,Widowed,0
+0,40,Primary,Never in union,1
+1,21,Secondary,Living with partner,1
+1,47,Secondary,Married,1
+1,31,Primary,Married,0
+0,30,Secondary,Divorced or separated,1
+1,20,Secondary,Never in union,1
+0,47,Primary,Living with partner,0
+1,33,Primary,Married,0
+1,45,Secondary,Widowed,1
+1,42,Never,Married,1
+1,31,Secondary,Married,1
+1,40,Primary,Married,0
+0,17,Secondary,Never in union,1
+1,31,Secondary,Married,1
+1,34,Secondary,Married,1
+1,43,Primary,Married,1
+1,31,Secondary,Married,0
+1,18,Primary,Never in union,1
+1,29,Primary,Married,0
+1,45,Secondary,Married,0
+0,36,Secondary,Married,1
+0,26,College,Married,0
+1,22,College,Married,1
+1,30,College,Married,1
+1,25,Secondary,Married,1
+1,26,Secondary,Married,1
+1,26,Primary,Married,1
+1,32,Primary,Married,0
+1,29,Primary,Married,0
+1,25,Primary,Married,0
+1,33,Secondary,Married,1
+1,26,Primary,Married,0
+1,20,Primary,Married,1
+0,15,Primary,Never in union,0
+1,28,Primary,Married,0
+1,28,Secondary,Married,0
+0,17,Primary,Never in union,0
+1,35,Primary,Married,1
+1,33,Primary,Living with partner,0
+1,35,Primary,Married,1
+0,39,Primary,Married,0
+1,31,Secondary,Married,1
+1,38,College,Living with partner,1
+1,35,Primary,Married,0
+1,38,College,Married,0
+1,22,Primary,Living with partner,0
+1,33,Primary,Divorced or separated,0
+1,30,Primary,Married,0
+0,21,Secondary,Never in union,0
+1,18,Primary,Never in union,0
+1,23,Primary,Married,0
+0,18,Secondary,Never in union,1
+1,43,Primary,Married,0
+1,37,College,Married,1
+1,25,Secondary,Never in union,0
+1,36,Primary,Married,0
+0,18,Primary,Never in union,0
+0,18,Secondary,Never in union,0
+0,19,Secondary,Never in union,1
+0,36,Primary,Married,0
+1,31,Secondary,Married,0
+0,16,Secondary,Never in union,0
+1,29,Secondary,Married,0
+0,36,Never,Married,0
+1,33,Secondary,Married,0
+1,42,Secondary,Married,0
+1,27,Secondary,Divorced or separated,0
+0,17,Secondary,Never in union,1
+0,33,Secondary,Divorced or separated,0
+1,28,Primary,Married,0
+0,49,Primary,Married,0
+1,27,Secondary,Married,1
+1,21,Secondary,Never in union,0
+1,29,Secondary,Married,1
+1,35,Primary,Married,0
+0,30,College,Never in union,0
+1,34,Primary,Married,0
+1,17,Secondary,Never in union,0
+1,40,Primary,Married,0
+0,38,Secondary,Married,0
+0,23,College,Never in union,0
+0,25,College,Divorced or separated,1
+0,46,Primary,Divorced or separated,1
+1,26,Primary,Married,1
+1,28,Primary,Married,1
+1,38,Primary,Married,0
+1,21,Primary,Never in union,0
+1,22,Secondary,Married,0
+0,44,Primary,Married,0
+1,40,Primary,Married,0
+0,21,Secondary,Never in union,0
+0,31,Primary,Divorced or separated,0
+0,25,Primary,Divorced or separated,0
+1,41,Secondary,Married,1
+1,21,Primary,Never in union,0
+0,25,Secondary,Divorced or separated,0
+1,38,Secondary,Married,1
+0,42,Secondary,Married,1
+1,47,Primary,Widowed,0
+1,29,Primary,Married,1
+0,47,Primary,Married,0
+1,29,Secondary,Married,1
+0,20,Secondary,Divorced or separated,0
+1,22,Secondary,Married,0
+0,20,Secondary,Never in union,0
+1,46,University,Married,0
+1,33,Primary,Married,0
+0,37,Primary,Married,1
+1,32,Primary,Married,0
+0,23,Primary,Living with partner,0
+1,35,Secondary,Married,0
+1,23,Secondary,Married,1
+1,38,Secondary,Married,0
+1,23,Primary,Married,0
+0,37,Secondary,Divorced or separated,1
+1,21,Primary,Divorced or separated,0
+1,30,Secondary,Married,1
+0,43,College,Married,0
+1,21,Primary,Never in union,0
+0,41,Secondary,Widowed,0
+1,33,College,Married,0
+1,47,Secondary,Married,1
+0,23,Secondary,Never in union,1
+0,33,College,Married,0
+1,38,Primary,Divorced or separated,0
+1,42,Primary,Widowed,0
+1,28,College,Never in union,1
+0,37,Primary,Married,0
+0,40,Primary,Married,0
+1,43,Primary,Married,1
+1,19,Secondary,Never in union,1
+0,23,College,Never in union,1
+0,33,Secondary,Married,1
+0,26,Primary,Married,1
+1,47,Secondary,Married,0
+0,21,Secondary,Never in union,0
+0,41,Primary,Married,0
+0,46,College,Married,0
+1,38,University,Married,1
+0,36,Primary,Married,0
+0,26,College,Married,1
+0,46,Primary,Widowed,0
+1,27,Primary,Married,0
+0,18,Primary,Never in union,0
+1,34,Primary,Living with partner,0
+1,20,Secondary,Married,0
+0,32,Primary,Married,1
+1,30,Primary,Married,0
+1,31,College,Divorced or separated,1
+0,35,Secondary,Married,0
+1,42,Primary,Divorced or separated,1
+1,29,Post-primary vocational,Married,0
+1,22,Primary,Married,0
+1,40,Secondary,Married,0
+0,42,Secondary,Married,0
+1,29,Primary,Married,0
+0,20,Secondary,Never in union,0
+0,45,Never,Married,0
+0,43,Primary,Never in union,1
+0,18,Secondary,Never in union,0
+0,20,College,Never in union,0
+0,20,University,Never in union,0
+1,34,Primary,Widowed,0
+1,41,Primary,Divorced or separated,1
+0,20,Secondary,Never in union,1
+1,33,Primary,Widowed,0
+1,46,Primary,Married,0
+0,17,Secondary,Never in union,1
+0,40,Primary,Married,0
+1,30,Primary,Married,0
+0,29,Primary,Never in union,0
+0,43,Primary,Married,0
+0,22,University,Never in union,1
+1,19,Secondary,Living with partner,1
+1,35,College,Married,1
+1,34,College,Divorced or separated,0
+0,19,Secondary,Never in union,0
+0,45,University,Married,0
+1,43,Primary,Married,1
+0,19,Secondary,Never in union,0
+1,30,Secondary,Married,0
+1,27,Primary,Married,0
+1,28,Secondary,Widowed,1
+0,33,Secondary,Married,0
+1,34,Primary,Married,0
+0,22,Secondary,Never in union,0
+0,21,Primary,Never in union,0
+0,42,Primary,Never in union,1
+1,29,University,Married,1
+1,40,Primary,Married,0
+1,35,Primary,Married,0
+1,30,Primary,Married,0
+1,24,Post-primary vocational,Married,0
+1,24,Secondary,Married,1
+0,18,Secondary,Never in union,1
+1,45,Primary,Married,0
+1,43,Secondary,Married,0
+1,23,Primary,Married,1
+1,40,Primary,Married,0
+1,25,Primary,Married,0
+1,31,Primary,Married,0
+1,30,Primary,Married,0
+0,23,Secondary,Never in union,0
+1,35,Secondary,Living with partner,0
+1,32,Secondary,Married,0
+0,32,Never,Divorced or separated,1
+1,32,Primary,Divorced or separated,0
+1,25,Secondary,Married,0
+1,41,University,Married,1
+0,45,Primary,Widowed,0
+1,27,Primary,Married,0
+0,22,College,Divorced or separated,1
+1,37,College,Married,1
+1,30,Never,Married,1
+1,24,College,Never in union,1
+1,37,Primary,Married,0
+1,29,Primary,Married,0
+1,20,Secondary,Never in union,0
+0,29,Secondary,Married,0
+1,47,Primary,Living with partner,0
+1,27,College,Married,0
+1,27,Secondary,Married,0
+0,19,Secondary,Divorced or separated,1
+1,25,Secondary,Married,0
+1,37,Primary,Married,1
+0,35,Primary,Widowed,1
+1,33,Primary,Married,0
+1,32,Primary,Married,1
+1,23,College,Never in union,1
+1,38,Secondary,Married,0
+1,23,College,Living with partner,1
+0,32,Primary,Widowed,1
+1,29,Primary,Married,0
+1,35,Primary,Divorced or separated,0
+1,28,Primary,Married,1
+1,28,College,Married,0
+1,45,Secondary,Divorced or separated,1
+1,31,Primary,Married,0
+0,16,Secondary,Never in union,0
+0,20,Secondary,Married,1
+1,23,Primary,Married,0
+1,23,Primary,Married,0
+1,34,Primary,Married,0
+1,19,Secondary,Married,0
+1,49,Primary,Married,1
+1,29,Primary,Married,0
+0,22,Secondary,Never in union,1
+1,33,College,Married,1
+1,33,Secondary,Married,0
+1,24,Secondary,Living with partner,1
+1,33,Primary,Married,0
+0,36,Primary,Married,0
+0,18,Secondary,Never in union,0
+0,34,Primary,Married,0
+1,19,Primary,Never in union,0
+0,15,Secondary,Never in union,0
+1,26,Secondary,Married,1
+0,40,Secondary,Never in union,1
+1,20,Primary,Divorced or separated,1
+0,38,Primary,Married,0
+1,23,College,Married,1
+0,17,Secondary,Never in union,1
+1,47,Never,Married,1
+1,37,Primary,Married,0
+0,33,Primary,Divorced or separated,0
+1,31,College,Married,0
+0,23,College,Never in union,1
+1,32,College,Married,1
+0,20,Secondary,Never in union,1
+1,29,Primary,Married,1
+1,24,College,Married,1
+0,25,Secondary,Never in union,0
+1,36,Secondary,Married,1
+1,38,Primary,Married,0
+1,22,Primary,Married,0
+1,30,Primary,Married,0
+0,24,Secondary,Never in union,1
+1,45,Primary,Divorced or separated,0
+1,44,Primary,Married,0
+0,19,Primary,Never in union,0
+1,27,College,Married,0
+1,22,Primary,Divorced or separated,0
+1,32,Secondary,Married,0
+0,26,Secondary,Divorced or separated,1
+0,34,College,Living with partner,0
+1,34,College,Never in union,0
+0,22,Secondary,Never in union,1
+1,37,Secondary,Married,0
+1,40,Primary,Living with partner,1
+1,35,Primary,Divorced or separated,0
+0,29,College,Married,0
+1,44,Primary,Living with partner,1
+1,46,Secondary,Married,0
+0,24,College,Married,1
+1,30,Secondary,Married,1
+0,28,College,Never in union,1
+0,44,Primary,Married,1
+1,33,Primary,Divorced or separated,1
+1,36,Primary,Married,1
+0,19,Secondary,Never in union,0
+0,23,College,Never in union,1
+1,42,Primary,Married,1
+1,28,Primary,Divorced or separated,0
+1,39,College,Married,0
+1,41,Primary,Married,0
+1,32,Primary,Married,1
+0,29,Primary,Married,0
+1,26,Primary,Married,0
+1,24,Primary,Married,1
+0,16,Secondary,Never in union,0
+0,22,Secondary,Never in union,0
+1,36,Primary,Living with partner,0
+1,27,Post-primary vocational,Living with partner,1
+1,40,Primary,Living with partner,0
+1,35,Primary,Married,0
+0,22,Secondary,Never in union,0
+0,28,College,Married,1
+1,35,University,Married,1
+0,21,College,Never in union,1
+0,34,Primary,Married,1
+1,23,College,Never in union,1
+1,19,College,Never in union,1
+1,38,Primary,Married,1
+1,30,Primary,Married,1
+0,48,Primary,Married,1
+1,24,Primary,Married,0
+1,30,Secondary,Married,1
+1,29,Primary,Married,0
+1,30,Secondary,Married,1
+1,26,Secondary,Living with partner,1
+1,41,Primary,Divorced or separated,1
+1,29,Primary,Married,1
+0,38,Secondary,Widowed,1
+1,19,Secondary,Living with partner,0
+1,32,Secondary,Married,0
+1,32,Primary,Married,0
+1,30,College,Married,1
+1,24,Secondary,Married,0
+1,46,Primary,Living with partner,0
+0,28,Post-primary vocational,Married,0
+0,27,University,Never in union,1
+0,16,Secondary,Never in union,0
+0,37,Primary,Never in union,1
+0,20,Primary,Never in union,0
+0,21,University,Never in union,1
+1,34,Primary,Married,1
+1,41,Primary,Married,0
+0,47,Primary,Living with partner,0
+1,27,Secondary,Married,0
+1,32,University,Never in union,1
+1,46,Secondary,Married,0
+0,34,College,Married,1
+1,29,Secondary,Married,1
+1,20,Secondary,Married,0
+0,30,College,Divorced or separated,1
+0,20,College,Never in union,1
+1,40,Primary,Married,0
+0,22,College,Married,0
+1,33,Primary,Divorced or separated,0
+1,40,Primary,Married,0
+1,34,College,Married,0
+0,35,College,Never in union,1
+1,32,College,Divorced or separated,0
+1,21,College,Never in union,0
+0,33,Secondary,Divorced or separated,0
+0,28,Primary,Married,0
+1,43,College,Married,0
+1,25,Primary,Married,1
+0,18,Secondary,Never in union,0
+1,35,Secondary,Married,1
+1,27,Secondary,Never in union,1
+0,44,Primary,Divorced or separated,1
+1,23,Primary,Divorced or separated,0
+1,26,University,Married,1
+0,18,Secondary,Never in union,0
+1,37,Secondary,Married,1
+0,44,Primary,Widowed,0
+1,25,Secondary,Married,0
+1,22,Primary,Married,0
+1,23,Primary,Married,0
+1,35,Secondary,Married,0
+0,22,Primary,Married,0
+0,48,Primary,Married,1
+1,20,Primary,Never in union,0
+1,42,Secondary,Married,1
+1,32,Primary,Divorced or separated,1
+1,19,Secondary,Never in union,0
+0,22,Post-primary vocational,Never in union,0
+0,42,Secondary,Married,0
+1,35,Primary,Married,1
+0,33,Secondary,Married,0
+0,20,College,Never in union,0
+1,23,Secondary,Never in union,1
+1,20,Secondary,Never in union,0
+1,28,Secondary,Married,1
+1,23,Primary,Married,1
+1,20,Secondary,Never in union,0
+1,34,Primary,Married,0
+1,45,Primary,Married,0
+0,41,Post-primary vocational,Married,0
+0,18,Secondary,Never in union,1
+1,30,Primary,Married,0
+1,37,Secondary,Married,1
+1,48,College,Married,1
+0,32,Primary,Married,0
+0,38,Primary,Married,1
+1,30,Primary,Married,0
+0,48,Primary,Married,1
+1,45,Primary,Married,0
+1,33,Secondary,Divorced or separated,0
+1,26,Post-primary vocational,Married,0
+0,17,Secondary,Never in union,0
+1,32,Primary,Married,0
+1,22,Primary,Living with partner,0
+0,31,Secondary,Divorced or separated,0
+1,35,Primary,Married,1
+0,22,College,Never in union,0
+1,18,Secondary,Never in union,0
+1,28,Secondary,Married,0
+1,19,Primary,Married,0
+0,29,Primary,Married,0
+1,26,Secondary,Married,1
+1,32,Primary,Never in union,0
+1,22,Secondary,Living with partner,1
+0,36,Secondary,Divorced or separated,1
+0,16,Secondary,Never in union,1
+1,26,College,Never in union,1
+0,24,College,Married,0
+1,32,Secondary,Married,1
+1,22,College,Never in union,0
+0,21,College,Never in union,1
+0,36,College,Living with partner,1
+1,30,Secondary,Married,1
+0,20,Secondary,Never in union,0
+1,31,Primary,Married,1
+1,23,Post-primary vocational,Married,0
+1,35,Never,Married,0
+1,43,Primary,Married,1
+1,42,Secondary,Married,0
+0,24,College,Never in union,0
+0,18,Secondary,Never in union,0
+1,29,Primary,Married,0
+0,15,Primary,Never in union,1
+0,19,Secondary,Never in union,0
+1,42,College,Married,1
+0,20,Secondary,Never in union,0
+1,31,Primary,Married,0
+1,42,Secondary,Married,0
+1,33,Secondary,Married,0
+1,44,Secondary,Married,1
+0,35,College,Married,1
+1,27,Primary,Divorced or separated,0
+1,42,Primary,Married,1
+1,23,College,Married,0
+0,28,College,Never in union,0
+1,36,Primary,Married,0
+1,40,College,Married,0
+0,21,Secondary,Never in union,1
+1,33,Primary,Married,0
+0,36,Secondary,Widowed,1
+1,41,Primary,Widowed,0
+1,29,Post-primary vocational,Married,0
+0,19,Secondary,Never in union,1
+0,32,Secondary,Married,1
+1,35,Secondary,Married,0
+1,33,Primary,Divorced or separated,1
+0,40,Primary,Widowed,0
+1,40,Secondary,Married,1
+1,28,College,Married,1
+0,37,Primary,Married,0
+0,18,Secondary,Never in union,0
+0,16,Secondary,Never in union,1
+1,35,Secondary,Married,0
+0,32,Secondary,Married,1
+1,29,College,Living with partner,1
+1,28,Secondary,Never in union,1
+1,25,Primary,Married,1
+0,34,Primary,Married,0
+0,23,University,Never in union,0
+0,25,Secondary,Married,0
+1,22,Secondary,Never in union,0
+1,32,Secondary,Divorced or separated,0
+1,26,Secondary,Never in union,0
+1,34,Secondary,Married,1
+1,20,Primary,Married,1
+1,42,Primary,Married,0
+1,23,Secondary,Married,0
+1,24,Primary,Never in union,0
+0,48,Primary,Married,0
+1,27,College,Married,1
+1,39,Secondary,Married,0
+1,22,College,Never in union,1
+0,20,Primary,Never in union,0
+1,46,Secondary,Married,0
+1,24,Secondary,Married,1
+0,24,College,Never in union,1
+1,42,Secondary,Never in union,0
+1,24,College,Never in union,0
+0,16,Secondary,Never in union,0
+1,49,Primary,Married,0
+1,28,Primary,Married,0
+0,18,Secondary,Never in union,0
+1,20,Secondary,Married,0
+1,27,Primary,Married,0
+0,16,Secondary,Never in union,1
+1,35,Secondary,Married,0
+1,36,College,Married,1
+1,23,College,Never in union,0
+1,27,Primary,Married,0
+0,22,Secondary,Married,0
+1,20,Secondary,Married,0
+1,29,Primary,Married,0
+1,45,Primary,Married,0
+0,41,Secondary,Married,0
+0,32,Primary,Married,0
+1,26,Secondary,Living with partner,0
+0,43,Secondary,Married,0
+1,24,University,Married,1
+0,41,Primary,Married,0
+1,25,Primary,Widowed,1
+1,29,Primary,Married,0
+1,32,Primary,Married,0
+0,22,Primary,Divorced or separated,0
+0,16,Secondary,Never in union,0
+1,39,Secondary,Married,1
+1,30,Never,Married,0
+1,24,Secondary,Living with partner,0
+1,32,Primary,Living with partner,1
+1,36,Secondary,Married,1
+1,29,Primary,Married,0
+1,32,College,Married,1
+0,21,College,Never in union,0
+0,24,Secondary,Married,0
+1,33,Primary,Married,1
+1,47,Primary,Married,0
+1,31,Secondary,Married,0
+0,35,Secondary,Married,0
+1,31,College,Married,1
+1,36,Primary,Married,1
+1,34,College,Divorced or separated,1
+1,27,Secondary,Married,0
+1,27,Secondary,Married,0
+0,34,Primary,Married,0
+0,18,Secondary,Never in union,0
+0,48,Primary,Married,1
+0,25,Post-primary vocational,Married,1
+1,24,Primary,Married,0
+1,28,Secondary,Married,1
+1,34,Primary,Married,0
+0,27,Primary,Married,0
+0,47,Never,Widowed,0
+0,34,College,Divorced or separated,0
+1,22,College,Never in union,1
+0,38,Secondary,Married,0
+1,18,Primary,Living with partner,1
+1,35,College,Married,1
+1,37,Secondary,Married,0
+1,25,Primary,Married,0
+1,24,College,Married,1
+1,35,Secondary,Married,1
+1,20,Primary,Married,0
+1,37,Primary,Married,0
+1,30,Primary,Divorced or separated,0
+0,31,Primary,Married,0
+1,45,Primary,Married,0
+0,25,Secondary,Divorced or separated,1
+0,19,Secondary,Never in union,1
+1,32,Secondary,Married,0
+1,27,Secondary,Never in union,0
+1,32,College,Married,0
+0,20,University,Never in union,1
+1,32,Primary,Widowed,0
+1,31,Secondary,Living with partner,1
+1,30,Secondary,Widowed,1
+1,34,Primary,Married,0
+1,28,Secondary,Married,0
+1,29,Primary,Living with partner,0
+1,32,Secondary,Married,0
+0,29,Post-primary vocational,Married,0
+1,47,Primary,Married,0
+1,32,College,Married,1
+0,43,Secondary,Divorced or separated,1
+0,32,Secondary,Widowed,0
+0,39,Primary,Married,1
+1,33,College,Never in union,1
+0,19,Secondary,Never in union,0
+1,40,Primary,Married,0
+1,27,Secondary,Married,0
+1,22,Secondary,Never in union,0
+1,34,Secondary,Married,1
+0,20,Secondary,Never in union,0
+0,18,Primary,Never in union,0
+1,20,University,Never in union,0
+1,37,Primary,Married,0
+1,30,Secondary,Married,1
+0,24,Primary,Divorced or separated,0
+1,24,Secondary,Widowed,0
+1,31,Primary,Married,0
+0,45,Primary,Divorced or separated,0
+1,29,University,Divorced or separated,1
+1,25,College,Never in union,1
+0,35,Secondary,Never in union,1
+1,26,Primary,Married,0
+1,44,Secondary,Married,0
+0,45,University,Never in union,1
+1,19,Secondary,Married,0
+1,36,Primary,Married,0
+0,20,Secondary,Never in union,0
+1,26,Secondary,Married,1
+1,24,Primary,Married,0
+0,29,Primary,Living with partner,1
+1,24,Secondary,Married,1
+1,28,Secondary,Married,0
+0,28,Primary,Divorced or separated,0
+1,32,Post-primary vocational,Married,0
+1,27,Secondary,Never in union,0
+0,17,Secondary,Never in union,0
+1,37,University,Married,1
+0,29,Secondary,Married,1
+1,21,University,Married,1
+0,48,Primary,Widowed,1
+0,38,College,Divorced or separated,0
+1,40,Primary,Married,0
+0,36,Secondary,Divorced or separated,0
+0,43,Primary,Divorced or separated,1
+1,26,College,Married,0
+0,16,Secondary,Never in union,0
+0,32,University,Married,0
+1,37,Primary,Married,0
+0,35,Secondary,Married,0
+1,35,Secondary,Living with partner,1
+1,26,Secondary,Married,1
+1,44,Primary,Widowed,0
+0,19,Secondary,Never in union,0
+1,44,Secondary,Married,0
+1,34,Primary,Married,0
+1,33,College,Married,0
+1,26,Primary,Married,0
+1,28,Secondary,Married,1
+1,36,Secondary,Married,0
+1,27,College,Married,1
+0,25,Secondary,Married,1
+1,42,Primary,Married,1
+1,19,Primary,Living with partner,1
+1,26,Post-primary vocational,Married,0
+1,21,Secondary,Married,1
+0,40,Secondary,Divorced or separated,1
+1,47,College,Married,1
+1,19,Secondary,Married,0
+1,27,Primary,Married,1
+1,29,Secondary,Living with partner,1
+0,44,Secondary,Married,1
+1,25,College,Living with partner,0
+0,15,Secondary,Never in union,1
+0,21,College,Never in union,0
+1,23,Secondary,Married,1
+0,18,Secondary,Never in union,0
+0,43,Primary,Married,1
+1,25,Primary,Divorced or separated,1
+0,19,Secondary,Divorced or separated,0
+0,50,College,Married,1
+1,34,Secondary,Married,0
+1,25,Primary,Living with partner,0
+1,23,College,Never in union,1
+1,38,Primary,Married,0
+1,21,Primary,Married,0
+1,21,Secondary,Never in union,1
+1,36,Primary,Married,0
+0,32,College,Married,1
+1,33,Secondary,Married,1
+1,30,Primary,Married,1
+0,24,College,Married,1
+1,44,University,Married,0
+1,41,Primary,Married,1
+1,33,Primary,Living with partner,0
+1,24,Primary,Married,0
+1,28,Secondary,Married,1
+1,21,Secondary,Married,1
+1,22,College,Never in union,0
+1,40,Primary,Married,1
+1,19,Primary,Living with partner,1
+1,30,Never,Living with partner,1
+0,22,College,Never in union,1
+1,41,Never,Married,0
+1,22,Secondary,Married,0
+0,48,Never,Married,0
+0,32,Secondary,Married,1
+1,20,Primary,Married,0
+1,35,Primary,Married,0
+1,30,Primary,Married,0
+0,27,Primary,Married,1
+1,38,University,Married,1
+1,28,Secondary,Married,1
+0,29,Secondary,Married,1
+1,18,Secondary,Living with partner,0
+1,31,Primary,Married,0
+1,23,Secondary,Married,0
+0,38,Secondary,Married,1
+1,16,Secondary,Never in union,0
+1,21,Secondary,Divorced or separated,0
+1,29,Secondary,Divorced or separated,0
+1,31,Primary,Married,0
+1,34,Secondary,Never in union,0
+1,26,Primary,Married,0
+1,31,Primary,Married,0
+0,20,College,Never in union,0
+0,35,Primary,Living with partner,1
+1,26,Secondary,Divorced or separated,1
+1,30,Primary,Married,0
+1,24,University,Never in union,0
+1,27,Secondary,Married,0
+0,32,College,Never in union,1
+0,17,Secondary,Never in union,1
+1,21,Primary,Married,0
+1,46,Primary,Married,0
+0,16,Primary,Married,1
+1,26,Secondary,Living with partner,1
+1,22,Primary,Married,0
+1,41,Primary,Married,1
+1,37,College,Married,0
+1,26,Primary,Married,0
+1,28,Primary,Married,0
+1,28,University,Married,0
+0,18,Secondary,Never in union,1
+1,28,College,Married,0
+1,23,Secondary,Divorced or separated,1
+0,17,Secondary,Never in union,0
+1,34,Primary,Married,0
+0,27,College,Married,1
+1,46,Primary,Divorced or separated,0
+0,38,Primary,Married,0
+1,25,Secondary,Married,1
+1,35,College,Married,1
+0,35,Primary,Widowed,0
+1,47,Secondary,Married,1
+1,40,Secondary,Married,0
+1,40,Primary,Living with partner,1
+0,23,University,Living with partner,0
+0,45,Never,Married,0
+0,17,Secondary,Never in union,0
+1,49,Post-primary vocational,Married,1
+0,48,Primary,Married,0
+1,24,Secondary,Married,1
+1,29,Secondary,Married,1
+0,20,College,Never in union,0
+0,19,Secondary,Never in union,0
+0,21,Secondary,Never in union,0
+0,21,Primary,Married,1
+0,33,Primary,Married,0
+1,31,College,Married,0
+1,25,Secondary,Married,0
+1,24,College,Living with partner,1
+0,32,College,Never in union,0
+0,30,Primary,Married,0
+1,39,Primary,Married,0
+1,27,College,Never in union,1
+0,47,Secondary,Married,1
+0,48,Primary,Married,0
+1,21,Secondary,Married,1
+1,31,Primary,Married,0
+1,28,Primary,Married,0
+1,40,Primary,Married,0
+0,19,Primary,Never in union,0
+1,48,Primary,Widowed,0
+1,25,Secondary,Never in union,0
+0,42,Primary,Married,0
+0,38,Post-primary vocational,Married,0
+0,38,Primary,Married,0
+1,24,Secondary,Married,1
+0,17,Secondary,Never in union,0
+0,29,Secondary,Married,0
+0,45,Primary,Married,0
+1,42,Primary,Married,0
+0,17,Secondary,Never in union,0
+1,34,Secondary,Married,0
+0,20,College,Never in union,0
+0,39,Primary,Divorced or separated,1
+0,21,College,Never in union,0
+1,44,Primary,Widowed,0
+1,22,Primary,Married,0
+1,41,Secondary,Married,0
+0,32,Primary,Divorced or separated,0
+1,26,Secondary,Married,1
+1,21,Primary,Never in union,0
+1,33,Primary,Married,0
+1,29,Secondary,Married,1
+1,37,Primary,Married,0
+1,26,College,Never in union,1
+1,21,University,Never in union,1
+1,33,College,Married,1
+0,36,Primary,Married,1
+0,25,College,Divorced or separated,1
+1,33,Secondary,Living with partner,0
+0,26,College,Never in union,1
+1,35,Primary,Married,0
+1,22,College,Married,1
+0,30,Primary,Living with partner,1
+0,40,Primary,Married,0
+0,47,Primary,Married,1
+1,24,Secondary,Never in union,1
+1,42,Primary,Married,1
+1,31,Primary,Never in union,1
+0,28,Primary,Divorced or separated,1
+0,30,College,Divorced or separated,0
+1,46,Secondary,Married,0
+0,34,Post-primary vocational,Married,0
+0,21,University,Divorced or separated,1
+1,32,Primary,Married,0
+1,46,Primary,Married,1
+0,16,Secondary,Never in union,1
+0,20,Secondary,Divorced or separated,0
+1,30,Secondary,Married,0
+0,41,Primary,Married,0
+0,39,Primary,Widowed,0
+0,28,Secondary,Married,1
+1,22,Secondary,Never in union,0
+0,26,University,Divorced or separated,0
+0,19,Secondary,Never in union,0
+0,19,Primary,Married,0
+0,29,Secondary,Married,0
+1,49,University,Married,1
+0,47,Primary,Never in union,1
+1,36,College,Married,1
+1,33,Never,Married,0
+0,22,Primary,Married,0
+1,37,Primary,Married,0
+1,20,Secondary,Living with partner,0
+1,37,Primary,Married,0
+1,42,Primary,Married,0
+0,40,Primary,Married,0
+0,46,College,Never in union,0
+0,21,Post-primary vocational,Divorced or separated,0
+1,21,College,Married,0
+0,20,College,Never in union,1
+0,40,University,Divorced or separated,0
+1,32,Secondary,Married,1
+0,19,Secondary,Never in union,1
+1,30,Primary,Married,0
+1,42,Primary,Living with partner,1
+0,20,Secondary,Never in union,0
+0,36,Primary,Living with partner,1
+1,31,Primary,Living with partner,0
+0,35,Primary,Divorced or separated,0
+1,38,Primary,Married,0
+1,30,Primary,Married,0
+1,42,Secondary,Married,0
+1,31,Primary,Living with partner,0
+0,31,Primary,Never in union,1
+1,34,Primary,Married,1
+1,31,Primary,Married,0
+1,43,Primary,Living with partner,0
+1,43,Secondary,Married,0
+1,34,Primary,Married,0
+1,35,Primary,Married,0
+1,35,Primary,Married,0
+1,43,Primary,Living with partner,0
+1,21,Secondary,Married,1
+1,32,Primary,Married,1
+1,33,Secondary,Married,1
+1,41,Primary,Married,0
+0,35,Secondary,Divorced or separated,0
+0,45,Secondary,Married,1
+0,44,College,Married,0
+1,28,Secondary,Married,0
+0,43,Primary,Divorced or separated,0
+0,20,Secondary,Never in union,0
+0,16,Secondary,Never in union,0
+0,43,Secondary,Married,1
+1,40,Primary,Married,0
+1,26,College,Never in union,0
+1,33,Primary,Living with partner,0
+0,35,College,Living with partner,0
+0,42,Never,Married,0
+1,38,Secondary,Married,1
+1,31,Secondary,Married,0
+0,47,Primary,Divorced or separated,0
+1,33,College,Married,0
+1,31,Secondary,Married,0
+0,45,Primary,Married,0
+0,37,Primary,Married,1
+0,38,Primary,Married,0
+0,45,Primary,Married,0
+1,32,Primary,Married,1
+0,18,Secondary,Never in union,1
+1,26,Secondary,Living with partner,1
+0,42,Primary,Married,1
+1,44,Primary,Divorced or separated,0
+1,25,College,Never in union,0
+1,24,Secondary,Married,1
+1,29,Secondary,Married,1
+1,45,Never,Married,0
+0,49,College,Married,0
+0,17,Secondary,Never in union,0
+0,39,College,Divorced or separated,1
+1,35,Primary,Married,1
+0,50,Primary,Married,0
+1,38,Primary,Married,0
+1,42,Primary,Married,0
+0,42,Secondary,Married,0
+1,24,Secondary,Never in union,1
+1,24,Primary,Married,0
+1,31,Primary,Married,0
+1,26,College,Married,1
+1,19,Secondary,Never in union,0
+0,25,Primary,Married,0
+0,19,Post-primary vocational,Divorced or separated,0
+1,40,Primary,Widowed,0
+1,36,Secondary,Married,0
+0,42,Post-primary vocational,Divorced or separated,0
+1,32,Secondary,Married,0
+0,42,Primary,Widowed,0
+1,33,Post-primary vocational,Married,0
+1,35,Secondary,Married,0
+1,39,Primary,Married,1
+1,23,Secondary,Married,1
+1,44,Never,Widowed,1
+1,28,Secondary,Married,1
+0,20,Secondary,Divorced or separated,0
+1,34,Primary,Never in union,0
+0,40,Primary,Widowed,1
+1,24,Secondary,Married,0
+1,33,Primary,Married,0
+1,21,Primary,Never in union,1
+1,29,Primary,Married,1
+1,30,Secondary,Married,0
+0,39,Primary,Married,0
+1,36,Primary,Married,1
+1,41,Primary,Married,1
+1,23,College,Never in union,0
+1,23,Secondary,Living with partner,0
+1,45,Primary,Married,0
+0,26,University,Married,0
+1,27,Primary,Divorced or separated,0
+1,25,College,Married,0
+0,26,Secondary,Married,0
+0,25,Secondary,Never in union,1
+1,35,Primary,Married,1
+0,28,University,Widowed,1
+1,30,Primary,Married,0
+0,35,Primary,Widowed,1
+0,27,College,Married,1
+1,48,College,Living with partner,1
+0,20,Secondary,Never in union,1
+1,24,College,Never in union,1
+0,22,Primary,Never in union,1
+1,35,Primary,Never in union,0
+1,33,Secondary,Married,1
+1,24,College,Married,0
+1,26,Primary,Married,0
+1,40,Primary,Widowed,1
+1,30,Secondary,Living with partner,1
+1,26,Secondary,Married,0
+1,21,Primary,Married,0
+0,27,Secondary,Divorced or separated,1
+0,39,Primary,Married,1
+1,40,Primary,Divorced or separated,0
+1,25,Primary,Married,1
+1,27,Primary,Married,0
+1,29,Secondary,Married,1
+0,48,Secondary,Married,0
+1,42,Never,Married,1
+0,45,Primary,Divorced or separated,1
+1,25,College,Married,1
+1,30,Secondary,Married,1
+1,29,Primary,Divorced or separated,0
+1,21,Secondary,Never in union,0
+1,32,Primary,Married,1
+0,18,Secondary,Never in union,1
+1,23,Secondary,Married,0
+1,29,College,Married,1
+1,28,Primary,Divorced or separated,0
+1,30,Post-primary vocational,Married,0
+1,26,Primary,Married,0
+0,25,Primary,Married,0
+1,21,Secondary,Married,0
+1,26,Secondary,Married,0
+0,36,Secondary,Married,0
+0,38,Primary,Married,0
+1,32,College,Divorced or separated,1
+1,49,Post-primary vocational,Married,0
+1,40,Primary,Living with partner,1
+0,36,College,Married,1
+0,38,Secondary,Married,0
+1,26,University,Married,0
+0,19,Secondary,Never in union,0
+1,41,Secondary,Married,1
+1,26,Secondary,Divorced or separated,0
+1,37,Secondary,Married,1
+1,28,Primary,Married,0
+0,45,Primary,Widowed,0
+1,37,Primary,Married,0
+0,45,Post-primary vocational,Married,0
+1,21,Secondary,Never in union,1
+1,35,Primary,Married,0
+1,31,Primary,Married,1
+0,28,Primary,Married,0
+0,22,Secondary,Never in union,0
+1,38,Primary,Married,0
+0,18,Secondary,Never in union,1
+1,20,Secondary,Never in union,0
+1,35,Secondary,Married,1
+1,32,Primary,Living with partner,0
+0,29,Primary,Married,1
+1,26,College,Married,1
+0,45,College,Divorced or separated,1
+0,22,Post-primary vocational,Never in union,1
+1,35,Primary,Married,1
+1,43,Primary,Married,0
+1,41,Primary,Living with partner,0
+1,47,Primary,Married,0
+1,35,Secondary,Married,1
+0,38,Secondary,Married,1
+0,31,Primary,Married,1
+0,17,Secondary,Never in union,1
+1,20,Secondary,Never in union,0
+0,21,Secondary,Never in union,1
+1,41,Primary,Living with partner,0
+1,18,Secondary,Never in union,0
+1,43,Primary,Living with partner,0
+1,37,University,Married,1
+1,41,Primary,Divorced or separated,1
+1,20,Primary,Married,0
+1,20,Secondary,Divorced or separated,0
+1,36,Primary,Married,0
+1,35,Primary,Living with partner,0
+1,45,College,Married,1
+1,35,Secondary,Married,0
+0,47,Primary,Widowed,0
+0,19,Primary,Divorced or separated,0
+0,31,Secondary,Married,1
+0,45,Never,Married,0
+1,35,Secondary,Married,1
+1,37,Secondary,Married,1
+1,24,Secondary,Never in union,0
+1,41,Primary,Married,0
+1,25,College,Married,0
+1,46,Secondary,Divorced or separated,0
+1,23,Secondary,Married,1
+1,30,Secondary,Living with partner,1
+0,39,Primary,Married,0
+1,22,Primary,Never in union,1
+1,32,Primary,Married,0
+1,30,Secondary,Married,1
+1,32,Primary,Never in union,1
+0,21,Secondary,Married,1
+0,44,Never,Married,0
+1,32,Secondary,Married,1
+0,34,Primary,Married,0
+1,29,Primary,Married,0
+0,35,Primary,Married,0
+1,19,Primary,Married,1
+0,28,College,Never in union,1
+0,34,Secondary,Married,1
+1,34,Primary,Married,1
+0,44,Primary,Married,0
+0,40,Secondary,Divorced or separated,1
+0,43,Primary,Married,1
+1,49,University,Married,1
+1,40,Primary,Married,0
+1,50,Primary,Married,0
+0,23,Primary,Married,0
+0,16,Primary,Never in union,0
+1,26,Secondary,Married,1
+0,48,Primary,Married,1
+1,40,Secondary,Married,0
+1,19,Secondary,Never in union,1
+0,44,Secondary,Married,0
+0,24,Secondary,Never in union,0
+0,16,Secondary,Never in union,1
+1,35,Primary,Married,1
+1,26,Never,Married,1
+1,45,Primary,Married,0
+1,38,Primary,Married,1
+1,34,College,Married,0
+1,27,Secondary,Married,1
+1,33,Primary,Never in union,1
+1,29,Primary,Married,0
+1,25,Primary,Married,1
+1,35,Primary,Married,0
+1,31,Secondary,Divorced or separated,1
+1,28,Secondary,Living with partner,0
+0,37,Primary,Divorced or separated,1
+1,31,Primary,Married,1
+1,39,College,Married,1
+0,27,College,Living with partner,1
+0,27,Secondary,Never in union,1
+1,31,Primary,Married,0
+1,29,Secondary,Married,0
+1,22,Primary,Married,0
+1,23,Secondary,Married,0
+1,40,Primary,Divorced or separated,0
+1,37,Secondary,Married,0
+1,17,Secondary,Never in union,0
+1,32,Primary,Married,0
+1,25,College,Never in union,0
+0,24,College,Never in union,1
+1,45,Primary,Married,0
+1,24,College,Married,1
+1,29,Primary,Married,0
+0,37,Primary,Divorced or separated,1
+0,27,University,Never in union,1
+1,32,Primary,Married,0
+0,44,Secondary,Never in union,0
+1,32,University,Married,1
+0,26,Secondary,Married,0
+1,25,Secondary,Married,0
+1,28,Secondary,Living with partner,1
+1,49,Secondary,Married,1
+1,30,Primary,Married,0
+1,25,University,Married,1
+1,41,Primary,Married,0
+0,21,Primary,Divorced or separated,1
+0,26,Primary,Married,1
+0,26,College,Never in union,1
+1,25,Secondary,Married,0
+0,29,University,Never in union,0
+0,37,College,Married,1
+1,31,Primary,Divorced or separated,0
+1,19,Secondary,Never in union,1
+1,42,Primary,Married,0
+1,26,Secondary,Married,0
+1,28,College,Never in union,1
+0,33,Primary,Married,1
+0,19,Secondary,Never in union,0
+0,22,Secondary,Never in union,1
+1,27,Primary,Married,1
+1,23,Primary,Married,1
+0,33,Secondary,Living with partner,0
+0,22,College,Never in union,1
+1,28,Primary,Married,0
+0,40,Primary,Married,0
+1,21,Primary,Divorced or separated,0
+0,45,Primary,Married,1
+0,28,College,Divorced or separated,1
+0,20,University,Never in union,1
+1,49,Secondary,Never in union,0
+0,23,Secondary,Married,1
+1,31,Secondary,Married,0
+0,29,Primary,Married,0
+0,43,Primary,Divorced or separated,1
+1,43,Primary,Married,0
+1,19,Secondary,Living with partner,1
+1,30,Primary,Married,0
+1,35,Secondary,Widowed,1
+1,27,Secondary,Never in union,0
+1,28,University,Married,0
+0,32,Primary,Married,0
+1,34,College,Married,1
+0,47,Primary,Widowed,0
+0,43,Primary,Married,0
+1,23,Primary,Married,0
+1,35,Primary,Living with partner,0
+1,34,Primary,Married,0
+1,39,College,Married,0
+0,34,Secondary,Married,0
+0,39,Secondary,Married,0
+1,46,Primary,Married,0
+1,29,Secondary,Divorced or separated,1
+1,41,Primary,Married,0
+0,28,Secondary,Married,0
+1,37,Primary,Divorced or separated,0
+1,33,Primary,Married,1
+1,40,Secondary,Married,1
+1,17,Secondary,Never in union,0
+1,35,Secondary,Married,0
+1,34,Never,Married,0
+1,34,Primary,Married,1
+0,36,Primary,Married,1
+0,17,Secondary,Never in union,0
+1,22,Secondary,Married,0
+1,39,Primary,Married,1
+0,18,Secondary,Never in union,0
+1,19,Secondary,Never in union,0
+1,28,Secondary,Married,1
+1,35,Primary,Married,0
+1,21,Secondary,Married,0
+0,20,Never,Married,0
+0,23,Secondary,Married,0
+1,25,Secondary,Married,0
+1,25,College,Never in union,1
+1,23,Post-primary vocational,Married,0
+1,41,Primary,Married,0
+0,19,Primary,Married,0
+1,43,Secondary,Married,1
+1,47,Primary,Widowed,1
+0,48,Primary,Widowed,0
+0,45,Primary,Married,0
+0,41,Primary,Married,0
+1,35,Primary,Married,1
+1,35,Primary,Married,0
+1,37,Post-primary vocational,Widowed,1
+1,26,Primary,Married,0
+0,25,College,Never in union,1
+0,16,Secondary,Never in union,1
+1,37,Secondary,Married,1
+0,37,Never,Married,0
+1,33,Primary,Divorced or separated,0
+0,20,Secondary,Never in union,0
+1,37,Secondary,Married,1
+1,25,Secondary,Married,1
+1,21,Primary,Married,0
+0,44,Secondary,Married,1
+1,28,College,Divorced or separated,1
+0,26,College,Never in union,0
+1,39,College,Married,0
+0,39,Secondary,Married,0
+1,27,Secondary,Married,1
+1,38,Primary,Married,0
+1,39,College,Married,1
+0,48,Primary,Married,0
+1,42,Primary,Married,1
+1,40,Secondary,Married,0
+1,28,Primary,Living with partner,0
+1,44,College,Married,0
+1,41,Primary,Married,0
+1,20,Secondary,Never in union,0
+1,33,Primary,Married,1
+1,43,Primary,Married,0
+1,38,Secondary,Living with partner,1
+0,35,Primary,Married,0
+1,20,Secondary,Married,0
+0,30,Primary,Married,0
+0,27,College,Married,1
+0,29,Primary,Married,0
+1,32,Primary,Married,1
+1,43,Primary,Living with partner,0
+0,27,Secondary,Married,0
+0,34,Primary,Married,1
+0,27,Primary,Married,0
+1,38,Primary,Living with partner,0
+0,38,Primary,Married,0
+0,43,Secondary,Married,0
+1,29,Never,Married,1
+1,33,Primary,Married,1
+0,35,College,Married,0
+0,27,College,Never in union,1
+1,35,Primary,Married,1
+1,32,University,Married,0
+1,24,Secondary,Married,0
+1,33,Primary,Divorced or separated,0
+1,30,Secondary,Married,0
+1,47,College,Married,0
+1,44,Primary,Married,0
+0,42,Primary,Married,0
+1,42,Secondary,Married,1
+1,20,Primary,Married,1
+0,22,University,Never in union,1
+1,35,Primary,Married,0
+1,48,Secondary,Married,0
+0,31,Secondary,Married,0
+1,30,College,Married,0
+1,18,Primary,Never in union,0
+1,26,Primary,Married,0
+1,36,Primary,Married,0
+1,26,Primary,Living with partner,1
+1,29,College,Married,1
+1,21,Primary,Married,0
+1,23,Primary,Married,0
+0,26,Secondary,Married,0
+1,35,Post-primary vocational,Married,1
+1,27,Secondary,Married,1
+1,40,Primary,Married,0
+0,35,Primary,Married,1
+1,46,Primary,Never in union,1
+1,34,Primary,Living with partner,1
+1,25,Primary,Married,0
+1,30,Primary,Married,0
+1,23,Primary,Married,1
+1,37,Secondary,Divorced or separated,1
+0,19,Secondary,Never in union,0
+1,21,Secondary,,1
+1,33,Primary,Married,1
+1,32,Secondary,Married,0
+1,27,Secondary,Never in union,0
+0,30,Never,Living with partner,0
+1,25,Secondary,Divorced or separated,1
+1,37,College,Married,1
+1,35,College,Married,0
+0,47,Primary,Married,1
+1,20,Primary,Married,0
+1,37,Primary,Married,0
+1,27,College,Never in union,0
+0,36,Primary,Widowed,0
+1,21,Primary,Living with partner,0
+1,35,Primary,Married,1
+1,32,Primary,Married,1
+1,38,Primary,Married,1
+1,19,Secondary,Never in union,0
+1,32,Secondary,Married,1
+1,27,Post-primary vocational,Married,0
+1,37,Primary,Married,1
+1,45,Primary,Married,0
+1,26,Secondary,Married,1
+0,16,Secondary,Never in union,0
+0,48,Secondary,Widowed,0
+0,25,College,Married,1
+1,32,Primary,Married,0
+1,46,Primary,Married,0
+1,45,Primary,Living with partner,0
+0,25,Primary,Married,0
+0,30,Secondary,Widowed,1
+1,25,Secondary,Living with partner,1
+1,23,College,Married,1
+1,19,Primary,Never in union,0
+1,37,Primary,Married,0
+1,42,Primary,Married,0
+0,20,Secondary,Never in union,1
+0,41,Secondary,Married,1
+1,46,College,Married,0
+1,46,Primary,Married,0
+1,36,Primary,Married,0
+1,32,Secondary,Married,1
+1,46,Primary,Married,0
+1,42,Primary,Married,0
+1,34,Primary,Married,0
+1,31,Primary,Married,0
+0,40,Primary,Married,0
+0,31,Primary,Never in union,0
+0,25,University,Never in union,1
+1,27,Primary,Married,0
+1,26,Primary,Married,0
+1,43,Secondary,Married,1
+0,28,Primary,Married,0
+1,17,Secondary,Never in union,0
+0,47,Primary,Married,0
+1,25,Primary,Married,1
+0,19,Secondary,Living with partner,0
+1,34,Secondary,Married,0
+0,40,University,Divorced or separated,1
+0,19,College,Living with partner,0
+0,29,Post-primary vocational,Married,0
+0,36,Secondary,Married,0
+0,26,Secondary,Living with partner,1
+0,32,Primary,Married,1
+1,24,Primary,Divorced or separated,0
+1,28,Primary,Married,0
+0,23,Secondary,Never in union,0
+1,25,Secondary,Never in union,1
+0,38,Secondary,Divorced or separated,1
+0,37,Primary,Married,0
+0,44,Primary,Married,0
+0,22,Secondary,Never in union,0
+1,22,College,Living with partner,0
+1,34,Primary,Married,1
+0,46,Primary,Married,1
+1,26,College,Married,1
+1,18,Secondary,Never in union,1
+1,31,Secondary,Married,0
+0,21,Primary,Married,0
+1,35,Primary,Married,0
+0,33,Secondary,Married,0
+1,23,Primary,Married,1
+1,34,Never,Married,1
+0,26,Secondary,Married,0
+1,45,Secondary,Divorced or separated,0
+1,26,Primary,Divorced or separated,0
+1,30,Post-primary vocational,Married,0
+1,33,Secondary,Married,0
+1,40,College,Married,0
+1,25,University,Married,1
+1,28,Secondary,Married,1
+0,41,Secondary,Married,0
+1,29,Primary,Married,0
+1,32,Primary,Married,0
+1,25,Secondary,Married,0
+1,44,Primary,Married,0
+0,46,Secondary,Divorced or separated,1
+1,24,College,Never in union,1
+1,42,Primary,Married,1
+0,30,College,Married,1
+0,16,Post-primary vocational,Never in union,0
+1,32,Primary,Married,0
+0,45,Secondary,Married,1
+1,38,College,Never in union,1
+1,20,Secondary,Never in union,1
+1,27,Primary,Married,0
+1,36,Primary,Married,1
+0,22,Secondary,Living with partner,1
+1,19,Secondary,Never in union,0
+0,30,Primary,Divorced or separated,0
+0,24,University,Never in union,0
+0,29,Secondary,Divorced or separated,1
+1,29,Primary,Married,0
+1,42,Secondary,Living with partner,1
+1,35,Primary,Married,1
+1,19,Secondary,Never in union,0
+0,21,Secondary,Never in union,1
+1,47,Primary,Married,1
+1,36,Secondary,Married,1
+0,26,College,Never in union,1
+0,45,University,Widowed,0
+0,24,Secondary,Never in union,1
+1,36,Primary,Married,0
+0,32,Primary,Married,0
+1,29,Primary,Married,0
+0,45,Never,Married,0
+0,18,Secondary,Never in union,1
+1,45,Primary,Married,0
+0,40,Primary,Living with partner,0
+0,49,Post-primary vocational,Married,0
+1,25,Post-primary vocational,Married,0
+1,31,Primary,Married,0
+1,29,Primary,Married,1
+1,27,College,Married,1
+1,31,Secondary,Never in union,1
+0,18,Secondary,Never in union,0
+0,39,College,Divorced or separated,0
+1,25,Secondary,Married,1
+0,25,Secondary,Never in union,0
+0,39,Primary,Married,1
+1,33,Primary,Divorced or separated,0
+0,16,Secondary,Never in union,0
+0,30,Primary,Married,0
+1,28,Primary,Living with partner,0
+0,24,College,Living with partner,0
+0,47,Primary,Divorced or separated,1
+1,22,Secondary,Married,0
+1,26,Secondary,Married,1
+0,48,Primary,Widowed,0
+1,20,Primary,Never in union,0
+1,48,Primary,Married,1
+1,40,Primary,Married,0
+1,20,College,Never in union,0
+0,16,Secondary,Never in union,1
+1,37,Primary,Married,1
+1,47,Primary,Widowed,0
+0,30,Primary,Never in union,0
+1,38,Primary,Married,0
+1,25,Primary,Never in union,1
+0,25,College,Never in union,1
+0,18,College,Never in union,0
+0,24,University,Never in union,0
+1,35,Post-primary vocational,Married,0
+1,41,Primary,Married,1
+1,19,Post-primary vocational,Never in union,1
+1,45,Secondary,Married,1
+0,35,Primary,Divorced or separated,1
+1,26,Primary,Married,0
+1,30,Primary,Divorced or separated,0
+1,26,Secondary,Divorced or separated,0
+0,24,College,Never in union,0
+1,21,College,Never in union,1
+1,24,Primary,Divorced or separated,1
+0,16,Secondary,Never in union,0
+0,24,Secondary,Never in union,0
+0,21,Secondary,Never in union,0
+1,44,Primary,Married,0
+0,40,Primary,Married,0
+1,39,College,Married,0
+0,32,Secondary,Married,1
+0,16,Secondary,Never in union,0
+0,17,Secondary,Never in union,0
+1,29,Primary,Married,0
+1,22,Primary,Married,1
+0,22,Secondary,Never in union,1
+0,18,Secondary,Never in union,0
+0,25,Secondary,Married,1
+1,30,Secondary,Married,1
+1,33,Primary,Married,0
+1,44,Primary,Married,1
+1,33,Secondary,Married,0
+1,33,Primary,Married,0
+1,46,Primary,Married,0
+1,32,Secondary,Married,1
+0,37,Secondary,Married,0
+1,25,Primary,Never in union,0
+0,20,University,Never in union,1
+0,45,Primary,Divorced or separated,1
+1,24,Primary,Never in union,0
+0,43,Secondary,Widowed,1
+1,22,College,Never in union,0
+0,16,Secondary,Never in union,0
+0,24,University,Never in union,0
+1,23,Secondary,Never in union,0
+1,23,Secondary,Married,1
+1,33,Secondary,Married,1
+0,19,Secondary,Never in union,0
+0,16,Secondary,Never in union,0
+1,36,Secondary,Married,0
+0,29,Secondary,Married,1
+0,36,Primary,Married,0
+1,38,Secondary,Married,0
+0,35,Secondary,Divorced or separated,1
+0,24,Primary,Married,1
+1,43,Primary,Married,1
+0,28,Primary,Divorced or separated,1
+1,27,Primary,Never in union,0
+0,28,Secondary,Divorced or separated,1
+1,26,Primary,Married,1
+0,15,Secondary,Never in union,0
+1,33,Primary,Married,0
+1,31,Primary,Married,0
+0,49,Primary,Living with partner,0
+1,39,Secondary,Living with partner,1
+0,19,Secondary,Never in union,1
+0,39,Primary,Married,0
+1,45,Secondary,Married,0
+1,34,Primary,Married,0
+1,23,Primary,Married,0
+1,28,Primary,Married,0
+1,25,Primary,Married,0
+1,29,Secondary,Never in union,1
+1,24,Secondary,Divorced or separated,0
+0,44,Secondary,Married,0
+1,27,Secondary,Divorced or separated,0
+0,25,College,Never in union,0
+1,26,Secondary,Never in union,1
+0,44,Secondary,Divorced or separated,1
+1,31,Primary,Married,0
+1,32,Secondary,Married,0
+0,34,Primary,Married,0
+1,46,Secondary,Married,0
+0,19,Secondary,Never in union,0
+1,33,Primary,Married,1
+1,34,Primary,Living with partner,1
+1,49,University,Married,1
+1,41,Secondary,Married,1
+0,26,Primary,Never in union,0
+1,39,Post-primary vocational,Married,0
+1,39,Primary,Married,1
+1,30,Primary,Married,0
+1,27,Primary,Married,0
+0,42,Primary,Married,0
+0,46,Secondary,Married,1
+0,49,Secondary,Widowed,0
+1,24,Primary,Married,0
+0,30,Secondary,Divorced or separated,1
+0,24,Primary,Never in union,1
+0,20,Secondary,Never in union,0
+1,24,Primary,Married,0
+1,41,Secondary,Married,0
+1,41,Primary,Married,0
+0,42,Primary,Never in union,0
+0,16,Primary,Never in union,0
+0,34,Primary,Divorced or separated,1
+1,25,Primary,Married,0
+1,42,College,Married,1
+1,39,Secondary,Never in union,0
+0,46,Secondary,Married,0
+1,43,College,Divorced or separated,1
+1,31,Secondary,Married,0
+1,26,College,Never in union,1
+1,44,Secondary,Married,0
+0,34,Never,Married,0
+0,16,Primary,Never in union,0
+1,21,Secondary,Married,1
+1,36,Primary,Married,0
+1,24,College,Married,0
+1,23,College,Never in union,1
+1,33,Primary,Married,0
+1,32,Primary,Married,0
+0,47,Primary,Married,0
+0,48,Primary,Never in union,0
+1,36,Primary,Married,0
+1,31,College,Married,1
+1,24,Primary,Married,0
+0,21,College,Never in union,0
+1,47,Secondary,Widowed,0
+1,31,College,Married,0
+1,44,Secondary,Married,0
+1,45,Primary,Married,0
+0,27,University,Never in union,0
+1,35,Primary,Married,0
+1,19,Secondary,Never in union,0
+0,24,Primary,Never in union,1
+0,16,Primary,Never in union,0
+1,23,Primary,Divorced or separated,0
+1,43,Secondary,Married,0
+1,20,Secondary,Married,1
+1,24,College,Living with partner,0
+1,27,Secondary,Married,1
+1,26,Primary,Divorced or separated,0
+1,25,College,Married,0
+1,23,College,Never in union,1
+1,38,Primary,Married,0
+1,23,Primary,Married,1
+0,16,Secondary,Never in union,0
+0,46,Primary,Married,0
+0,20,Secondary,Never in union,0
+0,41,Secondary,Never in union,1
+0,22,Secondary,Never in union,0
+0,22,Secondary,Never in union,0
+0,32,Secondary,Living with partner,1
+1,39,Primary,Married,1
+1,33,Secondary,Married,1
+1,46,College,Married,0
+1,20,Secondary,Never in union,1
+0,22,University,Never in union,1
+1,32,Primary,Married,0
+1,19,College,Married,0
+1,34,Primary,Married,0
+0,48,Primary,Married,0
+1,40,Primary,Widowed,0
+1,23,College,Married,1
+0,20,Secondary,Never in union,1
+1,24,Secondary,Living with partner,1
+1,20,Secondary,Married,0
+1,21,Post-primary vocational,Married,0
+1,21,Primary,Never in union,0
+0,32,Secondary,Divorced or separated,1
+0,19,Secondary,Never in union,1
+1,25,Secondary,Never in union,1
+1,23,Primary,Married,0
+1,22,Secondary,Never in union,0
+0,36,Secondary,Never in union,1
+0,32,College,Never in union,0
+1,39,Primary,Married,1
+0,20,Secondary,Living with partner,0
+1,20,Secondary,Married,0
+1,24,Secondary,Married,1
+1,38,Secondary,Married,1
+1,34,College,Divorced or separated,0
+1,31,Primary,Married,0
+0,29,College,Married,0
+0,40,Primary,Married,0
+0,26,College,Divorced or separated,1
+1,27,University,Married,0
+1,25,Primary,Divorced or separated,0
+1,36,Primary,Widowed,0
+1,40,Primary,Married,0
+1,25,University,Married,1
+1,40,Post-primary vocational,Married,0
+1,27,College,Married,0
+1,37,Secondary,Married,0
+0,25,Secondary,Married,1
+1,39,Secondary,Married,1
+1,32,Secondary,Married,1
+1,27,College,Married,0
+0,22,Primary,Married,1
+0,46,Secondary,Widowed,0
+1,42,Primary,Living with partner,1
+1,35,Primary,Living with partner,1
+1,30,College,Married,1
+1,24,Secondary,Never in union,0
+0,29,University,Never in union,1
+1,28,Primary,Married,0
+1,37,College,Married,1
+1,38,Primary,Married,0
+1,47,Secondary,Married,1
+1,35,Primary,Married,0
+1,44,College,Married,1
+1,37,Primary,Married,0
+1,28,University,Never in union,1
+1,32,Never,Married,0
+1,22,University,Married,1
+1,22,Secondary,Never in union,1
+1,31,Secondary,Married,1
+1,37,Primary,Married,0
+0,33,Primary,Married,0
+1,40,Primary,Divorced or separated,1
+1,24,Primary,Married,0
+1,29,College,Married,0
+1,32,Primary,Married,0
+0,32,Secondary,Never in union,1
+0,47,Secondary,Divorced or separated,1
+1,38,Primary,Married,1
+1,23,Primary,Divorced or separated,1
+1,33,College,Married,0
+1,43,Primary,Married,1
+1,34,Secondary,Married,0
+1,20,Secondary,Never in union,0
+1,27,Primary,Married,0
+0,48,Primary,Married,0
+1,19,Secondary,Never in union,0
+1,26,Primary,Married,0
+1,28,College,Married,0
+1,27,College,Married,0
+0,47,Primary,Married,0
+1,26,Primary,Married,0
+1,46,Secondary,Married,0
+0,17,Secondary,Never in union,0
+1,23,Secondary,Never in union,1
+1,33,Primary,Married,0
+1,27,College,Never in union,1
+1,39,Primary,Married,0
+0,25,Secondary,Never in union,1
+0,25,University,Living with partner,1
+1,25,Secondary,Never in union,0
+1,28,Primary,Living with partner,0
+1,36,Primary,Married,0
+1,39,Primary,Married,0
+1,28,College,Married,0
+0,35,Primary,Widowed,0
+1,40,College,Married,1
+1,48,Primary,Widowed,0
+1,19,Primary,Married,1
+1,30,Secondary,Married,0
+0,46,Primary,Divorced or separated,0
+1,28,Secondary,Married,0
+0,25,Secondary,Married,1
+1,24,Primary,Married,0
+1,26,Secondary,Married,0
+0,37,Secondary,Married,1
+0,41,Primary,Widowed,0
+1,19,College,Never in union,0
+1,23,Secondary,Married,0
+1,22,Primary,Married,0
+0,16,Secondary,Never in union,1
+1,35,Secondary,Married,0
+1,35,Secondary,Married,0
+1,27,Post-primary vocational,Widowed,1
+1,19,College,Never in union,0
+1,40,College,Married,1
+1,21,Secondary,Never in union,1
+1,44,College,Married,0
+1,47,Primary,Married,0
+1,37,Primary,Married,1
+1,31,Primary,Married,0
+1,35,Secondary,Married,0
+0,43,College,Divorced or separated,0
+0,22,Secondary,Divorced or separated,0
+0,17,Secondary,Never in union,0
+0,22,College,Never in union,1
+1,44,Secondary,Married,0
+1,26,Primary,Married,1
+1,30,College,Never in union,1
+1,44,Secondary,Married,1
+0,40,Primary,Married,0
+1,29,University,Married,0
+0,29,Primary,Married,1
+0,18,Secondary,Never in union,0
+1,28,Secondary,Divorced or separated,0
+0,25,College,Divorced or separated,1
+0,16,Secondary,Never in union,1
+0,44,Never,Widowed,0
+1,38,Primary,Married,0
+0,25,Primary,Married,0
+0,17,Secondary,Never in union,0
+1,20,Secondary,Married,0
+0,21,Primary,Married,0
+1,46,Primary,Married,0
+1,25,Secondary,Married,1
+1,36,Primary,Living with partner,0
+0,20,College,Living with partner,1
+1,40,Secondary,Married,0
+0,16,Secondary,Never in union,0
+0,17,Secondary,Never in union,1
+0,28,Primary,Married,0
+1,37,Primary,Divorced or separated,1
+1,21,College,Never in union,1
+0,47,Primary,Living with partner,0
+0,33,College,Married,1
+0,24,University,Never in union,1
+1,20,Secondary,Never in union,0
+1,48,Primary,Married,0
+1,40,Primary,Divorced or separated,1
+1,40,Primary,Married,0
+0,43,University,Divorced or separated,1
+1,30,Primary,Living with partner,0
+1,40,Primary,Married,0
+1,33,Secondary,Married,0
+1,39,Secondary,Married,0
+0,32,University,Married,1
+1,38,Secondary,Married,0
+1,25,Secondary,Married,0
+0,18,Primary,Never in union,1
+1,40,Secondary,Married,1
+0,32,Never,Married,0
+1,29,Primary,Living with partner,0
+1,23,Secondary,Married,0
+0,27,Secondary,Married,1
+0,28,Secondary,Never in union,0
+0,42,Primary,Never in union,0
+1,36,Secondary,Married,0
+1,21,Secondary,Never in union,0
+1,25,College,Married,0
+1,25,Primary,Married,0
+0,23,Primary,Never in union,1
+1,32,Primary,Living with partner,0
+1,36,Primary,Married,0
+1,28,Post-primary vocational,Divorced or separated,0
+0,20,Secondary,Never in union,0
+1,30,Post-primary vocational,Never in union,0
+1,18,Secondary,Never in union,1
+1,35,Primary,Married,0
+1,29,Secondary,Married,0
+0,33,College,Married,1
+1,46,Primary,Married,0
+0,25,Primary,Married,0
+0,32,Secondary,Divorced or separated,1
+1,33,College,Never in union,0
+1,38,Primary,Married,0
+1,41,Primary,Married,0
+1,33,Never,Married,1
+1,44,Post-primary vocational,Married,0
+1,27,Primary,Living with partner,0
+0,23,College,Never in union,0
+0,20,University,Never in union,1
+1,28,Primary,Never in union,1
+0,27,Primary,Married,1
+1,31,Primary,Married,0
+1,36,Primary,Married,1
+0,33,Primary,Married,0
+1,27,Primary,Living with partner,1
+0,19,Secondary,Never in union,1
+0,20,College,Never in union,1
+0,21,University,Never in union,1
+0,34,Primary,Married,1
+1,27,Secondary,Married,0
+0,49,Primary,Living with partner,0
+1,30,College,Never in union,0
+1,29,Primary,Married,0
+1,25,Secondary,Married,1
+0,18,Secondary,Never in union,0
+0,33,University,Never in union,0
+1,38,Secondary,Divorced or separated,1
+1,35,Secondary,Married,0
+0,29,College,Divorced or separated,0
+1,30,Primary,Living with partner,0
+1,37,Secondary,Divorced or separated,1
+1,45,College,Married,1
+1,29,Primary,Living with partner,1
+1,44,College,Married,0
+1,31,Primary,Married,0
+1,30,Primary,Married,0
+1,42,Primary,Married,0
+1,35,Primary,Married,1
+1,48,Primary,Married,0
+0,33,Primary,Married,0
+1,33,Secondary,Married,0
+1,31,Secondary,Married,1
+1,23,Secondary,Married,0
+0,41,Primary,Divorced or separated,0
+1,22,Primary,Married,0
+1,28,Primary,Married,0
+1,34,College,Married,0
+1,36,Primary,Married,0
+1,22,College,Never in union,0
+1,33,College,Married,1
+1,49,Secondary,Married,1
+1,42,Primary,Married,1
+1,29,Primary,Married,0
+1,39,College,Never in union,0
+1,21,Primary,Married,0
+1,24,University,Never in union,1
+1,20,Secondary,Married,1
+1,33,Primary,Married,1
+1,24,Primary,Married,0
+1,31,Primary,Married,1
+1,21,Secondary,Never in union,1
+1,40,Primary,Married,0
+0,37,Secondary,Married,0
+0,21,Secondary,Never in union,1
+0,16,Secondary,Never in union,0
+0,42,Secondary,Never in union,1
+1,26,College,Married,0
+0,41,Secondary,Married,0
+0,40,Primary,Married,0
+1,25,Secondary,Married,1
+1,29,Primary,Living with partner,1
+1,36,Primary,Married,0
+0,34,Primary,Divorced or separated,0
+1,35,Primary,Married,1
+0,17,Secondary,Never in union,0
+0,41,Primary,Married,0
+1,35,Primary,Married,0
+0,21,College,Never in union,0
+0,23,Primary,Never in union,0
+1,29,Primary,Married,0
+0,38,Primary,Divorced or separated,0
+0,41,Secondary,Married,0
+1,25,Secondary,Married,1
+0,37,College,Divorced or separated,1
+1,40,Primary,Married,0
+0,46,Never,Married,0
+0,44,Secondary,Divorced or separated,0
+1,18,Primary,Never in union,1
+0,33,Secondary,Married,1
+0,24,Post-primary vocational,Never in union,0
+1,47,Primary,Married,0
+1,29,Secondary,Married,0
+0,27,University,Married,0
+1,25,Primary,Divorced or separated,1
+1,40,Primary,Divorced or separated,1
+1,31,College,Married,1
+1,38,Primary,Married,0
+0,35,Primary,Married,0
+1,22,Secondary,Living with partner,0
+1,29,Secondary,Married,1
+1,30,Primary,Married,0
+1,21,Primary,Living with partner,0
+1,33,Primary,Married,1
+0,33,College,Never in union,1
+1,20,Secondary,Married,1
+1,31,Primary,Married,1
+0,19,Secondary,Never in union,0
+1,32,Secondary,Married,0
+1,32,Primary,Married,0
+0,42,College,Never in union,1
+0,35,Secondary,Divorced or separated,1
+1,40,Primary,Married,0
+1,21,Secondary,Never in union,1
+1,39,College,Married,1
+0,31,Primary,Never in union,0
+1,35,Primary,Married,0
+1,28,Primary,Living with partner,0
+1,24,University,Living with partner,0
+1,20,Secondary,Married,1
+1,26,Primary,Married,0
+1,45,College,Married,1
+1,41,University,Married,1
+1,29,College,Married,0
+0,39,Secondary,Divorced or separated,1
+0,48,Primary,Divorced or separated,1
+1,36,Primary,Married,0
+0,27,Secondary,Never in union,1
+1,29,Secondary,Married,0
+0,27,Primary,Divorced or separated,1
+1,20,Secondary,Never in union,0
+1,37,College,Married,0
+1,32,Primary,Married,1
+1,22,Primary,Never in union,1
+1,46,College,Married,0
+1,23,College,Married,0
+0,17,Secondary,Never in union,0
+1,38,Primary,Living with partner,1
+1,35,Primary,Divorced or separated,1
+1,30,Primary,Married,0
+1,37,Primary,Married,0
+1,37,Primary,Married,0
+1,30,Primary,Married,0
+0,25,College,Never in union,1
+1,26,Primary,Married,1
+1,30,Primary,Married,0
+1,32,Primary,Married,0
+1,34,Primary,Married,1
+0,44,College,Living with partner,1
+0,35,Primary,Married,1
+0,17,Secondary,Never in union,0
+1,44,Primary,Married,0
+1,38,Primary,Married,0
+1,20,Primary,Divorced or separated,1
+1,33,Secondary,Married,0
+1,28,Primary,Married,1
+1,35,Primary,Married,0
+0,32,College,Never in union,1
+0,20,College,Never in union,1
+1,30,Secondary,Married,1
+1,29,Secondary,Never in union,1
+0,35,College,Married,0
+1,35,Primary,Widowed,0
+1,24,Secondary,Married,0
+1,40,Secondary,Married,1
+1,35,Primary,Never in union,0
+0,45,Primary,Married,0
+1,46,Post-primary vocational,Married,1
+1,20,Secondary,Married,0
+0,19,Secondary,Never in union,1
+1,39,College,Married,1
+1,44,Secondary,Married,1
+0,30,Primary,Married,0
+0,36,Primary,Married,0
+1,41,Secondary,Married,1
+1,28,Secondary,Married,0
+0,22,Primary,Never in union,0
+0,34,Primary,Married,0
+0,17,Secondary,Never in union,1
+0,20,College,Never in union,1
+0,24,College,Never in union,1
+0,20,Secondary,Never in union,0
+1,23,Secondary,Married,0
+0,17,Secondary,Never in union,1
+1,22,Secondary,Never in union,1
+1,23,Primary,Living with partner,0
+1,39,Primary,Married,0
+1,33,Secondary,Married,0
+1,28,Secondary,Married,1
+0,28,Primary,Divorced or separated,0
+0,20,College,Never in union,0
+0,39,Secondary,Married,0
+0,17,Secondary,Never in union,0
+1,31,Secondary,Married,1
+0,34,Primary,Married,0
+1,41,Primary,Married,0
+1,49,Secondary,Married,0
+0,32,Primary,Married,0
+1,28,Primary,Married,0
+1,27,Primary,Married,0
+1,43,Secondary,Married,0
+0,30,Primary,Married,0
+1,34,Secondary,Married,0
+0,20,Secondary,Never in union,0
+1,41,Primary,Married,0
+1,32,University,Living with partner,1
+1,40,Primary,Married,0
+1,22,College,Married,0
+0,39,Secondary,Married,1
+1,40,Secondary,Married,1
+1,26,Primary,Married,1
+1,34,Post-primary vocational,Married,0
+0,23,Secondary,Never in union,1
+1,24,Secondary,Married,0
+1,32,College,Married,1
+1,21,College,Living with partner,1
+1,35,Secondary,Living with partner,1
+0,29,Primary,Never in union,1
+1,36,University,Married,1
+0,17,Secondary,Never in union,0
+0,17,Primary,Never in union,0
+1,32,College,Married,0
+1,25,Secondary,Married,0
+1,30,Primary,Married,0
+0,39,Secondary,Never in union,0
+1,32,Primary,Married,1
+1,32,University,Married,1
+0,34,College,Widowed,1
+1,46,College,Married,0
+0,36,Primary,Never in union,1
+1,21,Primary,Divorced or separated,1
+0,32,University,Married,0
+1,26,Secondary,Married,0
+1,28,Secondary,Married,0
+0,34,Post-primary vocational,Married,1
+1,44,College,Married,1
+0,40,College,Never in union,1
+1,30,Primary,Married,0
+0,37,Primary,Married,0
+1,23,Primary,Married,0
+1,37,Secondary,Widowed,1
+1,40,Primary,Living with partner,0
+0,20,Secondary,Never in union,0
+0,45,Primary,Married,0
+0,38,Secondary,Never in union,1
+1,48,Primary,Married,1
+1,40,Never,Widowed,0
+0,18,Secondary,Never in union,1
+0,17,Secondary,Never in union,0
+1,25,Secondary,Married,0
+0,21,Secondary,Never in union,0
+1,31,Secondary,Never in union,0
+1,21,Post-primary vocational,Married,0
+1,21,University,Never in union,1
+1,30,Secondary,Married,1
+1,46,Never,Married,0
+1,33,Primary,Married,1
+1,39,Primary,Married,1
+0,41,Secondary,Never in union,1
+1,47,Primary,Married,1
+0,21,College,Never in union,0
+1,31,College,Married,1
+1,44,Secondary,Married,0
+1,25,Primary,Married,0
+1,25,Secondary,Married,1
+1,38,Primary,Married,1
+0,45,Primary,Widowed,0
+0,19,Secondary,Never in union,1
+1,25,College,Living with partner,0
+1,39,Primary,Married,1
+1,25,Secondary,Married,0
+1,22,Secondary,Married,1
+1,30,Primary,Married,0
+1,32,Secondary,Married,0
+0,17,Secondary,Never in union,0
+1,22,University,Never in union,1
+0,22,Primary,Never in union,0
+1,30,College,Married,0
+0,45,Primary,Married,0
+1,28,University,Married,0
+1,47,Secondary,Married,0
+1,22,College,Never in union,1
+1,44,Secondary,Married,1
+1,29,College,Married,0
+1,32,College,Married,1
+0,49,Primary,Married,0
+1,37,Secondary,Never in union,0
+1,38,Secondary,Married,0
+1,25,Secondary,Married,0
+0,47,Secondary,Married,1
+1,32,Secondary,Married,1
+1,45,Primary,Married,1
+1,21,College,Never in union,0
+1,39,Primary,Married,0
+1,24,Secondary,Married,1
+1,16,Primary,Never in union,0
+1,29,Primary,Married,0
+0,23,Secondary,Married,0
+1,33,Primary,Married,0
+1,26,Secondary,Married,0
+1,25,Secondary,Living with partner,0
+0,37,Never,Married,0
+0,46,Primary,Never in union,1
+0,33,Primary,Divorced or separated,0
+1,41,College,Living with partner,0
+1,41,Never,Married,1
+1,19,Secondary,Never in union,0
+1,22,Primary,Married,0
+0,44,Primary,Never in union,0
+0,17,Secondary,Never in union,0
+0,15,Primary,Never in union,0
+1,30,Primary,Married,0
+1,25,College,Living with partner,0
+1,34,Secondary,Married,0
+1,25,Primary,Married,0
+1,30,University,Never in union,1
+0,24,Secondary,Married,0
+1,29,Primary,Living with partner,1
+0,23,Primary,Married,1
+1,31,Secondary,Married,0
+1,22,Secondary,Married,0
+1,24,Secondary,Married,1
+1,21,Primary,Married,0
+1,24,Secondary,Married,1
+1,36,Secondary,Living with partner,0
+1,21,Secondary,Married,1
+0,20,Secondary,Never in union,0
+0,16,Primary,Never in union,1
+1,25,College,Married,1
+1,47,Primary,Never in union,1
+0,21,University,Never in union,0
+1,48,University,Married,1
+1,43,College,Married,0
+1,29,College,Married,1
+1,19,Secondary,Never in union,0
+1,42,Secondary,Married,0
+1,43,Primary,Divorced or separated,0
+1,21,Primary,Married,1
+0,35,Secondary,Married,1
+1,26,Secondary,Living with partner,0
+1,35,Primary,Living with partner,0
+1,33,Primary,Married,0
+1,39,Primary,Married,0
+1,31,Secondary,Married,1
+1,21,Primary,Married,1
+1,39,Secondary,Married,0
+0,45,Primary,Married,0
+1,42,Primary,Married,0
+0,42,Primary,Married,0
+1,19,Primary,Never in union,0
+1,43,Primary,Married,1
+0,38,Primary,Married,0
+0,26,University,Never in union,1
+1,23,College,Married,1
+0,18,Secondary,Never in union,1
+1,45,Secondary,Widowed,0
+0,27,Primary,Married,1
+1,35,Primary,Married,0
+1,30,College,Married,1
+1,32,Primary,Married,0
+1,25,Primary,Married,0
+1,32,Primary,Married,0
+1,30,Primary,Married,0
+1,32,Primary,Married,1
+0,49,Primary,Widowed,1
+1,42,Primary,Married,1
+1,35,College,Married,1
+1,23,Secondary,Married,0
+0,24,Secondary,Never in union,1
+1,31,Secondary,Divorced or separated,0
+0,44,Secondary,Married,1
+0,40,Secondary,Married,0
+1,35,Secondary,Living with partner,1
+1,31,Primary,Married,0
+1,30,Primary,Widowed,0
+1,36,College,Married,0
+0,33,Primary,Divorced or separated,0
+1,26,College,Never in union,0
+0,19,Secondary,Never in union,0
+1,25,Secondary,Married,0
+1,29,Primary,Married,0
+0,23,Primary,Never in union,1
+0,41,Secondary,Married,0
+0,18,Secondary,Never in union,0
+1,37,Primary,Divorced or separated,0
+0,26,College,Married,1
+1,18,Secondary,Never in union,0
+1,26,Secondary,Living with partner,0
+0,21,Secondary,Never in union,0
+1,25,Primary,Living with partner,0
+1,21,Post-primary vocational,Married,0
+1,31,University,Married,0
+0,30,Primary,Living with partner,0
+0,17,Secondary,Never in union,0
+1,20,Secondary,Married,1
+0,22,College,Never in union,1
+0,44,Primary,Married,0
+1,36,Primary,Married,0
+0,19,Secondary,Never in union,0
+1,35,Primary,Married,1
+0,46,Primary,Divorced or separated,0
+0,33,Primary,Married,0
+0,23,Secondary,Married,1
+1,30,College,Married,0
+1,39,Never,Married,0
+1,23,Primary,Living with partner,0
+0,26,Secondary,Married,1
+1,49,Primary,Married,0
+1,25,Primary,Married,0
+1,42,Secondary,Married,0
+1,35,Primary,Divorced or separated,1
+0,40,Primary,Widowed,0
+1,32,Secondary,Married,1
+1,32,College,Married,0
+1,33,College,Married,1
+0,49,Primary,Widowed,0
+1,35,Primary,Living with partner,0
+1,32,Primary,Living with partner,0
+0,28,Primary,Married,1
+0,18,Secondary,Never in union,0
+0,27,Secondary,Never in union,0
+1,30,College,Married,1
+0,24,University,Never in union,1
+1,31,Primary,Married,1
+1,47,Primary,Married,0
+0,42,Primary,Married,0
+0,48,Secondary,Married,1
+1,37,Primary,Divorced or separated,1
+0,16,Secondary,Never in union,0
+1,26,College,Never in union,0
+0,31,Post-primary vocational,Divorced or separated,1
+1,29,Primary,Married,1
+1,34,Primary,Married,1
+1,23,College,Married,1
+1,39,Primary,Married,0
+1,24,Primary,Never in union,1
+1,33,Secondary,Married,0
+0,27,Primary,Married,0
+1,24,College,Married,1
+1,24,Primary,Married,0
+1,29,Primary,Married,0
+1,31,Primary,Living with partner,0
+1,32,Primary,Married,1
+1,42,College,Married,1
+1,26,Primary,Never in union,1
+1,31,Primary,Married,0
+0,47,Primary,Married,0
+0,24,College,Divorced or separated,1
+0,32,College,Married,0
+1,40,University,Living with partner,0
+1,32,Primary,Married,0
+0,17,Secondary,Never in union,1
+1,27,Primary,Married,1
+1,43,Primary,Married,1
+0,19,College,Never in union,0
+0,30,College,Never in union,1
+1,29,Primary,Living with partner,0
+0,36,College,Never in union,0
+1,27,Primary,Married,0
+1,41,Secondary,Married,0
+1,36,Secondary,Married,0
+0,49,Post-primary vocational,Never in union,0
+1,37,Secondary,Married,0
+0,49,Primary,Divorced or separated,1
+1,37,Primary,Married,0
+1,24,College,Never in union,1
+0,20,Secondary,Never in union,0
+1,45,Primary,Married,1
+1,49,Primary,Widowed,1
+0,44,Primary,Married,0
+1,20,Secondary,Never in union,0
+1,30,College,Married,0
+0,19,Secondary,Never in union,1
+0,20,College,Never in union,1
+1,36,Primary,Married,0
+1,29,Primary,Married,0
+0,18,Secondary,Never in union,0
+1,25,Secondary,Married,0
+1,27,Primary,Married,0
+1,25,College,Never in union,0
+0,36,College,Divorced or separated,0
+1,21,Secondary,Married,0
+1,33,Primary,Married,1
+1,19,Secondary,Never in union,0
+0,39,Secondary,Married,1
+1,26,Primary,Married,1
+0,31,Primary,Married,0
+1,35,College,Never in union,1
+1,39,Primary,Married,1
+0,18,Secondary,Never in union,0
+1,24,Primary,Divorced or separated,1
+1,43,Primary,Married,0
+1,22,Secondary,Never in union,0
+0,42,Primary,Married,0
+0,24,University,Never in union,1
+1,22,Secondary,Living with partner,1
+1,35,Primary,Married,0
+0,39,Primary,Married,0
+1,25,Secondary,Married,0
+0,32,Primary,Married,1
+0,41,Secondary,Divorced or separated,1
+0,21,Secondary,Never in union,0
+1,27,College,Married,0
+1,39,Secondary,Married,1
+0,47,Primary,Widowed,0
+1,42,Never,Living with partner,0
+1,21,Secondary,Married,1
+0,30,Secondary,Divorced or separated,0
+1,22,Primary,Never in union,1
+0,18,College,Never in union,1
+1,33,Primary,Married,1
+0,17,Primary,Never in union,0
+0,39,Primary,Married,0
+0,32,Primary,Married,0
+0,42,Primary,Married,0
+1,32,Primary,Married,0
+1,35,Primary,Married,0
+1,29,Secondary,Married,1
+0,20,Secondary,Never in union,1
+1,48,College,Never in union,1
+1,22,Secondary,Never in union,1
+1,33,Primary,Married,0
+1,23,Primary,Married,0
+1,30,Primary,Divorced or separated,1
+1,34,Primary,Married,0
+0,43,Primary,Married,0
+0,23,Primary,Never in union,0
+1,26,Post-primary vocational,Married,0
+0,29,Primary,Divorced or separated,0
+0,23,Secondary,Never in union,1
+0,33,College,Married,1
+1,23,Primary,Divorced or separated,0
+1,35,Secondary,Married,1
+0,31,Primary,Married,1
+1,37,Primary,Married,0
+0,23,Secondary,Never in union,0
+1,21,Secondary,Never in union,0
+0,18,Secondary,Never in union,0
+0,22,College,Never in union,1
+0,17,Secondary,Never in union,1
+1,47,Secondary,Married,1
+0,19,Secondary,Never in union,0
+1,27,College,Divorced or separated,0
+0,21,Primary,Divorced or separated,0
+1,29,Primary,Living with partner,0
+1,36,College,Married,1
+0,21,College,Married,1
+0,43,Primary,Living with partner,0
+1,22,Primary,Living with partner,0
+1,32,Primary,Married,0
+1,45,Primary,Married,0
+1,46,Secondary,Married,1
