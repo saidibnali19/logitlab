@@ -10,7 +10,12 @@ import {
   type ReactNode,
 } from "react";
 
-import { loadSampleResult, type LoadError } from "@/lib/report/load";
+import { analyse, type AnalysisRequest } from "@/lib/report/api";
+import {
+  loadSampleResult,
+  type LoadError,
+  type LoadOutcome,
+} from "@/lib/report/load";
 import {
   isComplete,
   type AnalysisResult,
@@ -32,6 +37,8 @@ type ReportContextValue = {
   state: ReportState;
   /** Loads a pre-computed result: the Framingham sample unless another URL is given. */
   loadSample: (url?: string) => Promise<void>;
+  /** Runs the analysis service on an example or an uploaded file (version 2). */
+  runAnalysis: (request: AnalysisRequest) => Promise<void>;
   reset: () => void;
 };
 
@@ -43,12 +50,12 @@ export function ReportProvider({ children }: { children: ReactNode }) {
   // Each request gets a number, so a slow one can never overwrite a newer choice.
   const latest = useRef(0);
 
-  const loadSample = useCallback(async (url?: string) => {
+  const run = useCallback(async (load: () => Promise<LoadOutcome>) => {
     const id = ++latest.current;
     setState({ status: "loading" });
 
     const started = performance.now();
-    const outcome = await loadSampleResult(url);
+    const outcome = await load();
     const remaining = MIN_LOADING_MS - (performance.now() - started);
     if (remaining > 0)
       await new Promise((resolve) => setTimeout(resolve, remaining));
@@ -61,14 +68,23 @@ export function ReportProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
+  const loadSample = useCallback(
+    (url?: string) => run(() => loadSampleResult(url)),
+    [run],
+  );
+  const runAnalysis = useCallback(
+    (request: AnalysisRequest) => run(() => analyse(request)),
+    [run],
+  );
+
   const reset = useCallback(() => {
     latest.current += 1;
     setState({ status: "empty" });
   }, []);
 
   const value = useMemo(
-    () => ({ state, loadSample, reset }),
-    [state, loadSample, reset],
+    () => ({ state, loadSample, runAnalysis, reset }),
+    [state, loadSample, runAnalysis, reset],
   );
 
   return (

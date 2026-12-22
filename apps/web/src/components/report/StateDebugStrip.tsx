@@ -1,5 +1,6 @@
 "use client";
 
+import { API_URL } from "@/lib/report/api";
 import { REFUSED_SAMPLE_URL } from "@/lib/report/load";
 
 import { useReport } from "./ReportProvider";
@@ -7,9 +8,12 @@ import { useReport } from "./ReportProvider";
 /** A second example with age drawn as a curve, for checking the curve display. Development only. */
 const CURVE_PREVIEW_URL = "/samples/contraceptives-curve.result.json";
 
+/** Set when the analysis service runs locally (NEXT_PUBLIC_API_URL=http://localhost:8000). */
+const HAS_API = API_URL !== "";
+
 /** A development-only readout of the report state. Renders nothing in production. */
 export function StateDebugStrip() {
-  const { state, loadSample, reset } = useReport();
+  const { state, loadSample, runAnalysis, reset } = useReport();
 
   if (process.env.NODE_ENV !== "development") return null;
 
@@ -50,6 +54,20 @@ export function StateDebugStrip() {
         >
           Load curve
         </button>
+        {HAS_API ? (
+          <button
+            type="button"
+            onClick={() =>
+              void runAnalysis({
+                sample: "contraceptives",
+                options: { spline: ["age"] },
+              })
+            }
+            className="border-line hover:bg-canvas rounded border px-2 py-1"
+          >
+            API: curve
+          </button>
+        ) : null}
         <button
           type="button"
           onClick={reset}

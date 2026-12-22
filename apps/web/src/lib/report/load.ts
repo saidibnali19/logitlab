@@ -6,7 +6,16 @@ export const SAMPLE_URL = "/samples/framingham.result.json";
 /** A small Framingham sample the engine refuses: too few events per term. */
 export const REFUSED_SAMPLE_URL = "/samples/framingham-small.result.json";
 
-export type LoadErrorKind = "network" | "malformed" | "version";
+export type LoadErrorKind =
+  | "network"
+  | "malformed"
+  | "version"
+  // From the analysis service (version 2): an unreadable or oversize file, a choice that cannot
+  // be applied, data the engine refuses, and a fault on the service's side.
+  | "upload"
+  | "choice"
+  | "data"
+  | "server";
 export type LoadError = { kind: LoadErrorKind; message: string };
 
 export type LoadOutcome =
