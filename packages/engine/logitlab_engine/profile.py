@@ -182,9 +182,30 @@ def _levels_and_reference(series: pd.Series, kind: str) -> tuple[list[str], obje
     return [level_text(v) for v in ordered], reference
 
 
+def one_sided_outcome(series: pd.Series, y: pd.Series) -> tuple[int, int, int] | None:
+    """(outcome value, filled rows, all rows of that value) when a column has values for one outcome only.
+
+    A column that is filled in only where the outcome is 1 (or only where it is 0) is nearly always
+    recorded because of the outcome, so it would let the model cheat. A threshold on how unlikely the
+    pattern is by chance keeps a rare-but-real predictor from being caught.
+    """
+    filled = series.notna()
+    n = int(filled.sum())
+    if n < config.ONE_SIDED_MIN_ROWS:
+        return None
+    ones = int(y[filled].sum())
+    if ones not in (0, n):
+        return None
+    value = 1 if ones == n else 0
+    share = float((y == value).mean())
+    if share**n >= config.ONE_SIDED_P:
+        return None
+    return value, n, int((y == value).sum())
+
+
 def _check_choices(df: pd.DataFrame, target: str, options: Options) -> None:
     """Every column a choice names must exist, and the outcome cannot be left out."""
-    named = [*options.exclude, *options.fill, *options.reference]
+    named = [*options.exclude, *options.include, *options.fill, *options.reference]
     for name in named:
         if name not in df.columns:
             raise OptionsError(f"The column '{name}' does not exist in this file.")
@@ -218,6 +239,8 @@ def build_profile(
     meta = meta or DatasetMeta()
     _check_choices(df, target, options)
     columns: list[ColumnInfo] = []
+    profile_flags: list[dict] = []  # leakage flags found while typing columns, before the predictors are known
+    put_back: set[str] = set()
     for name in df.columns:
         series = df[name]
         distinct = int(series.dropna().nunique())
@@ -249,6 +272,36 @@ def build_profile(
             )
             continue
 
+        lopsided = one_sided_outcome(series, y)
+        if lopsided is None and name in options.include:
+            raise OptionsError(
+                f"'{name}' was not set aside for being filled in for one outcome only, so there is nothing to put back."
+            )
+        if lopsided is not None:
+            value, filled, group = lopsided
+            side = positive if value == 1 else negative
+            if name in options.exclude:
+                raise OptionsError(f"'{name}' was already set aside because it is only filled in for one outcome, so it cannot be left out again.")
+            if name not in options.include:
+                reason = (
+                    f"Every one of its {filled:,} values is in rows where the outcome is '{side}' (of {group:,} such rows), "
+                    "and it is empty for the rest. A column filled in for only one outcome is usually recorded because "
+                    "of the outcome, so it would let the model cheat."
+                )
+                profile_flags.append(
+                    {"column": name, "related": [], "kind": "leakage", "level": "warn", "message": f"'{label}': {reason}"}
+                )
+                columns.append(ColumnInfo(name, label, kind, "excluded", reason, "auto", missing, distinct, None))
+                continue
+            profile_flags.append(
+                {
+                    "column": name, "related": [], "kind": "leakage", "level": "warn",
+                    "message": f"'{label}' is only filled in where the outcome is '{side}'. You chose to include it, "
+                    "so expect its effect to look too good to be true.",
+                }
+            )
+            put_back.add(name)
+
         levels, reference = (None, None)
         auto_reference = None
         if kind in ("binary", "categorical"):
@@ -275,7 +328,10 @@ def build_profile(
             )
             continue
         columns.append(
-            ColumnInfo(name, label, kind, "predictor", reasons[kind], "auto", missing, distinct, levels, reference, auto_reference)
+            ColumnInfo(
+                name, label, kind, "predictor", reasons[kind], "user" if name in put_back else "auto",
+                missing, distinct, levels, reference, auto_reference,
+            )
         )
 
     profile = Profile(
@@ -289,6 +345,7 @@ def build_profile(
         target_user=target_user,
         units=dict(meta.units),
     )
+    profile.flags.extend(profile_flags)
     _add_flags(profile, df, y)
     _apply_fill_choices(profile, options)
     return profile

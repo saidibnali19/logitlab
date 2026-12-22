@@ -38,18 +38,22 @@ class Options:
     remove_duplicates: bool = False  # drop exact duplicate rows instead of keeping them
     reference: Mapping[str, str] = field(default_factory=dict)  # categorical column -> reference level
     exclude: tuple[str, ...] = ()  # predictor columns to leave out of the model
+    include: tuple[str, ...] = ()  # columns set aside for being filled in for one outcome only, put back
 
     @classmethod
     def from_dict(cls, raw: Mapping | None) -> "Options":
         """Reads the JSON a client sends. Unknown keys are refused so a typo is never silently ignored."""
         raw = dict(raw or {})
-        known = {"target", "event", "fill", "capOutliers", "removeDuplicates", "reference", "exclude"}
+        known = {"target", "event", "fill", "capOutliers", "removeDuplicates", "reference", "exclude", "include"}
         unknown = sorted(set(raw) - known)
         if unknown:
             raise OptionsError(f"Unknown choice(s): {', '.join(unknown)}.")
-        exclude = raw.get("exclude") or ()
-        if isinstance(exclude, str) or not all(isinstance(c, str) for c in exclude):
-            raise OptionsError("'exclude' must be a list of column names.")
+        lists = {}
+        for key in ("exclude", "include"):
+            value = raw.get(key) or ()
+            if isinstance(value, str) or not all(isinstance(c, str) for c in value):
+                raise OptionsError(f"'{key}' must be a list of column names.")
+            lists[key] = tuple(dict.fromkeys(value))
         return cls(
             target=raw.get("target"),
             event=None if raw.get("event") is None else str(raw["event"]),
@@ -57,7 +61,8 @@ class Options:
             cap_outliers=bool(raw.get("capOutliers", False)),
             remove_duplicates=bool(raw.get("removeDuplicates", False)),
             reference={k: str(v) for k, v in dict(raw.get("reference") or {}).items()},
-            exclude=tuple(dict.fromkeys(exclude)),
+            exclude=lists["exclude"],
+            include=lists["include"],
         )
 
     def is_default(self) -> bool:

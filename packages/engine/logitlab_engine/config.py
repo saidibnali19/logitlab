@@ -14,6 +14,8 @@ MANY_DUPLICATES_FRACTION = 0.10  # more duplicate rows than this share is explai
 
 # Flags
 RARE_FRACTION = 0.01  # a binary predictor with a minority group below this
+ONE_SIDED_MIN_ROWS = 20  # a column filled in for fewer rows than this is too thin to judge
+ONE_SIDED_P = 0.001  # chance of all its values landing in one outcome group by luck, below which it is set aside
 LEAKAGE_AUC = 0.95  # a single predictor this good (or this bad) looks like leakage
 HIGH_CORRELATION = 0.90  # near-duplicate predictors
 STRUCTURAL_AGREEMENT = 0.99  # "indicator equals (amount > 0)" agreement

@@ -301,7 +301,16 @@ def hygiene_block(
         if col.role == "excluded" and col.role_source == "user":
             add("roles", f"Left out '{col.label}'.", "You chose to leave this column out of the model.", "including it", automatic=False)
         elif col.role == "excluded":
-            add("roles", f"Set aside '{col.label}'.", col.role_reason)
+            lopsided = any(f["kind"] == "leakage" and f["column"] == col.name for f in profile.flags)
+            add("roles", f"Set aside '{col.label}'.", col.role_reason, "putting it back in the model" if lopsided else None)
+        elif col.role == "predictor" and col.role_source == "user":
+            add(
+                "roles",
+                f"Put back '{col.label}'.",
+                "You chose to include a column that was set aside for being filled in for one outcome only.",
+                "leaving it out",
+                automatic=False,
+            )
 
     for item in imputations:
         count = next(m["count"] for m in missingness if m["column"] == item["column"])
