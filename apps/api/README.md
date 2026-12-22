@@ -1,6 +1,6 @@
 # LogitLab analysis service
 
-A small FastAPI service that wraps the engine (`packages/engine`) so a visitor can analyse an uploaded CSV or change the automatic choices. It is **version 2** work and is not used by the site yet.
+A small FastAPI service that wraps the engine (`packages/engine`) so a visitor can analyse an uploaded CSV or change the automatic choices. The site uses it only when `NEXT_PUBLIC_API_URL` points here; without that, the site is exactly version 1. Deploy it with [render.yaml](../../render.yaml).
 
 ## Run it
 

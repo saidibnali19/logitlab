@@ -7,14 +7,14 @@ A portfolio project that shows recruiters for **general analyst roles** that Sai
 Said is applying for analyst roles now, so the project ships in two versions. A recruiter who spends two minutes on the site or the repo must see a finished, honest product: nothing that looks broken, and nothing that promises something that does not work yet.
 
 - **Version 1 (current work):** a complete, guided analysis of the prepared example dataset (Framingham) at the automatic choices, with all eight report sections working, plus the refusal example ("See what LogitLab refuses"). The eight deliverables below are unchanged.
-- **Version 2 (later, not now):** analysing an uploaded CSV through the FastAPI service, every override, and two more example datasets. Its design is under "Version 2 design" below. It is the plan, not current work: do not build toward it without asking.
+- **Version 2 (in progress, released in two steps):** 2.0 is analysing an uploaded CSV through the FastAPI service (`apps/api`, deployed on Render per `render.yaml`). 2.1 is every override as a working control, and more example datasets. Its design is under "Version 2 design" below. The upload card and its copy appear only when `NEXT_PUBLIC_API_URL` is set (`API_ENABLED` in `lib/report/api.ts`). Without it the site is exactly version 1, so production never offers an upload that cannot work.
 
 What that means in the code today:
 
 - No switched-off controls and no upload zone. The hero has a static "Version 2" card instead of a file input.
 - The decision log shows each `alternative` as plain text ("Alternative considered: …"), and `CheckCard` shows `remedies` as plain text. They never become buttons in version 1.
-- One line says what version 2 adds: `SITE.v2Line` in `apps/web/src/lib/site.ts`. Use it word for word wherever the UI or README mentions version 2.
-- Privacy copy describes what version 1 does: no file is read, nothing is sent, no cookies or analytics, and the light or dark theme choice is kept in the browser. "Processed in memory and never stored" is version 2's promise and is labelled as such.
+- One line says what version 2 adds: `SITE.v2Line` in `apps/web/src/lib/site.ts`. Use it word for word wherever the UI or README mentions version 2. Once uploads are switched on, `PLAN_LINE` swaps it for `SITE.laterLine`, which names only what is still to come (changing choices).
+- Privacy copy describes what the running configuration does (`PrivacyDetails` switches on `API_ENABLED`). Version 1: no file is read, nothing is sent, no cookies or analytics, and the light or dark theme choice is kept in the browser. With the service on: an uploaded file is sent to it, analysed in memory and never stored, nothing about it is logged, and opening the page asks the service to wake. Keep the copy true to the code.
 - Every number on the page comes from the result file. Do not hard-code a count in copy (Group 3's report says 4,238 records, the example has 4,240 rows).
 
 ## The problem it solves

@@ -9,9 +9,11 @@ A guided binary logistic regression, end to end. LogitLab cleans the data, tests
 ## Status
 
 - **Version 1 (live now):** a complete, guided analysis of one prepared example, the Framingham Heart Study dataset, with all eight report sections working. A second example, "See what LogitLab refuses", shows the engine stopping on purpose.
-- **Version 2 (not built yet):** the Python engine behind an API, and two more example datasets.
+- **Version 2 (built, switched on when the analysis service is deployed):** the Python engine behind a small FastAPI service ([apps/api](apps/api)), so a visitor can analyse their own CSV. The live site stays at version 1 until the web app is given the service's address (`NEXT_PUBLIC_API_URL`), so it never offers an upload that cannot work.
 
 > Planned for version 2: analysing your own CSV, and changing any choice LogitLab made.
+
+Once the service is on, the upload card replaces the "Version 2" card and the line becomes: "Planned for a later version: changing any choice LogitLab made."
 
 Nothing in version 1 runs Python at request time: the example results are generated ahead of time by the engine and shown by the web app.
 
@@ -96,6 +98,7 @@ The interval on the AUC belongs to the cross-validation figure (0.73), not to th
 
 ```text
 apps/web/             Next.js 16, React 19, TypeScript, Tailwind 4. Hand-written SVG charts with d3-scale.
+apps/api/             FastAPI service around the engine (uploads). Stateless; see its README.
   public/samples/     framingham.csv and the two generated results (full analysis, refused example)
 packages/engine/      Python: pandas, statsmodels, scikit-learn, scipy. No web code.
   scripts/            build_fixture.py regenerates the results and runs every check
@@ -106,13 +109,22 @@ docs/screenshots/     the images in this README
 - **The engine decides, the UI displays.** A verdict is data (`{ level, text }`). The UI styles it and never decides pass or fail. The one aggregation allowed is the section navigation showing the most severe verdict a section carries.
 - **The contract** is [types.ts](apps/web/src/lib/report/types.ts) on the web side and [validate.py](packages/engine/logitlab_engine/validate.py) on the engine side. They change together, and `SCHEMA_VERSION` is bumped for anything that is not purely additive. Proportions run from 0 to 1, there is no NaN or Infinity (the value is `null`), curves have about 100 points, and anything the page computes live ships its ingredients.
 - **Generated, not hand-edited.** `build_fixture.py` writes the results, validates them against the contract and runs the generated Python script on the CSV, failing if its coefficients differ.
-- **Tests.** There is no automated test suite yet. The contract check and the script check in the generator are the safety net, alongside ESLint, TypeScript and a production build.
+- **Tests.** The engine and the service have unit tests (`python -m unittest discover -s tests` in `packages/engine`, and `-s ../../apps/api/tests`). They check the frozen Framingham result, every override, awkward inputs and the service's privacy promises. The contract check and the script check in the generator, ESLint, TypeScript and a production build are the rest of the safety net.
 
 ## Privacy
 
 Version 1 reads no files: there is no upload, and nothing you enter or choose is sent anywhere. There are no accounts, no database, no analytics and no tracking cookies. The one thing the site remembers is your light or dark theme choice, kept in your browser.
 
-Version 2 is planned to analyse an uploaded file in memory and never store it.
+When the analysis service is switched on, an uploaded file is sent to it, analysed in memory and never stored: the service writes no files, keeps no database and logs nothing about the file, not its contents, column names or file name. A test checks the logging claim. The host keeps ordinary connection logs, which do not include the file. Opening the page asks the service to wake up (it sleeps when idle), and that request carries no data from the visitor.
+
+## Deploying the analysis service
+
+1. On Render, create a Blueprint from this repository. [render.yaml](render.yaml) describes the service (free plan, Python 3.13, health check `/health`).
+2. Copy the service's URL. In Vercel, set `NEXT_PUBLIC_API_URL` to it and redeploy: that is the switch that turns the upload card on.
+3. If the site is served from another address, add it to `LOGITLAB_ORIGINS` on Render.
+4. Check peak memory on a 5 MB file once on the real host. On a development machine it measured about 275 MB ([apps/api](apps/api/README.md)).
+
+The free plan sleeps after a quiet spell, so the first visit can wait up to a minute. The page says so while it waits.
 
 ## Run it locally (Windows)
 
