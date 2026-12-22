@@ -15,11 +15,11 @@ Test it: `python -m unittest discover -s ../../apps/api/tests`.
 
 ## Endpoints
 
-| Endpoint         | What it does                                                                                       |
-| ---------------- | -------------------------------------------------------------------------------------------------- |
-| `GET /health`    | Instant. The page calls it early to wake a sleeping service, and reads the engine/schema version. |
-| `GET /options`   | The choices the engine offers, the upload limits and the example dataset ids.                      |
-| `POST /analyse`  | JSON body: `{"sample": "<id>"}` or `{"csv": "<text>", "filename": "x.csv"}`, plus `"options": {...}`. |
+| Endpoint        | What it does                                                                                          |
+| --------------- | ----------------------------------------------------------------------------------------------------- |
+| `GET /health`   | Instant. The page calls it early to wake a sleeping service, and reads the engine/schema version.     |
+| `GET /options`  | The choices the engine offers, the upload limits and the example dataset ids.                         |
+| `POST /analyse` | JSON body: `{"sample": "<id>"}` or `{"csv": "<text>", "filename": "x.csv"}`, plus `"options": {...}`. |
 
 Errors are `{"error": {"kind", "message"}}` with a plain-English message: `upload` (unreadable, too big), `choice` (an override that cannot be applied), `data` (the engine refused the analysis) or `server`.
 
@@ -44,9 +44,9 @@ Hosting is not decided (leaning Render).
 
 Measured on a Windows development machine (the Python process, including about 100 MB of libraries):
 
-| File                    | Analysis time | Peak memory |
-| ----------------------- | ------------- | ----------- |
-| 3.1 MB, 50,000 x 12     | 1.5 s         | about 240 MB |
-| 4.8 MB, 15,000 x 60     | 6 s           | about 275 MB |
+| File                | Analysis time | Peak memory  |
+| ------------------- | ------------- | ------------ |
+| 3.1 MB, 50,000 x 12 | 1.5 s         | about 240 MB |
+| 4.8 MB, 15,000 x 60 | 6 s           | about 275 MB |
 
 That fits a 512 MB host with one analysis at a time, which is why `LOGITLAB_MAX_CONCURRENT` defaults to 1. Repeat the measurement on the chosen host: Linux memory use and a slower shared CPU will differ.
