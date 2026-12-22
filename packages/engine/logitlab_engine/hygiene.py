@@ -230,6 +230,8 @@ def hygiene_block(
         "method": f"{config.IQR_FENCE:g} × IQR fences",
         "flagged": flagged,
         "action": "capped" if capped else "kept",
+        # The other choice, from OPTION_SETS["outliers"], or None when nothing was flagged to act on.
+        "switchTo": ("keep" if capped else "cap") if flagged else None,
         "reason": (
             "Values outside the fences were pulled in to the nearest fence, as you chose. This limits the pull "
             "of extreme values, but an extreme value is often a real observation, and the fences are learned "

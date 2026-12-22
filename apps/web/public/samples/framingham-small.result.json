@@ -418,6 +418,7 @@
         }
       ],
       "action": "kept",
+      "switchTo": "cap",
       "reason": "Extreme values were kept. A value outside the fences is unusual, not necessarily wrong, and the extremes are often real cases, sometimes the ones a model most needs to learn from."
     },
     "decisionLog": [

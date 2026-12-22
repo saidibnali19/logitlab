@@ -134,6 +134,8 @@ export type Hygiene = {
     method: string;
     flagged: { column: string; label: string; count: number }[];
     action: "kept" | "capped";
+    /** The other choice the engine offers, or null when nothing was flagged. */
+    switchTo: "cap" | "keep" | null;
     reason: string;
   };
   decisionLog: DecisionLogEntry[];

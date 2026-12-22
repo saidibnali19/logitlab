@@ -32,5 +32,13 @@ class ColumnToggles(unittest.TestCase):
         self.assertIsNone(found["site"])
 
 
+class OutlierSwitch(unittest.TestCase):
+    def test_the_engine_names_the_other_choice(self):
+        kept = analyse()["hygiene"]["outlierPolicy"]
+        self.assertEqual((kept["action"], kept["switchTo"]), ("kept", "cap"))
+        capped = analyse(options=Options(cap_outliers=True))["hygiene"]["outlierPolicy"]
+        self.assertEqual((capped["action"], capped["switchTo"]), ("capped", "keep"))
+
+
 if __name__ == "__main__":
     unittest.main()
