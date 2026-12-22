@@ -70,6 +70,7 @@ Refining inside a section is fine. A new section, feature, setting or test that 
   - `packages/engine`: pure Python (pandas, statsmodels, scikit-learn, scipy). **No web code.** It outputs one JSON result.
 - The report is precomputed: `apps/web/public/samples/*.result.json`, loaded instantly. `framingham-small` is a deliberately refused result shown by "See what LogitLab refuses". Nothing runs Python in version 1.
 - **The contract** is `apps/web/src/lib/report/types.ts` and `packages/engine/logitlab_engine/validate.py`. Change both together, and bump `SCHEMA_VERSION` for anything not purely additive. Rules: proportions are 0 to 1, no NaN or Infinity (use `null`), verdicts are data, curves are about 100 points, anything the UI computes live ships its ingredients.
+- **Dataset descriptions:** what is true of one dataset (its outcome, readable column names, units, how the file was prepared, its caveats) lives in `packages/engine/logitlab_engine/datasets/<id>.json`, loaded by `dataset.py` and passed to `run_analysis(..., dataset=)`. Nothing dataset-specific belongs in engine logic or `config.py`. The Kenya contraceptive survey is cleaned from the original Excel by `packages/engine/scripts/prep_contraceptives.py`. Its result is generated but not yet shown on the site (needs a source credit and a hero decision).
 - Generated files (`*.result.json`, `preview.generated.json`) are written by `packages/engine/scripts/build_fixture.py`. Never edit them by hand. The script validates the contract and runs the generated reproducible script against the CSV.
 - **Privacy is a public promise.** Keep the copy true to what the code does (see "Release scope"). In version 1 the site collects nothing and has no cookies or analytics.
 
@@ -152,6 +153,7 @@ Every override button in the report must work, **including on the Framingham sam
 
 - **Licence (reconsider):** there is no LICENSE file, so the code is not licensed for reuse. Said chose to leave it for now. Reconsider before sharing the repo more widely, or if anyone asks to reuse it. The Framingham CSV is not LogitLab's to license: its terms are the Kaggle page's.
 - **CSV terms (check):** the example CSV came from https://www.kaggle.com/datasets/aasheesh200/framingham-heart-study-dataset. The licence on that page was not checked (the page could not be fetched). Read it before relying on redistributing the CSV in the repo and on the site.
+- **Contraceptive survey (credit and placement):** Said confirmed the survey's terms allow public use. Still needed from him: the exact source credit for the footer and README, and where the second example button goes in the hero. Until then the survey is in `public/samples/` but not linked from the page.
 - **Version 2:** hosting for the FastAPI service (Render or another) and where it lives (probably `apps/api`).
 - **Version 2:** which two datasets join Framingham as examples.
 
