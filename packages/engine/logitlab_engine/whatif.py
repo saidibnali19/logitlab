@@ -27,8 +27,15 @@ def _snap(value: float, step: float) -> float:
 
 
 def whatif_block(
-    X: pd.DataFrame, terms: list[dict], fit: LogitFit, imputed: pd.DataFrame, raw: pd.DataFrame, profile: Profile
+    X: pd.DataFrame,
+    terms: list[dict],
+    fit: LogitFit,
+    imputed: pd.DataFrame,
+    raw: pd.DataFrame,
+    profile: Profile,
+    bases: dict | None = None,
 ) -> dict:
+    bases = bases or {}
     params = fit.params.to_dict()
     logit = float(params["const"])
     controls: list[dict] = []
@@ -48,7 +55,7 @@ def whatif_block(
         info = profile.info(column)
         first = group[0]
 
-        if first["kind"] == "continuous":
+        if first["kind"] in ("continuous", "spline"):
             observed = raw[column].dropna().astype(float)
             series = imputed[column].astype(float)
             step = _step(observed)
@@ -67,13 +74,18 @@ def whatif_block(
                 linked = {"column": indicator, "offValue": 0.0, "onValue": on_value}
                 default = on_value if binary_default(indicator) == 1 else 0.0
 
-            logit += float(params[first["name"]]) * default
-            controls.append(
-                {
-                    "column": column, "label": info.label, "kind": "slider", "unit": first["unit"],
-                    "min": low, "max": high, "step": step, "default": default, "options": None, "linked": linked,
-                }
-            )
+            control = {
+                "column": column, "label": info.label, "kind": "slider", "unit": profile.units.get(column),
+                "min": low, "max": high, "step": step, "default": default, "options": None, "linked": linked,
+            }
+            if column in bases:
+                # A curve: the browser rebuilds the three columns from these, so it needs the knots and scaling.
+                parts = [float(params[t["name"]]) for t in group]
+                logit += float((bases[column].columns(np.array([default])) @ np.array(parts))[0])
+                control["spline"] = {"terms": [t["name"] for t in group], **bases[column].to_dict()}
+            else:
+                logit += float(params[first["name"]]) * default
+            controls.append(control)
             continue
 
         if first["kind"] == "binary":

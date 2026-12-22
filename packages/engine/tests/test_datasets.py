@@ -8,6 +8,7 @@ import pandas as pd
 
 from helpers import ENGINE, SAMPLES, framingham
 from logitlab_engine.dataset import DatasetMeta
+from logitlab_engine.options import Options
 from logitlab_engine.pipeline import run_analysis
 from logitlab_engine.serialize import clean
 
@@ -49,6 +50,32 @@ class ContraceptiveSurvey(unittest.TestCase):
         log = {e["step"] + e["decision"]: e["reason"] for e in self.result["hygiene"]["decisionLog"]}
         duplicates = next(reason for key, reason in log.items() if "duplicate" in key)
         self.assertIn("different people", duplicates)
+
+
+class AgeCurveOnTheSurvey(unittest.TestCase):
+    """The case that motivated the remedy: use rises, peaks in the late twenties or thirties, then falls."""
+
+    @classmethod
+    def setUpClass(cls):
+        meta = DatasetMeta.load("contraceptives")
+        df = pd.read_csv(SAMPLES / "contraceptives.csv")
+        result, _ = run_analysis(
+            df, meta.name, "sample", csv_name="contraceptives.csv", dataset=meta, options=Options(spline=("age",))
+        )
+        cls.result = json.loads(json.dumps(clean(result)))
+        cls.straight = survey_result()
+
+    def test_the_curve_peaks_in_the_prime_childbearing_years(self):
+        curve = self.result["model"]["curves"][0]
+        self.assertTrue(25 <= curve["highest"]["x"] <= 35)
+        self.assertLess(curve["lowest"]["or"], 0.5)
+        self.assertLess(curve["pValue"], 0.001)
+        self.assertLess(curve["curvaturePValue"], 0.001)  # it is clearly not a straight line
+
+    def test_the_curve_fits_better_and_the_misfit_warning_goes(self):
+        self.assertLess(self.result["model"]["fit"]["aic"], self.straight["model"]["fit"]["aic"] - 100)
+        self.assertGreater(self.result["performance"]["calibration"]["hosmerLemeshow"]["pValue"], 0.05)
+        self.assertLess(self.straight["performance"]["calibration"]["hosmerLemeshow"]["pValue"], 0.05)
 
 
 class NothingIsAssumedFromFramingham(unittest.TestCase):

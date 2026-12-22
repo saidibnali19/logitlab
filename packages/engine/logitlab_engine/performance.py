@@ -14,6 +14,7 @@ from .fmt import fmt_p
 from .hygiene import Imputer
 from .logit import LogitFit, Refused, fit_logit
 from .profile import Profile
+from .spline import fit_bases
 
 
 def _sigmoid(z: np.ndarray) -> np.ndarray:
@@ -23,8 +24,10 @@ def _sigmoid(z: np.ndarray) -> np.ndarray:
 def _fit_and_predict(train: pd.DataFrame, other: pd.DataFrame, profile: Profile) -> tuple[LogitFit, np.ndarray]:
     """Learns the fill values on `train` only, fits the model there, and scores `other`."""
     imputer = Imputer.fit(train, profile)
-    X_train, _ = build_design(imputer.transform(train), profile)
-    X_other, _ = build_design(imputer.transform(other), profile)
+    filled_train = imputer.transform(train)
+    bases = fit_bases(filled_train, profile)
+    X_train, _ = build_design(filled_train, profile, bases)
+    X_other, _ = build_design(imputer.transform(other), profile, bases)
     X_other = X_other.reindex(columns=X_train.columns, fill_value=0.0)
     y_train = train[profile.target]
     fit = fit_logit(X_train, y_train)

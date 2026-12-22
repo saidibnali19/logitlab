@@ -144,6 +144,7 @@ class Profile:
     positive_value: object = None  # the raw outcome value counted as 1
     target_user: bool = False  # the visitor picked the outcome column
     units: dict[str, str] = field(default_factory=dict)  # column -> unit, from the dataset's description
+    spline: set[str] = field(default_factory=set)  # continuous predictors modelled with a curve at the visitor's request
     fill: dict[str, str] = field(default_factory=dict)  # column -> fill method the visitor chose
     cap: dict[str, tuple[float, float]] = field(default_factory=dict)  # column -> (low, high) fences when capping
     flags: list[dict] = field(default_factory=list)
@@ -205,13 +206,13 @@ def one_sided_outcome(series: pd.Series, y: pd.Series) -> tuple[int, int, int] |
 
 def _check_choices(df: pd.DataFrame, target: str, options: Options) -> None:
     """Every column a choice names must exist, and the outcome cannot be left out."""
-    named = [*options.exclude, *options.include, *options.fill, *options.reference]
+    named = [*options.exclude, *options.include, *options.spline, *options.fill, *options.reference]
     for name in named:
         if name not in df.columns:
             raise OptionsError(f"The column '{name}' does not exist in this file.")
     if target in options.exclude:
         raise OptionsError(f"'{target}' is the outcome, so it cannot be left out of the model.")
-    for name in (*options.fill, *options.reference):
+    for name in (*options.fill, *options.reference, *options.spline):
         if name == target:
             raise OptionsError(f"'{target}' is the outcome, so choices about filling or coding do not apply to it.")
 
@@ -241,6 +242,7 @@ def build_profile(
     columns: list[ColumnInfo] = []
     profile_flags: list[dict] = []  # leakage flags found while typing columns, before the predictors are known
     put_back: set[str] = set()
+    spline_columns: set[str] = set()
     for name in df.columns:
         series = df[name]
         distinct = int(series.dropna().nunique())
@@ -322,6 +324,12 @@ def build_profile(
                 f"columns against the reference level '{levels[0] if levels else ''}'."
             ),
         }
+        if name in options.spline:
+            if kind != "continuous":
+                raise OptionsError(f"'{name}' is not a continuous column, so it cannot be modelled with a curve.")
+            if name in options.exclude:
+                raise OptionsError(f"'{name}' cannot be both left out of the model and given a curve.")
+            spline_columns.add(name)
         if name in options.exclude:
             columns.append(
                 ColumnInfo(name, label, kind, "excluded", "You chose to leave this column out of the model.", "user", missing, distinct, levels, reference, auto_reference)
@@ -344,6 +352,7 @@ def build_profile(
         positive_value=positive_value,
         target_user=target_user,
         units=dict(meta.units),
+        spline=spline_columns,
     )
     profile.flags.extend(profile_flags)
     _add_flags(profile, df, y)

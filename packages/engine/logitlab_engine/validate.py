@@ -60,6 +60,10 @@ ITEMS: dict[tuple[str, ...], list[str]] = {
     ("performance", "thresholdTableCv"): ["threshold", "sensitivity", "specificity", "precision", "balancedAccuracy", "counts"],
     ("takeaways", "bullets"): ["level", "text", "topic"],
     ("whatIf", "controls"): ["column", "label", "kind", "unit", "min", "max", "step", "default", "options", "linked"],
+    ("model", "curves"): [
+        "column", "label", "terms", "statistic", "df", "pValue", "significant", "curvatureStatistic", "curvatureDf",
+        "curvaturePValue", "reference", "highest", "lowest", "curve", "interpretation", "basis",
+    ],
 }
 
 
@@ -150,6 +154,13 @@ def validate_result(result: dict) -> list[str]:
             errors.append("whatIf.covariance.matrix is not square over the model terms")
         if set(result["whatIf"]["betas"]) != set(expected[1:]):
             errors.append("whatIf.betas does not cover every model term")
+        for curve in result["model"].get("curves", []):
+            names = {t["name"] for t in result["model"]["terms"] if t["kind"] == "spline"}
+            if not set(curve["terms"]) <= names or len(curve["curve"]) < 2:
+                errors.append(f"model.curves '{curve['column']}' does not match the model's curve terms")
+        for control in result["whatIf"]["controls"]:
+            if "spline" in control and set(control["spline"]["terms"]) - set(expected[1:]):
+                errors.append(f"whatIf control '{control['column']}' names a curve term the model does not have")
         for h in result["eda"]["histograms"]:
             if len(h["edges"]) != len(h["negative"]) + 1 or len(h["negative"]) != len(h["positive"]):
                 errors.append(f"eda.histograms '{h['column']}' has mismatched bin lengths")

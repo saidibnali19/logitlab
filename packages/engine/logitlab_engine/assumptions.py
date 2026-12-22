@@ -25,7 +25,9 @@ def vif_table(X: pd.DataFrame, terms: list[dict]) -> list[dict]:
     rows = []
     for j, term in enumerate(terms):
         target = Z[:, j]
-        A = np.column_stack([np.ones(len(Z)), np.delete(Z, j, axis=1)])
+        # The parts of one curve overlap by construction, so each is judged against the other predictors only.
+        siblings = [i for i, t in enumerate(terms) if i != j and term["kind"] == "spline" and t["column"] == term["column"]]
+        A = np.column_stack([np.ones(len(Z)), np.delete(Z, [j, *siblings], axis=1)])
         beta, *_ = np.linalg.lstsq(A, target, rcond=None)
         residual = target - A @ beta
         total = float(((target - target.mean()) ** 2).sum())
@@ -37,7 +39,7 @@ def vif_table(X: pd.DataFrame, terms: list[dict]) -> list[dict]:
 
 def related_groups(X: pd.DataFrame, terms: list[dict]) -> list[list[str]]:
     """Connected groups of terms whose pairwise |correlation| reaches the threshold."""
-    names = [t["name"] for t in terms]
+    names = [t["name"] for t in terms if t["kind"] != "spline"]  # a curve's parts are tested together by the curve itself
     corr = X[names].corr().abs().to_numpy()
     position = {name: i for i, name in enumerate(names)}
     seen: set[str] = set()
@@ -109,7 +111,8 @@ def joint_tests(X: pd.DataFrame, terms: list[dict], fit: LogitFit, vif: list[dic
 
 def box_tidwell(X: pd.DataFrame, y: pd.Series, imputed: pd.DataFrame, profile: Profile) -> tuple[list[dict], dict[str, float]]:
     """Adds x·ln(x) for every continuous predictor and tests each added term (Wald)."""
-    continuous = [c for c in profile.predictors() if c.type == "continuous"]
+    # A curved predictor makes no straight-line assumption, so there is nothing to test for it.
+    continuous = [c for c in profile.predictors() if c.type == "continuous" and c.name not in profile.spline]
     if not continuous:
         return [], {}
     augmented = X.copy()
@@ -348,11 +351,22 @@ def build_assumptions(X: pd.DataFrame, y: pd.Series, terms: list[dict], imputed:
         detail += f" {join_labels(shifted)} contains zeros, so 1 was added before taking logarithms."
     if flagged:
         detail += " With thousands of rows this test detects even small curvature, so section 04 shows whether it matters."
+    curved = [profile.info(c.name).label for c in profile.predictors() if c.name in profile.spline]
+    if curved:
+        noun = "was" if len(curved) == 1 else "were"
+        detail += f" {join_labels(curved)} {noun} modelled with a curve, so no straight line is assumed for it and it was not tested."
+        if not flagged:
+            action = "remedy-applied"
+            text = f"{join_labels(curved)} is modelled with a curve, so no straight line is assumed." if len(curved) == 1 else (
+                f"{join_labels(curved)} are modelled with curves, so no straight line is assumed."
+            )
+            if bt:
+                text += f" No other continuous predictor is non-linear (smallest {fmt_p(min(r['pValue'] for r in bt))})."
     remedies = []
-    if flagged:
+    if flagged or curved:
         remedies = [
-            {"id": "keep-linear", "label": "Keep it linear and flag the caveat", "description": "The odds ratio is read as an average slope. This is the current model.", "applied": True},
-            {"id": "spline", "label": "Model it with a spline", "description": "A flexible curve; compared with the linear fit under 'Does it matter?'.", "applied": False},
+            {"id": "keep-linear", "label": "Keep it linear and flag the caveat", "description": "The odds ratio is read as an average slope. This is the current model.", "applied": not curved},
+            {"id": "spline", "label": "Model it with a spline", "description": "A flexible curve; compared with the linear fit under 'Does it matter?'.", "applied": bool(curved)},
             {"id": "log", "label": "Log-transform it", "description": "Often fixes right-skewed measures, but changes what an odds ratio means.", "applied": False},
         ]
     checks.append(_check("linearity", "Linearity in the logit", level, text, action, detail, remedies))

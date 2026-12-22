@@ -361,6 +361,17 @@ def hygiene_block(
                     "a different reference level",
                 )
 
+    for col in profile.predictors():
+        if col.name in profile.spline:
+            add(
+                "model",
+                f"Modelled '{col.label}' with a curve.",
+                "You chose a natural cubic spline instead of a straight line. It uses 3 degrees of freedom, so "
+                "'{0}' has one joint test and a drawn curve in place of a single odds ratio.".format(col.label),
+                "keeping it as a straight line",
+                automatic=False,
+            )
+
     # Verdict
     worst = max((m["fraction"] for m in missingness), default=0.0)
     if missingness:

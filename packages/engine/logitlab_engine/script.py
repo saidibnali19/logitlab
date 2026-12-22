@@ -81,6 +81,28 @@ def script_block(raw: pd.DataFrame, prepared, dataset_name: str, csv_name: str) 
         else:
             lines.append(f'df["{rule.column}"] = df["{rule.column}"].fillna({_value(rule.fill_value)})  # {rule.method}')
 
+    if prepared.bases:
+        lines += [
+            "",
+            "",
+            "def curve(x, knots, mean, sd):",
+            '    """A natural cubic spline basis: the variable itself plus two curvature columns, centred and scaled."""',
+            "    t = np.asarray(knots)",
+            "    k = len(t)",
+            "    cube = lambda v: np.clip(v, 0, None) ** 3",
+            "    scale = (t[-1] - t[0]) ** 2",
+            "    cols = [x]",
+            "    for j in range(k - 2):",
+            "        cols.append(",
+            "            (",
+            "                cube(x - t[j])",
+            "                - cube(x - t[k - 2]) * (t[k - 1] - t[j]) / (t[k - 1] - t[k - 2])",
+            "                + cube(x - t[k - 1]) * (t[k - 2] - t[j]) / (t[k - 1] - t[k - 2])",
+            "            )",
+            "            / scale",
+            "        )",
+            "    return (np.column_stack(cols) - np.asarray(mean)) / np.asarray(sd)",
+        ]
     lines += [
         "",
         "",
@@ -95,9 +117,21 @@ def script_block(raw: pd.DataFrame, prepared, dataset_name: str, csv_name: str) 
         'X = pd.DataFrame({"const": 1.0}, index=df.index)',
     ]
     continuous: list[str] = []
+    curved: list[str] = []
     for t in terms:
         column, name = t["column"], t["name"]
-        if t["kind"] == "continuous":
+        if t["kind"] == "spline":
+            part = int(name[-2]) - 1  # "age[curve 2]" -> 1
+            if part == 0:
+                basis = prepared.bases[column].to_dict()
+                lines.append(
+                    f'curve_{len(curved)} = curve(df["{column}"].astype(float).to_numpy(), '
+                    f'{basis["knots"]!r}, {basis["mean"]!r}, {basis["sd"]!r})'
+                    f"  # '{column}' is modelled with a curve, as you chose"
+                )
+                curved.append(column)
+            lines.append(f'X["{name}"] = curve_{curved.index(column)}[:, {part}]')
+        elif t["kind"] == "continuous":
             lines.append(f'X["{name}"] = df["{column}"].astype(float)')
             continuous.append(name)
         elif t["kind"] == "binary":

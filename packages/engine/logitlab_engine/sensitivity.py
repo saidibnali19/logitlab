@@ -12,48 +12,15 @@ from .fmt import fmt_p, join_labels
 from .logit import LogitFit, Refused, fit_logit
 from .model import odds_ratios
 from .profile import Profile
-
-
-# ───────────────────────── natural cubic spline ─────────────────────────
-
-
-def _spline_columns(x: np.ndarray, knots: np.ndarray) -> np.ndarray:
-    """Restricted cubic spline basis: the variable itself plus two curvature columns (3 df)."""
-    t = knots
-    k = len(t)
-    cube = lambda v: np.clip(v, 0, None) ** 3  # noqa: E731
-    scale = (t[-1] - t[0]) ** 2
-    cols = [x]
-    for j in range(k - 2):
-        h = (
-            cube(x - t[j])
-            - cube(x - t[k - 2]) * (t[k - 1] - t[j]) / (t[k - 1] - t[k - 2])
-            + cube(x - t[k - 1]) * (t[k - 2] - t[j]) / (t[k - 1] - t[k - 2])
-        ) / scale
-        cols.append(h)
-    return np.column_stack(cols)
-
-
-class _Spline:
-    """A fitted basis: knots plus the centring and scaling used to keep the optimiser stable."""
-
-    def __init__(self, values: np.ndarray):
-        self.knots = np.quantile(values, config.SPLINE_KNOT_QUANTILES)
-        raw = _spline_columns(values, self.knots)
-        self.mean, self.sd = raw.mean(axis=0), raw.std(axis=0)
-
-    def usable(self) -> bool:
-        return bool(np.all(np.diff(self.knots) > 0)) and bool(np.all(self.sd > 0))
-
-    def columns(self, values: np.ndarray) -> np.ndarray:
-        return (_spline_columns(values, self.knots) - self.mean) / self.sd
+from .spline import SplineBasis as _Spline
 
 
 # ───────────────────────── helpers ─────────────────────────
 
 
 def _std_ors(fit: LogitFit, terms: list[dict]) -> dict[str, float]:
-    return {name: o["std"][0] for name, o in odds_ratios(fit, terms).items()}
+    curve_free = [t for t in terms if t["kind"] != "spline"]  # a curve's parts have no odds ratio to compare
+    return {name: o["std"][0] for name, o in odds_ratios(fit, curve_free).items()}
 
 
 def _max_change(a: dict[str, float], b: dict[str, float]) -> tuple[float, str | None]:
@@ -167,7 +134,7 @@ def _complete_case(X, y, terms, fit, data, profile) -> dict | None:
     if cc is None:
         return None
 
-    cc_terms = [t for t in terms if t["name"] in usable]
+    cc_terms = [t for t in terms if t["name"] in usable and t["kind"] != "spline"]
     primary, other = odds_ratios(fit, cc_terms), odds_ratios(cc, cc_terms)
     rows, changed = [], []
     for t in cc_terms:

@@ -39,17 +39,18 @@ class Options:
     reference: Mapping[str, str] = field(default_factory=dict)  # categorical column -> reference level
     exclude: tuple[str, ...] = ()  # predictor columns to leave out of the model
     include: tuple[str, ...] = ()  # columns set aside for being filled in for one outcome only, put back
+    spline: tuple[str, ...] = ()  # continuous predictors to model with a curve instead of a straight line
 
     @classmethod
     def from_dict(cls, raw: Mapping | None) -> "Options":
         """Reads the JSON a client sends. Unknown keys are refused so a typo is never silently ignored."""
         raw = dict(raw or {})
-        known = {"target", "event", "fill", "capOutliers", "removeDuplicates", "reference", "exclude", "include"}
+        known = {"target", "event", "fill", "capOutliers", "removeDuplicates", "reference", "exclude", "include", "spline"}
         unknown = sorted(set(raw) - known)
         if unknown:
             raise OptionsError(f"Unknown choice(s): {', '.join(unknown)}.")
         lists = {}
-        for key in ("exclude", "include"):
+        for key in ("exclude", "include", "spline"):
             value = raw.get(key) or ()
             if isinstance(value, str) or not all(isinstance(c, str) for c in value):
                 raise OptionsError(f"'{key}' must be a list of column names.")
@@ -63,6 +64,7 @@ class Options:
             reference={k: str(v) for k, v in dict(raw.get("reference") or {}).items()},
             exclude=lists["exclude"],
             include=lists["include"],
+            spline=lists["spline"],
         )
 
     def is_default(self) -> bool:

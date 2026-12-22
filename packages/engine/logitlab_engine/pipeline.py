@@ -13,12 +13,13 @@ from .design import build_design
 from .eda import eda_block
 from .hygiene import Imputer, hygiene_block, outlier_fences
 from .logit import LogitFit
-from .model import model_block
+from .model import curve_blocks, model_block
 from .options import Options
 from .performance import performance_block
 from .profile import Profile, build_profile, choose_target, encode_target, glance_block
 from .script import script_block
 from .sensitivity import sensitivity_block
+from .spline import SplineBasis, fit_bases
 from .takeaways import refused_takeaways, takeaways_block
 from .whatif import whatif_block
 
@@ -42,6 +43,7 @@ class Prepared:
     automatic_imputer: Imputer | None = None  # what the automatic fill would have been
     automatic_target: str | None = None
     event_changed: bool = False
+    bases: dict[str, SplineBasis] | None = None  # knots for the columns modelled with a curve
 
 
 def _sorted_values(series: pd.Series) -> list:
@@ -159,7 +161,8 @@ def run_analysis(
         "choicesChanged": changed,
     }
 
-    prepared.design, prepared.terms = build_design(prepared.imputed, profile)
+    prepared.bases = fit_bases(prepared.imputed, profile)
+    prepared.design, prepared.terms = build_design(prepared.imputed, profile, prepared.bases)
     prepared.y = prepared.data[profile.target]
 
     assumptions, refusal, fit = build_assumptions(prepared.design, prepared.y, prepared.terms, prepared.imputed, profile)
@@ -183,12 +186,13 @@ def run_analysis(
             for c in profile.columns
             if c.role == "excluded" and c.role_source == "user"
         ]
-        result["model"] = model_block(fit, prepared.terms, prepared.y, outcome, exclusions)
+        curves = curve_blocks(fit, prepared.bases, prepared.imputed, profile, outcome)
+        result["model"] = model_block(fit, prepared.terms, prepared.y, outcome, exclusions, curves)
         result["sensitivity"] = sensitivity_block(
             prepared.design, prepared.y, prepared.terms, fit, prepared.imputed, prepared.data, profile, assumptions
         )
         result["performance"] = performance_block(prepared.data, profile)
-        result["whatIf"] = whatif_block(prepared.design, prepared.terms, fit, prepared.imputed, prepared.data, profile)
+        result["whatIf"] = whatif_block(prepared.design, prepared.terms, fit, prepared.imputed, prepared.data, profile, prepared.bases)
         result["takeaways"] = takeaways_block(result, dataset.caveats)
         result["takeaways"]["script"] = script_block(df, prepared, dataset_name, csv_name)
     else:

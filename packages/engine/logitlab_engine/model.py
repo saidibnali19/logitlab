@@ -8,6 +8,7 @@ from scipy.stats import chi2
 from . import config
 from .fmt import fmt_p
 from .logit import LogitFit
+from .spline import term_names
 
 
 def odds_ratios(fit: LogitFit, terms: list[dict]) -> dict[str, dict]:
@@ -71,7 +72,90 @@ def _reading(term: dict, o: dict, significant: bool, outcome: str) -> str:
     )
 
 
-def model_block(fit: LogitFit, terms: list[dict], y, outcome_label: str, exclusions: list[dict] | None = None) -> dict:
+def _wald(fit: LogitFit, names: list[str]) -> tuple[float, int, float]:
+    """Joint Wald test that every named coefficient is zero: (chi-square, df, p)."""
+    beta = fit.params[names].to_numpy(float)
+    cov = fit.cov.loc[names, names].to_numpy(float)
+    statistic = float(beta @ np.linalg.solve(cov, beta))
+    return statistic, len(names), float(chi2.sf(statistic, len(names)))
+
+
+def curve_blocks(fit: LogitFit, bases: dict, imputed, profile, outcome: str) -> list[dict]:
+    """One entry per predictor modelled with a curve: a joint test and the curve against a reference value."""
+    z = config.CONFIDENCE_Z
+    blocks = []
+    for col in profile.predictors():
+        if col.name not in bases:
+            continue
+        basis, names = bases[col.name], term_names(col.name)
+        values = imputed[col.name].to_numpy(float)
+        reference = float(np.median(values))
+        grid = np.linspace(np.quantile(values, 0.01), np.quantile(values, 0.99), config.CURVE_POINTS)
+
+        # Log-odds of each grid value against the reference value, with the interval from the joint covariance.
+        diff = basis.columns(grid) - basis.columns(np.array([reference]))
+        beta = fit.params[names].to_numpy(float)
+        cov = fit.cov.loc[names, names].to_numpy(float)
+        centre = diff @ beta
+        half = z * np.sqrt(np.einsum("ij,jk,ik->i", diff, cov, diff))
+        points = [
+            {"x": round(float(x), 4), "or": float(np.exp(c)), "lo": float(np.exp(c - h)), "hi": float(np.exp(c + h))}
+            for x, c, h in zip(grid, centre, half)
+        ]
+
+        statistic, df, p_value = _wald(fit, names)
+        bend_statistic, bend_df, bend_p = _wald(fit, names[1:])  # the two curvature parts only
+        high, low = points[int(np.argmax(centre))], points[int(np.argmin(centre))]
+        unit = profile.units.get(col.name)
+        at = lambda x: f"{round(x, 1):g}" + (f" {unit}" if unit else "")  # noqa: E731
+        significant = p_value < 0.05
+        if significant:
+            shape = (
+                "The curve is clearly not a straight line" if bend_p < 0.05 else "The curve is close to a straight line"
+            ) + f" ({fmt_p(bend_p)})."
+            reading = (
+                f"With the other predictors held fixed, the odds of {outcome} change with {col.label} along a curve, "
+                f"not one odds ratio (joint test: χ² = {statistic:.1f}, df = {df}, {fmt_p(p_value)}). "
+                f"Compared with {col.label} of {at(reference)}, the odds are highest at {at(high['x'])} "
+                f"(OR {high['or']:.2f}) and lowest at {at(low['x'])} (OR {low['or']:.2f}). {shape}"
+            )
+        else:
+            reading = (
+                f"There is no clear evidence that {col.label} is associated with {outcome} once the other predictors "
+                f"are accounted for (joint test: χ² = {statistic:.1f}, df = {df}, {fmt_p(p_value)}). "
+                "This does not prove it has no effect."
+            )
+        blocks.append(
+            {
+                "column": col.name,
+                "label": f"{col.label} (curve)",
+                "terms": names,
+                "statistic": statistic,
+                "df": df,
+                "pValue": p_value,
+                "significant": significant,
+                "curvatureStatistic": bend_statistic,
+                "curvatureDf": bend_df,
+                "curvaturePValue": bend_p,
+                "reference": reference,
+                "highest": {"x": high["x"], "or": high["or"]},
+                "lowest": {"x": low["x"], "or": low["or"]},
+                "curve": points,
+                "interpretation": reading,
+                "basis": basis.to_dict(),
+            }
+        )
+    return blocks
+
+
+def model_block(
+    fit: LogitFit,
+    terms: list[dict],
+    y,
+    outcome_label: str,
+    exclusions: list[dict] | None = None,
+    curves: list[dict] | None = None,
+) -> dict:
     n = len(y)
     events = float(y.sum())
     p0 = events / n
@@ -84,6 +168,8 @@ def model_block(fit: LogitFit, terms: list[dict], y, outcome_label: str, exclusi
     for t in terms:
         o = odds[t["name"]]
         significant = not (o["raw"][1] <= 1 <= o["raw"][2])
+        if t["kind"] == "spline":
+            significant = False  # a part of a curve has no meaning alone; the curve's joint test speaks for it
         coefficients.append(
             {
                 "term": t["name"],
@@ -99,18 +185,25 @@ def model_block(fit: LogitFit, terms: list[dict], y, outcome_label: str, exclusi
                 "orStdLo": o["std"][1],
                 "orStdHi": o["std"][2],
                 "significant": significant,
-                "interpretation": _reading(t, o, significant, outcome_label),
+                "interpretation": (
+                    f"One of three parts of the curve for {t['label'].split(' (curve')[0]}. "
+                    "Read the curve and its joint test, not this number alone."
+                    if t["kind"] == "spline"
+                    else _reading(t, o, significant, outcome_label)
+                ),
             }
         )
 
-    n_sig = sum(c["significant"] for c in coefficients)
-    n_not = len(coefficients) - n_sig
+    curves = curves or []
+    plain = [c for c, t in zip(coefficients, terms) if t["kind"] != "spline"]  # a curve counts once, below
+    n_sig = sum(c["significant"] for c in plain) + sum(c["significant"] for c in curves)
+    n_not = len(plain) + len(curves) - n_sig
     verdict = {
         "level": "info",
-        "text": f"{n_sig} of {len(coefficients)} terms show clear evidence of an association with the outcome; "
+        "text": f"{n_sig} of {n_sig + n_not} terms show clear evidence of an association with the outcome; "
         f"{n_not} do not. A term with no clear evidence stays in the model.",
     }
-    return {
+    block = {
         "verdict": verdict,
         "description": f"Unweighted logistic regression on all {n:,} rows",
         "intercept": float(fit.params.to_dict()["const"]),
@@ -127,3 +220,6 @@ def model_block(fit: LogitFit, terms: list[dict], y, outcome_label: str, exclusi
         "counts": {"significant": n_sig, "notSignificant": n_not},
         "exclusions": exclusions or [],
     }
+    if curves:  # only present when the visitor chose a curve, so a straight-line result is unchanged
+        block["curves"] = curves
+    return block

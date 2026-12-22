@@ -309,7 +309,8 @@ export type Term = {
   name: string; // e.g. "age", "education[2]"
   column: string;
   label: string;
-  kind: "continuous" | "binary" | "level";
+  /** "spline" is one of the three parts of a curve; read them through `Model.curves`, not one by one. */
+  kind: "continuous" | "binary" | "level" | "spline";
   reference: string | null; // reference level for level terms
   unit: string | null; // e.g. "mmHg"
   perUnit: string | null; // continuous only, e.g. "per year"
@@ -337,6 +338,30 @@ export type Coefficient = {
   interpretation: string;
 };
 
+/** The knots and scaling that rebuild a curve's three columns from one number. */
+export type SplineBasis = { knots: number[]; mean: number[]; sd: number[] };
+
+/** A predictor modelled with a curve: shown as one row with a joint test and a drawn curve. */
+export type CurveRow = {
+  column: string;
+  label: string; // e.g. "Age (curve)"
+  terms: string[]; // the three model terms that make up the curve
+  statistic: number; // joint Wald test that all three parts are zero
+  df: number;
+  pValue: number;
+  significant: boolean;
+  /** Joint test of the two curvature parts: is it really not a straight line? */
+  curvatureStatistic: number;
+  curvatureDf: number;
+  curvaturePValue: number;
+  reference: number; // the value the odds ratios are measured against (the median)
+  highest: { x: number; or: number };
+  lowest: { x: number; or: number };
+  curve: { x: number; or: number; lo: number; hi: number }[]; // about 50 points
+  interpretation: string;
+  basis: SplineBasis;
+};
+
 export type Model = {
   verdict: Verdict;
   description: string; // e.g. "Unweighted logistic regression on all 4,240 rows"
@@ -354,6 +379,8 @@ export type Model = {
   counts: { significant: number; notSignificant: number };
   /** Only columns the user chose to exclude. The tool never adds to this. */
   exclusions: { column: string; reason: string }[];
+  /** Present only when a predictor was modelled with a curve. Its three terms are not shown as odds ratios. */
+  curves?: CurveRow[];
 };
 
 // ───────────────────── 06 How well does it work? ─────────────────────
@@ -430,6 +457,8 @@ export type WhatIfControl = {
    * when it is switched on.
    */
   linked: { column: string; offValue: number; onValue: number } | null;
+  /** Present only for a curved predictor: the browser rebuilds its three columns from this. */
+  spline?: SplineBasis & { terms: string[] };
 };
 
 export type WhatIf = {

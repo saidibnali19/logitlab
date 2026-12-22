@@ -29,7 +29,8 @@ def takeaways_block(result: dict, extra_caveats: tuple[str, ...] = ()) -> dict:
     model, sens, perf = result["model"], result["sensitivity"], result["performance"]
     assumptions, positive = result["assumptions"], result["dataGlance"]["target"]["positiveLabel"]
     term_of = {t["name"]: t for t in model["terms"]}
-    coefficients = model["coefficients"]
+    curves = model.get("curves", [])
+    coefficients = [c for c in model["coefficients"] if term_of[c["term"]]["kind"] != "spline"]  # a curve is read as one
 
     significant = [c for c in coefficients if c["significant"]]
     significant.sort(key=lambda c: abs(np.log(c["orStd"])), reverse=True)
@@ -39,6 +40,16 @@ def takeaways_block(result: dict, extra_caveats: tuple[str, ...] = ()) -> dict:
     bullets: list[dict] = [
         {"level": "info", "text": _lead(c, term_of[c["term"]]), "topic": "finding"} for c in significant[:3]
     ]
+    for curve in curves:
+        if curve["significant"]:
+            bullets.append(
+                {
+                    "level": "info",
+                    "text": f"{curve['label']}: not a straight line. The odds are highest at {round(curve['highest']['x'], 1):g} and "
+                    f"lowest at {round(curve['lowest']['x'], 1):g} (joint test, {fmt_p(curve['pValue'])}).",
+                    "topic": "finding",
+                }
+            )
     if perf is not None:
         bullets.append({"level": perf["verdict"]["level"], "text": perf["verdict"]["text"], "topic": "performance"})
         calibration = perf["calibration"]["verdict"]
@@ -66,6 +77,7 @@ def takeaways_block(result: dict, extra_caveats: tuple[str, ...] = ()) -> dict:
         label = label_of.get(term_of[c["term"]]["column"], c["label"])
         if label not in unclear:
             unclear.append(label)
+    unclear += [label_of.get(c["column"], c["label"]) for c in curves if not c["significant"]]
     note = None
     if unclear:
         listed = unclear if len(unclear) <= 6 else unclear[:5] + [f"{len(unclear) - 5} more"]
@@ -86,7 +98,8 @@ def takeaways_block(result: dict, extra_caveats: tuple[str, ...] = ()) -> dict:
         if check["verdict"]["level"] == "warn":
             caveats.append(check["verdict"]["text"])
 
-    headline = f"{len(significant)} of {len(coefficients)} terms show clear evidence of an association with {positive}."
+    n_curves = sum(c["significant"] for c in curves)
+    headline = f"{len(significant) + n_curves} of {len(coefficients) + len(curves)} terms show clear evidence of an association with {positive}."
     if perf is not None:
         word, _ = discrimination_word(perf["auc"]["test"])
         headline += f" Discrimination is {word.lower()} (AUC {perf['auc']['test']:.2f})."
