@@ -40,4 +40,13 @@ Errors are `{"error": {"kind", "message"}}` with a plain-English message: `uploa
 
 ## Still to do
 
-Hosting is not decided (leaning Render). Measure peak memory on a 5 MB, 50,000-row file on the chosen host before relying on it.
+Hosting is not decided (leaning Render).
+
+Measured on a Windows development machine (the Python process, including about 100 MB of libraries):
+
+| File                    | Analysis time | Peak memory |
+| ----------------------- | ------------- | ----------- |
+| 3.1 MB, 50,000 x 12     | 1.5 s         | about 240 MB |
+| 4.8 MB, 15,000 x 60     | 6 s           | about 275 MB |
+
+That fits a 512 MB host with one analysis at a time, which is why `LOGITLAB_MAX_CONCURRENT` defaults to 1. Repeat the measurement on the chosen host: Linux memory use and a slower shared CPU will differ.
