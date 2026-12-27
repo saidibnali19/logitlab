@@ -1,11 +1,14 @@
 """Tests for the analysis service. Run from packages/engine: python -m unittest discover -s ../../apps/api/tests."""
 
+import asyncio
+import dataclasses
 import io
 import json
 import logging
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 API = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(API))
@@ -125,6 +128,65 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(r.headers.get("access-control-allow-origin"), "https://logitlab.vercel.app")
         r = client.get("/health", headers={"Origin": "https://evil.example"})
         self.assertIsNone(r.headers.get("access-control-allow-origin"))
+
+    def test_refusals_made_before_the_analysis_still_carry_cors_headers(self):
+        # A browser hides any answer without them, so an oversize file would read as "unreachable"
+        # instead of showing the plain-English reason.
+        origin = {"Origin": "https://logitlab.vercel.app", "Content-Type": "application/json"}
+        too_big = client.post("/analyse", content=b"x" * (main.MAX_BODY_BYTES + 10), headers=origin)
+        self.assertEqual(too_big.status_code, 413)
+        self.assertEqual(too_big.headers.get("access-control-allow-origin"), "https://logitlab.vercel.app")
+        bad = client.post("/analyse", content=b"{}", headers=origin)
+        self.assertEqual(bad.headers.get("access-control-allow-origin"), "https://logitlab.vercel.app")
+
+    def test_preflight_for_an_upload_is_allowed(self):
+        r = client.options(
+            "/analyse",
+            headers={
+                "Origin": "https://logitlab.vercel.app",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.headers.get("access-control-allow-origin"), "https://logitlab.vercel.app")
+
+    def test_answers_carry_plain_security_headers(self):
+        r = client.get("/health")
+        self.assertEqual(r.headers.get("x-content-type-options"), "nosniff")
+        self.assertEqual(r.headers.get("referrer-policy"), "no-referrer")
+
+    def test_a_busy_service_says_so_and_when_to_retry(self):
+        with mock.patch.object(main, "_wait_for_slot", mock.AsyncMock(return_value=False)):
+            r = client.post("/analyse", json={"sample": "framingham"})
+        self.assertEqual(r.status_code, 503)
+        self.assertEqual(r.json()["error"]["kind"], "busy")
+        self.assertIn("retry-after", r.headers)
+
+    def test_a_slot_is_given_back_after_a_failed_analysis(self):
+        client.post("/analyse", json={"csv": "PK\x03\x04"})
+        self.assertFalse(main._slots.locked())
+
+    def test_waiting_for_a_slot_gives_up_after_the_queue_time(self):
+        async def scenario() -> tuple[bool, bool, int]:
+            quick = dataclasses.replace(main.SETTINGS, queue_seconds=1)
+            with mock.patch.object(main, "_slots", asyncio.Semaphore(1)), mock.patch.object(main, "SETTINGS", quick):
+                first = await main._wait_for_slot()
+                second = await main._wait_for_slot()  # the only slot is taken: waits, then gives up
+                return first, second, main._waiting
+
+        first, second, waiting = asyncio.run(scenario())
+        self.assertTrue(first)
+        self.assertFalse(second)
+        self.assertEqual(waiting, 0)
+
+    def test_only_a_few_may_wait(self):
+        async def scenario() -> bool:
+            with mock.patch.object(main, "_slots", asyncio.Semaphore(1)), mock.patch.object(main, "_waiting", main.MAX_WAITING):
+                await main._slots.acquire()
+                return await main._wait_for_slot()  # refused at once: no timeout needed
+
+        self.assertFalse(asyncio.run(scenario()))
 
 
 if __name__ == "__main__":

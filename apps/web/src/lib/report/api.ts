@@ -1,4 +1,4 @@
-import { readResult, type LoadOutcome } from "./load";
+import { readResult, type LoadErrorKind, type LoadOutcome } from "./load";
 
 /** Where the analysis service lives. Unset in version 1, so nothing here can run by accident. */
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
@@ -32,10 +32,7 @@ export type ServiceOptions = {
   samples: string[];
 };
 
-function fail(
-  kind: "network" | "malformed" | "upload" | "choice" | "data" | "server",
-  message: string,
-): LoadOutcome {
+function fail(kind: LoadErrorKind, message: string): LoadOutcome {
   return { ok: false, error: { kind, message } };
 }
 
@@ -102,7 +99,7 @@ export async function analyse(
   if (!response.ok) {
     const error = (body as { error?: { kind?: string; message?: string } })
       ?.error;
-    const kinds = ["upload", "choice", "data", "server"] as const;
+    const kinds = ["upload", "choice", "data", "busy", "server"] as const;
     const kind = kinds.find((k) => k === error?.kind) ?? "server";
     return fail(
       kind,

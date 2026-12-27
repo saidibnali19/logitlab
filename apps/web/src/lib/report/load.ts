@@ -14,10 +14,11 @@ export type LoadErrorKind =
   | "malformed"
   | "version"
   // From the analysis service (version 2): an unreadable or oversize file, a choice that cannot
-  // be applied, data the engine refuses, and a fault on the service's side.
+  // be applied, data the engine refuses, a service busy with other files, and a fault on its side.
   | "upload"
   | "choice"
   | "data"
+  | "busy"
   | "server";
 export type LoadError = { kind: LoadErrorKind; message: string };
 

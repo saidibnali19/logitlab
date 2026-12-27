@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import os
 import re
 import sys
 from pathlib import Path
@@ -26,6 +25,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
+
+from settings import Settings
 
 # The engine is a sibling package in this repository, not an installed one.
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,18 +42,15 @@ from logitlab_engine.serialize import clean  # noqa: E402
 SAMPLES = ROOT / "apps" / "web" / "public" / "samples"
 # JSON escaping makes a body a little bigger than the CSV inside it.
 MAX_BODY_BYTES = int(config.UPLOAD_MAX_BYTES * 1.6)
-# The free tier has about 512 MB of memory, and an analysis needs a good share of it.
-MAX_CONCURRENT = int(os.environ.get("LOGITLAB_MAX_CONCURRENT", "1"))
-ORIGINS = [
-    o.strip()
-    for o in os.environ.get("LOGITLAB_ORIGINS", "http://localhost:3000,https://logitlab.vercel.app").split(",")
-    if o.strip()
-]
+# Read once, and checked now: a bad value stops the service at start-up with a plain message.
+SETTINGS = Settings.from_environment()
+# A request waiting for a free slot already holds its file in memory, so only a few may wait.
+MAX_WAITING = 3
 
 log = logging.getLogger("logitlab.api")
 app = FastAPI(title="LogitLab analysis service", docs_url=None, redoc_url=None, openapi_url=None)
-app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
-_slots = asyncio.Semaphore(MAX_CONCURRENT)
+_slots = asyncio.Semaphore(SETTINGS.max_concurrent)
+_waiting = 0
 
 
 class AnalyseRequest(BaseModel):
@@ -64,8 +62,12 @@ class AnalyseRequest(BaseModel):
     options: dict | None = None
 
 
-def _error(status: int, kind: str, message: str) -> JSONResponse:
-    return JSONResponse({"error": {"kind": kind, "message": message}}, status_code=status, headers={"Cache-Control": "no-store"})
+def _error(status: int, kind: str, message: str, headers: dict[str, str] | None = None) -> JSONResponse:
+    return JSONResponse(
+        {"error": {"kind": kind, "message": message}},
+        status_code=status,
+        headers={"Cache-Control": "no-store", **(headers or {})},
+    )
 
 
 def sample_ids() -> list[str]:
@@ -128,6 +130,30 @@ async def limit_body(request: Request, call_next):
     return await call_next(request)
 
 
+@app.middleware("http")
+async def harden(request: Request, call_next):
+    """Plain headers every answer should carry: the service only ever sends JSON."""
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    return response
+
+
+async def _wait_for_slot() -> bool:
+    """Waits a short while for a free analysis slot. False means the service is too busy right now."""
+    global _waiting
+    if _slots.locked() and _waiting >= MAX_WAITING:
+        return False
+    _waiting += 1
+    try:
+        await asyncio.wait_for(_slots.acquire(), timeout=SETTINGS.queue_seconds)
+        return True
+    except asyncio.TimeoutError:
+        return False
+    finally:
+        _waiting -= 1
+
+
 @app.post("/analyse")
 async def analyse(request: AnalyseRequest):
     if (request.sample is None) == (request.csv is None):
@@ -139,21 +165,41 @@ async def analyse(request: AnalyseRequest):
     except OptionsError as problem:
         return _error(422, "choice", str(problem))
 
-    async with _slots:
-        try:
-            result = await run_in_threadpool(_run, request, choices)
-        except UploadError as problem:
-            return _error(problem.status, "upload", str(problem))
-        except OptionsError as problem:
-            return _error(422, "choice", str(problem))
-        except ValueError as problem:
-            # The engine's own plain-English reasons, such as "no binary outcome". They may name a
-            # column, and go only to the sender: they are not logged.
-            return _error(422, "data", str(problem))
-        except Exception as problem:  # noqa: BLE001 - a service must not leak a traceback
-            log.error("analysis failed: %s", type(problem).__name__)
-            return _error(500, "server", "The analysis could not be completed. Check that the file is a CSV with a yes/no outcome column, then try again.")
+    if not await _wait_for_slot():
+        return _error(
+            503,
+            "busy",
+            "The service is analysing other files right now. Wait a moment and try again.",
+            {"Retry-After": str(SETTINGS.queue_seconds)},
+        )
+    try:
+        result = await run_in_threadpool(_run, request, choices)
+    except UploadError as problem:
+        return _error(problem.status, "upload", str(problem))
+    except OptionsError as problem:
+        return _error(422, "choice", str(problem))
+    except ValueError as problem:
+        # The engine's own plain-English reasons, such as "no binary outcome". They may name a
+        # column, and go only to the sender: they are not logged.
+        return _error(422, "data", str(problem))
+    except Exception as problem:  # noqa: BLE001 - a service must not leak a traceback
+        log.error("analysis failed: %s", type(problem).__name__)
+        return _error(500, "server", "The analysis could not be completed. Check that the file is a CSV with a yes/no outcome column, then try again.")
+    finally:
+        _slots.release()
     return JSONResponse(result, headers={"Cache-Control": "no-store"})
+
+
+# Added last, so it is the outermost layer: even the size refusal made by `limit_body` carries CORS
+# headers. Without them a browser hides the plain-English message and reports only "unreachable".
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=list(SETTINGS.origins),
+    allow_origin_regex=SETTINGS.origin_regex,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+    max_age=3600,
+)
 
 
 @app.exception_handler(RequestValidationError)
