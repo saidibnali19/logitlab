@@ -80,8 +80,8 @@ This is the plan for version 2, not current work. It keeps the rules the origina
 
 ### Uploads and the API
 
-- **A FastAPI service wraps the engine** and runs overrides and uploaded CSVs. Said chose FastAPI over running Python in the browser. It is not built.
-- Hosting is not decided (leaning Render). Whatever the host, the service must cope with a cold start (the page wakes it early and says so) and the memory that statsmodels and scikit-learn need.
+- **A FastAPI service wraps the engine** and runs overrides and uploaded CSVs. Said chose FastAPI over running Python in the browser. It is built (`apps/api`) and ready to deploy; the deploy itself is Said's step.
+- Hosting is Render (free plan, `render.yaml`). The service copes with a cold start (the page wakes it early and says so) and with the memory that statsmodels and scikit-learn need (one analysis at a time, a short queue, then "busy"). Its settings are read and checked once in `apps/api/settings.py` and listed in `apps/api/.env.example`. The build installs with `apps/api/constraints.txt`, the exact tested versions: change them only with both test suites and a regenerated sample. CORS must stay the outermost layer, or a browser hides the service's error messages. CI is `.github/workflows/ci.yml`.
 - **Privacy:** "processed in memory and never stored" becomes a real promise here. The API must be stateless: no database, no files written, no logging of file contents or column names. No analytics, no cookies.
 
 ### Three example datasets
@@ -114,6 +114,7 @@ Every override button in the report must work, **including on the Framingham sam
 - Engine: `packages/engine/.venv/Scripts/python.exe` from `packages/engine`. Prefix with `PYTHONIOENCODING=utf-8` on Windows.
   - `scripts/build_fixture.py` regenerates the sample results and runs every check.
   - `scripts/smoke_test.py` prints library versions and basic stats.
+  - `python -m unittest discover -s ../../apps/api/tests` runs the service tests (CORS, limits, privacy, settings, and `render.yaml` against the code); needs `apps/api/requirements-dev.txt`.
   - `python -m unittest discover -s tests` runs the engine tests (from `packages/engine`). They check the frozen Framingham result against the committed file and that every override is applied, logged and reproduced by the generated script. There is no pytest.
 - Before saying work is done: lint, type-check, `prettier --check`, a production build, and for UI changes look at it in a browser in light and dark and at phone width (320 to 1920, no horizontal overflow).
 - `npm run format:check` fails on a Windows checkout for reasons that are not real: working-tree files have CRLF endings (`core.autocrlf`) and the untracked `.claude/` skill files are flagged. Check what you touched with `npx prettier --check <paths> --end-of-line auto`.
@@ -154,7 +155,6 @@ Every override button in the report must work, **including on the Framingham sam
 - **Licence (reconsider):** there is no LICENSE file, so the code is not licensed for reuse. Said chose to leave it for now. Reconsider before sharing the repo more widely, or if anyone asks to reuse it. The Framingham CSV is not LogitLab's to license: its terms are the Kaggle page's.
 - **CSV terms (check):** the example CSV came from https://www.kaggle.com/datasets/aasheesh200/framingham-heart-study-dataset. The licence on that page was not checked (the page could not be fetched). Read it before relying on redistributing the CSV in the repo and on the site.
 - **Contraceptive survey (credit and placement):** Said confirmed the survey's terms allow public use. Still needed from him: the exact source credit for the footer and README, and where the second example button goes in the hero. Until then the survey is in `public/samples/` but not linked from the page.
-- **Version 2:** hosting for the FastAPI service (Render or another) and where it lives (probably `apps/api`).
 - **Version 2:** which two datasets join Framingham as examples.
 
 @apps/web/AGENTS.md
