@@ -82,6 +82,10 @@ export type DataGlance = {
     negativeLabel: string;
     positiveLabel: string;
     counts: { negative: number; positive: number };
+    /** Every column with exactly two values, so any of them may be chosen as the outcome. */
+    candidates: { name: string; label: string }[];
+    /** The outcome's two values: the one counted as the event first. `level` is what the engine accepts. */
+    events: { level: string; label: string; isEvent: boolean }[];
   };
   flags: DataFlag[];
 };

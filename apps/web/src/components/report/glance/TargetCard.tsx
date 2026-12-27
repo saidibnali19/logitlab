@@ -1,3 +1,4 @@
+import { OutcomeChoice } from "@/components/report/glance/OutcomeChoice";
 import { formatInt, formatPercent } from "@/lib/format";
 import type { DataGlance } from "@/lib/report/types";
 
@@ -26,6 +27,8 @@ export function TargetCard({
         </h3>
       </div>
       <p className="text-ink-muted mt-1 text-sm">{target.reason}</p>
+      {/* Present only when the analysis service is on. */}
+      <OutcomeChoice target={target} />
 
       <div
         role="img"
