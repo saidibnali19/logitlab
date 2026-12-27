@@ -153,6 +153,11 @@ def column_toggle(col: ColumnInfo) -> str | None:
     return None
 
 
+def outcome_words(label: str, value: str) -> str:
+    """How an outcome value reads in a sentence. A bare 0 or 1 says nothing, so it is tied to the column."""
+    return f"{label} = {value}" if value in ("0", "1") else value
+
+
 def outcome_columns(df: pd.DataFrame) -> list[str]:
     """Every column that could be the outcome: those with exactly two distinct values (gaps aside)."""
     return [c for c in df.columns if df[c].dropna().nunique() == 2]
@@ -396,8 +401,8 @@ def build_profile(
         columns=columns,
         target=target,
         target_reason=target_reason,
-        negative_label=negative,
-        positive_label=positive,
+        negative_label=outcome_words(pretty(target, meta.labels), negative),
+        positive_label=outcome_words(pretty(target, meta.labels), positive),
         counts={"negative": int((y == 0).sum()), "positive": int((y == 1).sum())},
         positive_value=positive_value,
         target_user=target_user,

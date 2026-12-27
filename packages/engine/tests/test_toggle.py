@@ -84,6 +84,11 @@ class OutcomeOffer(unittest.TestCase):
         self.assertNotEqual(roles["TenYearCHD"], "target")
         self.assertEqual(result["meta"]["choicesChanged"], 1)
 
+    def test_the_datasets_words_for_its_own_outcome_are_not_borrowed_by_another(self):
+        target = analyse(options=Options(target="diabetes"))["dataGlance"]["target"]
+        self.assertNotIn("CHD", target["positiveLabel"] + target["negativeLabel"])
+        self.assertEqual(target["events"][0]["label"], target["positiveLabel"])
+
 
 class ReferenceOffer(unittest.TestCase):
     def choices(self, result: dict) -> dict:

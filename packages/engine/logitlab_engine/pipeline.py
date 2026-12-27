@@ -98,7 +98,10 @@ def prepare(
     dropped = int(data[name].isna().sum())
     data = data[data[name].notna()].reset_index(drop=True)
 
-    y, negative, positive, positive_value = encode_target(data[name], name, options.event, meta.target_labels)
+    # The dataset's words for the two outcomes describe the outcome it was prepared around (the one
+    # chosen automatically), not a different column the visitor picked.
+    words = meta.target_labels if automatic is not None and name == automatic[0] else None
+    y, negative, positive, positive_value = encode_target(data[name], name, options.event, words)
     event_changed = options.event is not None and positive_value != _sorted_values(data[name])[1]
     data[name] = y.astype(int)
 
