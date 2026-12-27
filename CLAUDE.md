@@ -13,7 +13,7 @@ What that means in the code today:
 
 - No switched-off controls and no upload zone. The hero has a static "Version 2" card instead of a file input.
 - The decision log shows each `alternative` as plain text ("Alternative considered: …"), and `CheckCard` shows `remedies` as plain text. They never become buttons in version 1.
-- One line says what version 2 adds: `SITE.v2Line` in `apps/web/src/lib/site.ts`. Use it word for word wherever the UI or README mentions version 2. Once uploads are switched on, `PLAN_LINE` swaps it for `SITE.laterLine`, which names only what is still to come (changing choices).
+- One line says what version 2 adds: `SITE.v2Line` in `apps/web/src/lib/site.ts`. Use it word for word wherever the UI or README mentions version 2. Once uploads are switched on, `PLAN_LINE` swaps it for `SITE.changeLine` (what works now), and `ROADMAP_LINE` becomes null because nothing is left to promise.
 - Privacy copy describes what the running configuration does (`PrivacyDetails` switches on `API_ENABLED`). Version 1: no file is read, nothing is sent, no cookies or analytics, and the light or dark theme choice is kept in the browser. With the service on: an uploaded file is sent to it, analysed in memory and never stored, nothing about it is logged, and opening the page asks the service to wake. Keep the copy true to the code.
 - Every number on the page comes from the result file. Do not hard-code a count in copy (Group 3's report says 4,238 records, the example has 4,240 rows).
 

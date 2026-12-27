@@ -1,6 +1,6 @@
 import { Info } from "lucide-react";
 
-import { PLAN_LINE } from "@/lib/site";
+import { ROADMAP_LINE } from "@/lib/site";
 
 export function LimitsNote() {
   return (
@@ -9,7 +9,7 @@ export function LimitsNote() {
       <span>
         LogitLab supports binary outcomes only. It is a learning and portfolio
         project, not a clinical tool, so its output should not inform medical
-        decisions. {PLAN_LINE}
+        decisions. {ROADMAP_LINE}
       </span>
     </p>
   );

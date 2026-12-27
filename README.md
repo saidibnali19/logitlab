@@ -8,12 +8,12 @@ A guided binary logistic regression, end to end. LogitLab cleans the data, tests
 
 ## Status
 
-- **Version 1 (live now):** a complete, guided analysis of one prepared example, the Framingham Heart Study dataset, with all eight report sections working. A second example, "See what LogitLab refuses", shows the engine stopping on purpose.
-- **Version 2 (built, switched on when the analysis service is deployed):** the Python engine behind a small FastAPI service ([apps/api](apps/api)), so a visitor can analyse their own CSV. The live site stays at version 1 until the web app is given the service's address (`NEXT_PUBLIC_API_URL`), so it never offers an upload that cannot work.
+- **Version 1 (live now):** a complete, guided analysis of one prepared example, the Framingham Heart Study dataset, with all eight report sections working. "See what LogitLab refuses" shows the engine stopping on purpose.
+- **Version 2 (built, switched on when the analysis service is deployed):** the Python engine behind a small FastAPI service ([apps/api](apps/api)), so a visitor can analyse their own CSV. The live site stays at version 1 until the web app is given the service's address (`NEXT_PUBLIC_API_URL`), so it never offers an upload that cannot work. With the service on, a visitor can also change the choices LogitLab made: leave a column out, cap or keep unusual values, remove or keep duplicate rows, switch how gaps are filled, pick a reference level, pick the outcome and which value is the event, and apply a spline or log remedy to a column flagged as non-linear. Each is offered by the engine, re-runs the same data, is recorded in the decision log, and "Back to the automatic choices" undoes them. A second example, a Kenyan contraceptive-use survey, joins Framingham in the hero.
 
 > Planned for version 2: analysing your own CSV, and changing any choice LogitLab made.
 
-Once the service is on, the upload card replaces the "Version 2" card and the line becomes: "Planned for a later version: changing any choice LogitLab made."
+Once the service is on, the upload card replaces the "Version 2" card, the roadmap line disappears (nothing is left to promise) and the decision log says instead: "Where the report shows a button, you can switch to the alternative, and go back to the automatic choices at any time."
 
 Nothing in version 1 runs Python at request time: the example results are generated ahead of time by the engine and shown by the web app.
 
@@ -156,11 +156,13 @@ Other root commands: `npm run build`, `npm run lint`.
 - It is a learning and portfolio project, not a clinical tool. Its output should not inform medical decisions.
 - Independence of rows is assumed, not tested.
 - The example model learns from one dataset. Check any model like it on other populations before relying on it.
-- Version 1 analyses the prepared example only.
+- Version 1 analyses the prepared example only. With the service on, a file is limited to 5 MB, 50,000 rows and 60 columns.
 
 ## Data and credit
 
 The example data is the Framingham Heart Study dataset as shared on [Kaggle](https://www.kaggle.com/datasets/aasheesh200/framingham-heart-study-dataset): a publicly available, de-identified dataset, used here for academic research. The CSV is in the repository ([framingham.csv](apps/web/public/samples/framingham.csv)) so the example and the reproducible script can be run. Its terms are those of the page it came from. Credit for the study goes to the Framingham Heart Study and its participants.
+
+The second example is a survey of contraceptive use in Kenya, cleaned for this project by [prep_contraceptives.py](packages/engine/scripts/prep_contraceptives.py) (the script lists how many rows each step removed). **[Source credit for the survey to be added.]** It is a placeholder for the wording the author will write; the same placeholder is in the site footer.
 
 ## Where it came from
 

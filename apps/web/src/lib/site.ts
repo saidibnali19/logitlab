@@ -9,8 +9,9 @@ export const SITE = {
   /** The one line that says what version 2 adds. Use it word for word wherever the page mentions version 2. */
   v2Line:
     "Planned for version 2: analysing your own CSV, and changing any choice LogitLab made.",
-  /** Used instead of `v2Line` once uploads work: what is still planned. */
-  laterLine: "Planned for a later version: changing any choice LogitLab made.",
+  /** Used instead of `v2Line` once the service is on, when choices can be changed: nothing is left to promise. */
+  changeLine:
+    "Where the report shows a button, you can switch to the alternative, and go back to the automatic choices at any time.",
   /** Where the example CSV came from, so the footer and README can credit it. */
   dataSource: {
     name: "Kaggle",
@@ -32,5 +33,8 @@ export const SITE = {
   },
 } as const;
 
-/** What the page says is still to come: it depends on whether uploads are switched on. */
-export const PLAN_LINE = API_ENABLED ? SITE.laterLine : SITE.v2Line;
+/** What the decision log says about choices: a promise in version 1, what works once the service is on. */
+export const PLAN_LINE = API_ENABLED ? SITE.changeLine : SITE.v2Line;
+
+/** What is still to come. Nothing is, once the service is on, so the page says no more about it. */
+export const ROADMAP_LINE = API_ENABLED ? null : SITE.v2Line;
