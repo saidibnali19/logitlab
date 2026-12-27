@@ -13,7 +13,7 @@ from scipy.stats import chi2
 from . import config
 from .fmt import fmt_p, join_labels
 from .logit import LogitFit, Refused, fit_logit
-from .profile import Profile
+from .profile import LOG_PREFIX, Profile
 
 
 # ───────────────────────── individual computations ─────────────────────────
@@ -151,6 +151,20 @@ def cooks_distance(X: pd.DataFrame, y: pd.Series, fit: LogitFit) -> np.ndarray:
 
 
 # ───────────────────────── the block ─────────────────────────
+
+
+def _remedy(id_: str, label: str, description: str, applied: bool, columns: list[dict] | None = None) -> dict:
+    """A remedy the report names. `columns` are the columns it can be switched on or off for, each saying
+    which choice to set, so the page offers a control without knowing what the remedy is."""
+    return {"id": id_, "label": label, "description": description, "applied": applied, "columns": columns or []}
+
+
+def _switch(profile: Profile, column: str, option: str, on: bool, applied: bool, action: str) -> dict:
+    """One column a remedy can be applied to: `option` is the choice to change, `on` the value to set,
+    and `action` the words for the button (or, once applied, for the badge)."""
+    # A logged column is named "Log of Age"; the buttons talk about the column itself.
+    label = profile.info(column).label.removeprefix(LOG_PREFIX)
+    return {"column": column, "label": label, "option": option, "set": on, "applied": applied, "action": action.format(label=label)}
 
 
 def _check(id_: str, title: str, level: str, text: str, action: str, detail: str, remedies: list[dict] | None = None) -> dict:
@@ -323,8 +337,8 @@ def build_assumptions(X: pd.DataFrame, y: pd.Series, terms: list[dict], imputed:
     remedies = []
     if level == "warn":
         remedies = [
-            {"id": "joint-test", "label": "Read related predictors as a set", "description": "Use the joint test for each group instead of reading single odds ratios.", "applied": True},
-            {"id": "exclude-one", "label": "Exclude one yourself", "description": "Only you can remove a predictor; do it in section 01 if a pair is truly redundant.", "applied": bool(left_out)},
+            _remedy("joint-test", "Read related predictors as a set", "Use the joint test for each group instead of reading single odds ratios.", True),
+            _remedy("exclude-one", "Exclude one yourself", "Only you can remove a predictor; do it in section 01 if a pair is truly redundant.", bool(left_out)),
         ]
         if left_out:
             action = "remedy-applied"
@@ -375,11 +389,36 @@ def build_assumptions(X: pd.DataFrame, y: pd.Series, terms: list[dict], imputed:
             if bt:
                 text += f" No other continuous predictor is non-linear (smallest {fmt_p(min(r['pValue'] for r in bt))})."
     remedies = []
-    if flagged or curved:
+    logged = [c.label for c in profile.predictors() if c.name in profile.log]
+    if logged:
+        noun = "was" if len(logged) == 1 else "were"
+        detail += f" {join_labels(logged)} {noun} replaced by its logarithm at your choice; the test above is of the logged values."
+        if not flagged and action == "kept":
+            action = "remedy-applied"
+            text += f" {join_labels(logged)} {noun} log-transformed, as you chose."
+    if flagged or curved or logged:
+        curved_names = [c.name for c in profile.predictors() if c.name in profile.spline]
+        logged_names = [c.name for c in profile.predictors() if c.name in profile.log]
+        # A column already on the log scale cannot also be given a curve, so only the others are offered one.
+        flagged_names = [row["column"] for row in flagged if row["column"] not in profile.log]
         remedies = [
-            {"id": "keep-linear", "label": "Keep it linear and flag the caveat", "description": "The odds ratio is read as an average slope. This is the current model.", "applied": not curved},
-            {"id": "spline", "label": "Model it with a spline", "description": "A flexible curve; compared with the linear fit under 'Does it matter?'.", "applied": bool(curved)},
-            {"id": "log", "label": "Log-transform it", "description": "Often fixes right-skewed measures, but changes what an odds ratio means.", "applied": False},
+            _remedy(
+                "keep-linear", "Keep it linear and flag the caveat",
+                "The odds ratio is read as an average slope." + ("" if curved or logged else " This is the current model."),
+                not curved and not logged,
+                [_switch(profile, c, "spline", False, False, "Keep {label} linear") for c in curved_names]
+                + [_switch(profile, c, "log", False, False, "Keep {label} on its original scale") for c in logged_names],
+            ),
+            _remedy(
+                "spline", "Model it with a spline", "A flexible curve; compared with the linear fit under 'Does it matter?'.", bool(curved),
+                [_switch(profile, c, "spline", True, False, "Model {label} with a spline") for c in flagged_names]
+                + [_switch(profile, c, "spline", True, True, "{label}: a spline is applied") for c in curved_names],
+            ),
+            _remedy(
+                "log", "Log-transform it", "Often fixes right-skewed measures, but changes what an odds ratio means.", bool(logged),
+                [_switch(profile, c, "log", True, False, "Log-transform {label}") for c in flagged_names]
+                + [_switch(profile, c, "log", True, True, "{label}: log-transformed") for c in logged_names],
+            ),
         ]
     checks.append(_check("linearity", "Linearity in the logit", level, text, action, detail, remedies))
 

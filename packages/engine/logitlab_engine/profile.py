@@ -20,6 +20,10 @@ def pretty(name: str, labels: dict[str, str] | None = None) -> str:
     return spaced.capitalize()
 
 
+# What a log-transformed column is called, so its odds ratios are never read as the original's.
+LOG_PREFIX = "Log of "
+
+
 def level_text(value) -> str:
     if isinstance(value, (float, np.floating)) and float(value).is_integer():
         return str(int(value))
@@ -200,6 +204,7 @@ class Profile:
     event_levels: tuple[str, str] = ("", "")  # the outcome's (non-event, event) values, as text
     units: dict[str, str] = field(default_factory=dict)  # column -> unit, from the dataset's description
     spline: set[str] = field(default_factory=set)  # continuous predictors modelled with a curve at the visitor's request
+    log: dict[str, float] = field(default_factory=dict)  # column -> amount added before taking the logarithm
     fill: dict[str, str] = field(default_factory=dict)  # column -> fill method the visitor chose
     cap: dict[str, tuple[float, float]] = field(default_factory=dict)  # column -> (low, high) fences when capping
     flags: list[dict] = field(default_factory=list)
@@ -261,13 +266,13 @@ def one_sided_outcome(series: pd.Series, y: pd.Series) -> tuple[int, int, int] |
 
 def _check_choices(df: pd.DataFrame, target: str, options: Options) -> None:
     """Every column a choice names must exist, and the outcome cannot be left out."""
-    named = [*options.exclude, *options.include, *options.spline, *options.fill, *options.reference]
+    named = [*options.exclude, *options.include, *options.spline, *options.log, *options.fill, *options.reference]
     for name in named:
         if name not in df.columns:
             raise OptionsError(f"The column '{name}' does not exist in this file.")
     if target in options.exclude:
         raise OptionsError(f"'{target}' is the outcome, so it cannot be left out of the model.")
-    for name in (*options.fill, *options.reference, *options.spline):
+    for name in (*options.fill, *options.reference, *options.spline, *options.log):
         if name == target:
             raise OptionsError(f"'{target}' is the outcome, so choices about filling or coding do not apply to it.")
 
@@ -303,6 +308,8 @@ def build_profile(
         distinct = int(series.dropna().nunique())
         missing = int(series.isna().sum())
         label = pretty(name, meta.labels)
+        if name in options.log:
+            label = LOG_PREFIX + label
 
         if name == target:
             columns.append(
@@ -379,6 +386,13 @@ def build_profile(
                 f"columns against the reference level '{levels[0] if levels else ''}'."
             ),
         }
+        if name in options.log:
+            if kind != "continuous":
+                raise OptionsError(f"'{name}' is not a continuous column, so it cannot be log-transformed.")
+            if name in options.exclude:
+                raise OptionsError(f"'{name}' cannot be both left out of the model and log-transformed.")
+            if name in options.spline:
+                raise OptionsError(f"'{name}' cannot be both log-transformed and given a curve. Choose one.")
         if name in options.spline:
             if kind != "continuous":
                 raise OptionsError(f"'{name}' is not a continuous column, so it cannot be modelled with a curve.")
@@ -406,7 +420,8 @@ def build_profile(
         counts={"negative": int((y == 0).sum()), "positive": int((y == 1).sum())},
         positive_value=positive_value,
         target_user=target_user,
-        units=dict(meta.units),
+        # A logarithm has no unit, so a unit from the dataset's description would be wrong for it.
+        units={k: v for k, v in meta.units.items() if k not in options.log},
         spline=spline_columns,
     )
     profile.flags.extend(profile_flags)

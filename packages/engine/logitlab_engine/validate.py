@@ -130,6 +130,11 @@ def validate_result(result: dict) -> list[str]:
     flagged = ((result.get("hygiene") or {}).get("outlierPolicy") or {}).get("flagged") or []
     for i, item in enumerate(flagged[:3]):
         _missing(item, ["column", "label", "count"], f"hygiene.outlierPolicy.flagged[{i}]", errors)
+    for check in ((result.get("assumptions") or {}).get("checks") or []):
+        for remedy in check.get("remedies") or []:
+            _missing(remedy, ["id", "label", "description", "applied", "columns"], f"assumptions.checks[{check.get('id')}].remedies", errors)
+            for entry in remedy.get("columns") or []:
+                _missing(entry, ["column", "label", "option", "set", "applied", "action"], f"remedy '{remedy.get('id')}' column", errors)
     eda = result.get("eda") or {}
     for field, value_key in (("categorical", "fraction"), ("outcomeRates", "rate")):
         for i, entry in enumerate((eda.get(field) or [])[:3]):

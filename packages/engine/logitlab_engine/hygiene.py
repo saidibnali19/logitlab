@@ -383,6 +383,17 @@ def hygiene_block(
                 )
 
     for col in profile.predictors():
+        if col.name in profile.log:
+            shift = profile.log[col.name]
+            add(
+                "model",
+                f"Used the natural logarithm of the column behind '{col.label}', instead of the column itself.",
+                "You chose a log transform. It often straightens a right-skewed predictor, but its odds ratio then "
+                "compares ratios of the original values, not differences."
+                + (f" The column has values of zero or below, so {shift:g} was added to every value first." if shift else ""),
+                "keeping it on its original scale",
+                automatic=False,
+            )
         if col.name in profile.spline:
             add(
                 "model",

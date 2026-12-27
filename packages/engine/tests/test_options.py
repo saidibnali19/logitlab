@@ -114,6 +114,42 @@ class Capping(ScriptReproduces, unittest.TestCase):
         self.assertScriptMatches(capped)
 
 
+class LogTransform(ScriptReproduces, unittest.TestCase):
+    def test_a_logged_column_is_modelled_on_the_log_scale_and_the_script_agrees(self):
+        default, logged = analyse(), analyse(options=Options(log=("glucose",)))
+        info = {c["name"]: c for c in logged["dataGlance"]["columns"]}
+        self.assertEqual(info["glucose"]["label"], "Log of Glucose")
+        self.assertEqual(logged["meta"]["choicesChanged"], 1)
+        self.assertEqual((changed_entries(logged)[0]["step"], changed_entries(logged)[0]["automatic"]), ("model", False))
+        before = {c["term"]: c["orRaw"] for c in default["model"]["coefficients"]}
+        after = {c["term"]: c["orRaw"] for c in logged["model"]["coefficients"]}
+        self.assertNotAlmostEqual(before["glucose"], after["glucose"], places=3)
+        self.assertEqual(logged["meta"]["rows"], default["meta"]["rows"])
+        self.assertScriptMatches(logged)
+
+    def test_a_column_with_zeros_is_shifted_first_and_says_so(self):
+        logged = analyse(options=Options(log=("cigsPerDay",)))
+        self.assertIn("was added to every value first", changed_entries(logged)[0]["reason"])
+        self.assertScriptMatches(logged)
+
+    def test_it_combines_with_capping_and_the_script_still_agrees(self):
+        both = analyse(options=Options(log=("glucose",), cap_outliers=True))
+        self.assertEqual(both["meta"]["choicesChanged"], 2)
+        self.assertScriptMatches(both)
+
+    def test_what_cannot_be_logged_is_refused_in_plain_words(self):
+        def refused(**choices) -> str:
+            with self.assertRaises(ValueError) as caught:
+                run_analysis(framingham(), "F", "sample", options=Options(**choices))
+            return str(caught.exception)
+
+        self.assertIn("continuous", refused(log=("male",)))
+        self.assertIn("outcome", refused(log=("TenYearCHD",)))
+        self.assertIn("both", refused(log=("age",), spline=("age",)))
+        self.assertIn("both", refused(log=("age",), exclude=("age",)))
+        self.assertIn("does not exist", refused(log=("nope",)))
+
+
 class Duplicates(ScriptReproduces, unittest.TestCase):
     def test_removing_duplicates_restores_the_original_rows(self):
         doubled = pd.concat([framingham(), framingham().head(40)], ignore_index=True)

@@ -60,6 +60,11 @@ def script_block(raw: pd.DataFrame, prepared, dataset_name: str, csv_name: str) 
         "y = (df[TARGET] == POSITIVE).astype(int)",
         "",
     ]
+    if profile.log:
+        lines.append("# You chose to log-transform these columns (section 02's decision log).")
+        for column, shift in profile.log.items():
+            lines.append(f'df["{column}"] = np.log(df["{column}"].astype(float) + {shift!r})')
+        lines.append("")
     if profile.cap:
         lines.append("# You chose to cap unusual values at the 1.5 x IQR fences (section 02's decision log).")
         for column, (low, high) in profile.cap.items():

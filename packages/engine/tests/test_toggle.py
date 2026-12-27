@@ -90,6 +90,46 @@ class OutcomeOffer(unittest.TestCase):
         self.assertEqual(target["events"][0]["label"], target["positiveLabel"])
 
 
+def survey(options=None) -> dict:
+    """The Kenyan survey example, whose age is flagged as non-linear (Framingham has nothing flagged)."""
+    import json
+
+    import pandas as pd
+
+    from helpers import SAMPLES, clean, run_analysis
+    from logitlab_engine.dataset import DatasetMeta
+
+    meta = DatasetMeta.load("contraceptives")
+    df = pd.read_csv(SAMPLES / "contraceptives.csv")
+    result, _ = run_analysis(df, meta.name, "sample", csv_name="contraceptives.csv", options=options, dataset=meta)
+    return json.loads(json.dumps(clean(result)))
+
+
+class RemedyOffer(unittest.TestCase):
+    def linearity(self, result: dict) -> dict:
+        return {r["id"]: r for c in result["assumptions"]["checks"] if c["id"] == "linearity" for r in c["remedies"]}
+
+    def test_a_flagged_column_is_offered_a_curve_and_then_the_way_back(self):
+        before = self.linearity(survey())
+        flagged = [e["column"] for e in before["spline"]["columns"] if not e["applied"]]
+        self.assertTrue(flagged, "the survey's age is flagged as non-linear")
+        self.assertTrue(all(e["option"] == "spline" and e["set"] for e in before["spline"]["columns"]))
+        self.assertEqual(before["keep-linear"]["columns"], [])  # already linear: nothing to go back to
+        after = self.linearity(survey(Options(spline=tuple(flagged))))
+        self.assertEqual([e["column"] for e in after["spline"]["columns"] if e["applied"]], flagged)
+        self.assertEqual([(e["column"], e["set"]) for e in after["keep-linear"]["columns"]], [(c, False) for c in flagged])
+
+    def test_a_logged_column_is_offered_the_way_back_and_no_curve(self):
+        after = self.linearity(survey(Options(log=("age",))))
+        self.assertEqual([(e["column"], e["option"], e["set"]) for e in after["keep-linear"]["columns"]], [("age", "log", False)])
+        self.assertEqual([e["applied"] for e in after["log"]["columns"]], [True])
+        self.assertEqual(after["spline"]["columns"], [])  # already on the log scale: no curve on top
+
+    def test_every_remedy_says_whether_there_is_anything_to_switch(self):
+        for remedy in self.linearity(survey()).values():
+            self.assertIn("columns", remedy)
+
+
 class ReferenceOffer(unittest.TestCase):
     def choices(self, result: dict) -> dict:
         return {c["name"]: c["referenceChoices"] for c in result["dataGlance"]["columns"]}

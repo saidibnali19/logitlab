@@ -40,17 +40,18 @@ class Options:
     exclude: tuple[str, ...] = ()  # predictor columns to leave out of the model
     include: tuple[str, ...] = ()  # columns set aside for being filled in for one outcome only, put back
     spline: tuple[str, ...] = ()  # continuous predictors to model with a curve instead of a straight line
+    log: tuple[str, ...] = ()  # continuous predictors to replace with their natural logarithm
 
     @classmethod
     def from_dict(cls, raw: Mapping | None) -> "Options":
         """Reads the JSON a client sends. Unknown keys are refused so a typo is never silently ignored."""
         raw = dict(raw or {})
-        known = {"target", "event", "fill", "capOutliers", "removeDuplicates", "reference", "exclude", "include", "spline"}
+        known = {"target", "event", "fill", "capOutliers", "removeDuplicates", "reference", "exclude", "include", "spline", "log"}
         unknown = sorted(set(raw) - known)
         if unknown:
             raise OptionsError(f"Unknown choice(s): {', '.join(unknown)}.")
         lists = {}
-        for key in ("exclude", "include", "spline"):
+        for key in ("exclude", "include", "spline", "log"):
             value = raw.get(key) or ()
             if isinstance(value, str) or not all(isinstance(c, str) for c in value):
                 raise OptionsError(f"'{key}' must be a list of column names.")
@@ -65,6 +66,7 @@ class Options:
             exclude=lists["exclude"],
             include=lists["include"],
             spline=lists["spline"],
+            log=lists["log"],
         )
 
     def is_default(self) -> bool:

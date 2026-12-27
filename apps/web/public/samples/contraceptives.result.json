@@ -647,19 +647,40 @@
             "id": "keep-linear",
             "label": "Keep it linear and flag the caveat",
             "description": "The odds ratio is read as an average slope. This is the current model.",
-            "applied": true
+            "applied": true,
+            "columns": []
           },
           {
             "id": "spline",
             "label": "Model it with a spline",
             "description": "A flexible curve; compared with the linear fit under 'Does it matter?'.",
-            "applied": false
+            "applied": false,
+            "columns": [
+              {
+                "column": "age",
+                "label": "Age",
+                "option": "spline",
+                "set": true,
+                "applied": false,
+                "action": "Model Age with a spline"
+              }
+            ]
           },
           {
             "id": "log",
             "label": "Log-transform it",
             "description": "Often fixes right-skewed measures, but changes what an odds ratio means.",
-            "applied": false
+            "applied": false,
+            "columns": [
+              {
+                "column": "age",
+                "label": "Age",
+                "option": "log",
+                "set": true,
+                "applied": false,
+                "action": "Log-transform Age"
+              }
+            ]
           }
         ]
       },

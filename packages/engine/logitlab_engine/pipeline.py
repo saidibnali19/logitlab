@@ -15,7 +15,7 @@ from .eda import eda_block
 from .hygiene import Imputer, hygiene_block, outlier_fences
 from .logit import LogitFit
 from .model import curve_blocks, model_block
-from .options import Options
+from .options import Options, OptionsError
 from .performance import performance_block
 from .profile import Profile, build_profile, choose_target, encode_target, event_levels, glance_block, outcome_columns
 from .script import script_block
@@ -69,6 +69,28 @@ def check_columns(df: pd.DataFrame) -> None:
         )
 
 
+def _take_logs(data: pd.DataFrame, target: str, options: Options) -> dict[str, float]:
+    """Replaces each chosen column with its natural logarithm, and returns the amount added first.
+
+    Logarithms need strictly positive values, so a column with zeros or negatives is shifted up first
+    (the same rule the linearity test uses). Done before anything else looks at the column, so the
+    fences, gaps and model all see the logged values.
+    """
+    shifts: dict[str, float] = {}
+    for column in options.log:
+        if column not in data.columns:
+            raise OptionsError(f"The column '{column}' does not exist in this file.")
+        series = data[column]
+        if column == target:
+            raise OptionsError(f"'{target}' is the outcome, so choices about transforming it do not apply.")
+        if not pd.api.types.is_numeric_dtype(series) or pd.api.types.is_bool_dtype(series):
+            raise OptionsError(f"'{column}' is not a number, so it cannot be log-transformed.")
+        low = float(series.min()) if series.notna().any() else 1.0
+        shifts[column] = 0.0 if low > 0 else 1.0 - low
+        data[column] = np.log(series.astype(float) + shifts[column])
+    return shifts
+
+
 def prepare(
     df: pd.DataFrame, options: Options | None = None, meta: DatasetMeta | None = None
 ) -> tuple[Prepared, int, int]:
@@ -105,7 +127,9 @@ def prepare(
     event_changed = options.event is not None and positive_value != _sorted_values(data[name])[1]
     data[name] = y.astype(int)
 
+    logged = _take_logs(data, name, options)
     profile = build_profile(data, data[name], name, reason, negative, positive, options, positive_value, target_user, meta)
+    profile.log = logged
     profile.outcome_columns = outcome_columns(df)
     profile.event_levels = event_levels(df[name], positive_value)
 
