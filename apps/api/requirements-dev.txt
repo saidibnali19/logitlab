@@ -1,0 +1,3 @@
+# Needed only to run the service's tests (FastAPI's test client).
+-r requirements.txt
+httpx2==2.18.1

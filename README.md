@@ -119,10 +119,11 @@ When the analysis service is switched on, an uploaded file is sent to it, analys
 
 ## Deploying the analysis service
 
-1. On Render, create a Blueprint from this repository. [render.yaml](render.yaml) describes the service (free plan, Python 3.13, health check `/health`).
-2. Copy the service's URL. In Vercel, set `NEXT_PUBLIC_API_URL` to it and redeploy: that is the switch that turns the upload card on.
-3. If the site is served from another address, add it to `LOGITLAB_ORIGINS` on Render.
-4. Check peak memory on a 5 MB file once on the real host. On a development machine it measured about 275 MB ([apps/api](apps/api/README.md)).
+1. On Render, choose **New > Blueprint**, connect this repository and apply. [render.yaml](render.yaml) describes the service: free plan, Python 3.13, pinned libraries, health check `/health`, deploys from `main`.
+2. When the first deploy is live, copy the service's address (`https://logitlab-api.onrender.com`, or whatever Render shows). Open `<address>/health`: it should answer `{"status":"ok", ...}`.
+3. In Vercel, open the project's **Settings > Environment Variables**, add `NEXT_PUBLIC_API_URL` with that address (no trailing slash) for Production, and **redeploy**: Next.js reads it when it builds, so changing it alone does nothing. That is the switch that turns the upload card on.
+4. If the site is served from another address, add it to `LOGITLAB_ORIGINS` on Render. For Vercel preview deployments, set `LOGITLAB_ORIGIN_REGEX` instead.
+5. Check peak memory on a 5 MB file once on the real host. On a development machine it measured about 275 MB ([apps/api](apps/api/README.md)).
 
 The free plan sleeps after a quiet spell, so the first visit can wait up to a minute. The page says so while it waits.
 

@@ -1,14 +1,27 @@
 # Render blueprint for the analysis service (apps/api). It runs the engine, which is why it needs
 # Python and a few hundred MB of memory: the free plan's 512 MB fits the largest accepted upload.
+# apps/api/README.md says how to deploy it, and apps/api/tests/test_deploy.py checks this file.
 services:
   - type: web
     name: logitlab-api
     runtime: python
     plan: free
     region: frankfurt
-    buildCommand: pip install -r apps/api/requirements.txt
+    # Deploys come from main only, and only when the service or the engine changes, so working
+    # on the web app or on a branch never restarts (and wakes) the service.
+    branch: main
+    autoDeployTrigger: commit
+    buildFilter:
+      paths:
+        - apps/api/**
+        - packages/engine/**
+        - apps/web/public/samples/*.csv
+        - render.yaml
+    # The constraints file pins every library to the version the results were produced with.
+    buildCommand: pip install --upgrade pip && pip install -r apps/api/requirements.txt -c apps/api/constraints.txt
     # No access log: the request line is harmless, but there is nothing to gain by keeping any.
     startCommand: cd packages/engine && uvicorn main:app --app-dir ../../apps/api --host 0.0.0.0 --port $PORT --no-access-log
+    # Render calls this before sending traffic to a new deploy, and restarts the service if it stops answering.
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
@@ -16,6 +29,10 @@ services:
       # One analysis at a time, so two visitors cannot run the host out of memory together.
       - key: LOGITLAB_MAX_CONCURRENT
         value: "1"
-      # Browsers may call the service only from these pages. Add a preview URL here if you need one.
+      # How long a visitor waits for a free slot before being told the service is busy.
+      - key: LOGITLAB_QUEUE_SECONDS
+        value: "25"
+      # Browsers may call the service only from these pages (comma-separated, no path, no *).
+      # For Vercel preview deployments, add LOGITLAB_ORIGIN_REGEX in the dashboard (see the README).
       - key: LOGITLAB_ORIGINS
         value: https://logitlab.vercel.app
