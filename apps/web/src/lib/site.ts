@@ -16,6 +16,13 @@ export const SITE = {
     name: "Kaggle",
     url: "https://www.kaggle.com/datasets/aasheesh200/framingham-heart-study-dataset",
   },
+  /**
+   * The second example, a Kenyan phone survey. PLACEHOLDER: Said writes the exact credit wording
+   * (who ran the survey, its name and year, and any link), and replaces the text below.
+   */
+  surveySource: {
+    credit: "[Source credit for this survey to be added.]",
+  },
   author: {
     name: "Said Ali",
     title: "Statistics graduate, aspiring data analyst",

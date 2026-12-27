@@ -38,6 +38,10 @@ export function FooterBar() {
         , a publicly available, de-identified dataset used here for academic
         research.
       </p>
+      <p className="text-ink-muted mx-auto max-w-5xl px-6 pb-6 text-center text-xs sm:text-left">
+        Second example: a survey of contraceptive use in Kenya, cleaned for this
+        project. {SITE.surveySource.credit}
+      </p>
     </div>
   );
 }

@@ -18,8 +18,8 @@ import {
 } from "@/lib/report/api";
 import {
   SAMPLE_ID,
-  SAMPLE_URL,
   loadSampleResult,
+  sampleUrl,
   type LoadError,
   type LoadOutcome,
 } from "@/lib/report/load";
@@ -78,6 +78,8 @@ type ReportContextValue = {
   changeChoices: (
     change: (current: AnalysisChoices) => AnalysisChoices,
   ) => Promise<void>;
+  /** Loads an example by id, and can re-run it through the service when the choices change. */
+  loadExample: (id: string) => Promise<void>;
   /** Loads a pre-computed result: the Framingham sample unless another URL is given. */
   loadSample: (url?: string) => Promise<void>;
   /** Runs the analysis service on an example or an uploaded file (version 2). */
@@ -120,17 +122,22 @@ export function ReportProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  const loadSample = useCallback(
-    (url?: string) => {
-      // Only the main example can be re-run: the other results are previews with no data behind them.
-      setSession(
-        API_ENABLED && url === undefined
-          ? { base: { sample: SAMPLE_ID }, choices: {} }
-          : null,
-      );
-      return run(() => loadSampleResult(url), "sample");
+  const loadExample = useCallback(
+    (id: string) => {
+      // An example can be re-run through the service, which holds the data.
+      setSession(API_ENABLED ? { base: { sample: id }, choices: {} } : null);
+      return run(() => loadSampleResult(sampleUrl(id)), "sample");
     },
     [run],
+  );
+  const loadSample = useCallback(
+    (url?: string) => {
+      if (url === undefined) return loadExample(SAMPLE_ID);
+      // The other results are previews with no data behind them, so they cannot be re-run.
+      setSession(null);
+      return run(() => loadSampleResult(url), "sample");
+    },
+    [run, loadExample],
   );
   const runAnalysis = useCallback(
     (request: AnalysisRequest) => {
@@ -155,7 +162,7 @@ export function ReportProvider({ children }: { children: ReactNode }) {
       const automatic = Object.keys(choices).length === 0;
       const outcome =
         automatic && "sample" in session.base
-          ? await loadSampleResult(SAMPLE_URL)
+          ? await loadSampleResult(sampleUrl(session.base.sample))
           : await analyse({
               ...session.base,
               options: choices,
@@ -188,11 +195,21 @@ export function ReportProvider({ children }: { children: ReactNode }) {
       choices: session?.choices ?? {},
       refresh,
       changeChoices,
+      loadExample,
       loadSample,
       runAnalysis,
       reset,
     }),
-    [state, session, refresh, changeChoices, loadSample, runAnalysis, reset],
+    [
+      state,
+      session,
+      refresh,
+      changeChoices,
+      loadExample,
+      loadSample,
+      runAnalysis,
+      reset,
+    ],
   );
 
   return (

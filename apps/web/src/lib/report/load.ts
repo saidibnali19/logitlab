@@ -1,10 +1,18 @@
 import { SCHEMA_VERSION, type AnalysisResult } from "./types";
 
-/** Where the Framingham sample result lives. Fetched at runtime, never bundled. */
-export const SAMPLE_URL = "/samples/framingham.result.json";
+/** Where an example's precomputed result lives. Fetched at runtime, never bundled. */
+export function sampleUrl(id: string): string {
+  return `/samples/${id}.result.json`;
+}
 
 /** The id the analysis service knows the main example by. */
 export const SAMPLE_ID = "framingham";
+
+/** The second example, a survey from Kenya. The service knows it by the same id. */
+export const SURVEY_ID = "contraceptives";
+
+/** Where the Framingham sample result lives. */
+export const SAMPLE_URL = sampleUrl(SAMPLE_ID);
 
 /** A small Framingham sample the engine refuses: too few events per term. */
 export const REFUSED_SAMPLE_URL = "/samples/framingham-small.result.json";
