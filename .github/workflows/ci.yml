@@ -1,0 +1,54 @@
+# Runs the checks every change must pass: the engine and service tests (which include the frozen
+# Framingham result) and the web app's lint, type-check and production build.
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+# A newer push to the same branch makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Engine and service tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: apps/api/constraints.txt
+      # The same pinned versions Render installs, so a green run here means the deploy behaves.
+      - run: pip install -r apps/api/requirements-dev.txt -c apps/api/constraints.txt
+      - name: Engine tests
+        working-directory: packages/engine
+        run: python -m unittest discover -s tests
+      - name: Service tests
+        working-directory: packages/engine
+        run: python -m unittest discover -s ../../apps/api/tests
+
+  web:
+    name: Web lint, types and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - name: Type-check
+        working-directory: apps/web
+        run: npx tsc --noEmit -p .
+      - run: npm run build
+      - name: Formatting of the files written by hand
+        run: npx prettier --check apps/web/src apps/api render.yaml .github README.md CLAUDE.md
