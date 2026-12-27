@@ -57,6 +57,29 @@ class FillSwitch(unittest.TestCase):
         self.assertEqual(item["switchTo"], automatic[column]["method"])
 
 
+class ReferenceOffer(unittest.TestCase):
+    def choices(self, result: dict) -> dict:
+        return {c["name"]: c["referenceChoices"] for c in result["dataGlance"]["columns"]}
+
+    def test_only_categorical_predictors_are_offered_levels(self):
+        found = self.choices(analyse())
+        self.assertEqual(found["education"], ["1", "2", "3", "4"])
+        self.assertIsNone(found["age"])  # continuous
+        self.assertIsNone(found["male"])  # binary: nothing to compare against but the other level
+        self.assertIsNone(found["TenYearCHD"])  # the outcome
+
+    def test_a_column_left_out_is_not_offered(self):
+        self.assertIsNone(self.choices(analyse(options=Options(exclude=("education",))))["education"])
+
+    def test_after_a_choice_the_offer_lists_the_same_levels_with_the_new_reference_first(self):
+        found = self.choices(analyse(options=Options(reference={"education": "3"})))
+        self.assertEqual(found["education"], ["3", "1", "2", "4"])
+
+    def test_a_missing_level_added_by_filling_is_not_a_choice(self):
+        found = self.choices(analyse(options=Options(fill={"education": "missing"})))
+        self.assertEqual(found["education"], ["1", "2", "3", "4"])
+
+
 class DuplicateSwitch(unittest.TestCase):
     def test_nothing_is_offered_when_there_are_no_duplicates(self):
         policy = analyse()["hygiene"]["duplicatePolicy"]

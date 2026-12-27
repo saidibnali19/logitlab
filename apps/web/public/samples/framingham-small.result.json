@@ -41,7 +41,8 @@
           "0",
           "1"
         ],
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "age",
@@ -53,7 +54,8 @@
         "missing": 0,
         "distinct": 33,
         "levels": null,
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "education",
@@ -70,7 +72,13 @@
           "3",
           "4"
         ],
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
       },
       {
         "name": "currentSmoker",
@@ -85,7 +93,8 @@
           "0",
           "1"
         ],
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "cigsPerDay",
@@ -97,7 +106,8 @@
         "missing": 0,
         "distinct": 17,
         "levels": null,
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "BPMeds",
@@ -112,7 +122,8 @@
           "0",
           "1"
         ],
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "prevalentStroke",
@@ -124,7 +135,8 @@
         "missing": 0,
         "distinct": 1,
         "levels": null,
-        "toggle": null
+        "toggle": null,
+        "referenceChoices": null
       },
       {
         "name": "prevalentHyp",
@@ -139,7 +151,8 @@
           "0",
           "1"
         ],
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "diabetes",
@@ -154,7 +167,8 @@
           "0",
           "1"
         ],
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "totChol",
@@ -166,7 +180,8 @@
         "missing": 2,
         "distinct": 92,
         "levels": null,
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "sysBP",
@@ -178,7 +193,8 @@
         "missing": 0,
         "distinct": 82,
         "levels": null,
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "diaBP",
@@ -190,7 +206,8 @@
         "missing": 0,
         "distinct": 56,
         "levels": null,
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "BMI",
@@ -202,7 +219,8 @@
         "missing": 1,
         "distinct": 137,
         "levels": null,
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "heartRate",
@@ -214,7 +232,8 @@
         "missing": 0,
         "distinct": 36,
         "levels": null,
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "glucose",
@@ -226,7 +245,8 @@
         "missing": 13,
         "distinct": 46,
         "levels": null,
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "TenYearCHD",
@@ -241,7 +261,8 @@
           "No CHD within 10 years",
           "CHD within 10 years"
         ],
-        "toggle": null
+        "toggle": null,
+        "referenceChoices": null
       }
     ],
     "target": {

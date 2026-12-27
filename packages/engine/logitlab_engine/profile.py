@@ -153,6 +153,22 @@ def column_toggle(col: ColumnInfo) -> str | None:
     return None
 
 
+def reference_choices(col: ColumnInfo, fill: dict[str, str]) -> list[str] | None:
+    """The levels a visitor may pick as the reference: those of a categorical predictor, as read.
+
+    A 'Missing' level added by a fill choice is not one of them (the data has no such value to
+    compare against), and a two-value column made categorical only by that level has no choice to make.
+    """
+    if col.role != "predictor" or col.type != "categorical" or not col.levels:
+        return None
+    levels = list(col.levels)
+    if fill.get(col.name) == "missing":
+        levels = levels[:-1]
+        if len(levels) < 3:
+            return None
+    return levels
+
+
 @dataclass
 class Profile:
     columns: list[ColumnInfo]
@@ -535,6 +551,7 @@ def glance_block(profile: Profile, rows: int) -> dict:
                 "distinct": c.distinct,
                 "levels": c.levels,
                 "toggle": column_toggle(c),
+                "referenceChoices": reference_choices(c, profile.fill),
             }
             for c in profile.columns
         ],

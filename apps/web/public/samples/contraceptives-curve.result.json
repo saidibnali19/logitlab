@@ -35,7 +35,8 @@
           "Not currently using contraception",
           "Currently using contraception"
         ],
-        "toggle": null
+        "toggle": null,
+        "referenceChoices": null
       },
       {
         "name": "age",
@@ -47,7 +48,8 @@
         "missing": 0,
         "distinct": 36,
         "levels": null,
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       },
       {
         "name": "school",
@@ -66,7 +68,15 @@
           "Post-primary vocational",
           "Never"
         ],
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": [
+          "Primary",
+          "Secondary",
+          "College",
+          "University",
+          "Post-primary vocational",
+          "Never"
+        ]
       },
       {
         "name": "marital_status",
@@ -84,7 +94,14 @@
           "Living with partner",
           "Widowed"
         ],
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": [
+          "Married",
+          "Never in union",
+          "Divorced or separated",
+          "Living with partner",
+          "Widowed"
+        ]
       },
       {
         "name": "urban",
@@ -99,7 +116,8 @@
           "0",
           "1"
         ],
-        "toggle": "exclude"
+        "toggle": "exclude",
+        "referenceChoices": null
       }
     ],
     "target": {
