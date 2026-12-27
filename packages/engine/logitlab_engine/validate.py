@@ -21,7 +21,7 @@ FRACTION_KEYS = {
 SHAPE: dict[str, object] = {
     "meta": ["schemaVersion", "engineVersion", "datasetName", "source", "rows", "columns", "events", "prevalence", "status", "refusal", "notes", "choicesChanged"],
     "dataGlance": ["verdict", "columns", "target", "flags"],
-    "hygiene": ["verdict", "rowsWithMissing", "completeCases", "missingness", "imputations", "outlierPolicy", "decisionLog"],
+    "hygiene": ["verdict", "rowsWithMissing", "completeCases", "missingness", "imputations", "outlierPolicy", "duplicatePolicy", "decisionLog"],
     "eda": ["verdict", "continuous", "categorical", "histograms", "outcomeRates", "correlation"],
     "assumptions": ["verdict", "checks", "epv", "vif", "vifLimit", "boxTidwell", "boxTidwellThreshold", "influence", "groupTests"],
     "model": ["verdict", "description", "intercept", "terms", "coefficients", "fit", "counts", "exclusions"],
@@ -44,6 +44,7 @@ NESTED: dict[tuple[str, str], list[str]] = {
     ("performance", "atChosen"): ["threshold", "sensitivity", "specificity", "precision", "balancedAccuracy", "counts"],
     ("dataGlance", "target"): ["name", "reason", "negativeLabel", "positiveLabel", "counts"],
     ("hygiene", "outlierPolicy"): ["method", "flagged", "action", "switchTo", "reason"],
+    ("hygiene", "duplicatePolicy"): ["found", "action", "switchTo", "reason"],
 }
 
 ITEMS: dict[tuple[str, ...], list[str]] = {

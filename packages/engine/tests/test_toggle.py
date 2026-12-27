@@ -40,5 +40,21 @@ class OutlierSwitch(unittest.TestCase):
         self.assertEqual((capped["action"], capped["switchTo"]), ("capped", "keep"))
 
 
+class DuplicateSwitch(unittest.TestCase):
+    def test_nothing_is_offered_when_there_are_no_duplicates(self):
+        policy = analyse()["hygiene"]["duplicatePolicy"]
+        self.assertEqual((policy["found"], policy["action"], policy["switchTo"]), (0, "kept", None))
+
+    def test_the_engine_names_the_other_choice(self):
+        from helpers import framingham
+        import pandas as pd
+
+        doubled = pd.concat([framingham(), framingham().head(40)], ignore_index=True)
+        kept = analyse(doubled)["hygiene"]["duplicatePolicy"]
+        self.assertEqual((kept["found"], kept["action"], kept["switchTo"]), (40, "kept", "remove"))
+        removed = analyse(doubled, options=Options(remove_duplicates=True))["hygiene"]["duplicatePolicy"]
+        self.assertEqual((removed["found"], removed["action"], removed["switchTo"]), (40, "removed", "keep"))
+
+
 if __name__ == "__main__":
     unittest.main()

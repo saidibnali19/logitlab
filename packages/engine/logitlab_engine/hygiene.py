@@ -261,22 +261,31 @@ def hygiene_block(
     add("ingest", f"Read {read:,} rows and {len(raw.columns)} columns.", "Every row is used unless the outcome is missing.")
     if dropped_target_rows:
         add("ingest", f"Removed {dropped_target_rows} rows with a missing outcome.", "A row without an outcome cannot teach the model anything.")
+    duplicate_reason = "Nothing needed removing."
     if removed_duplicates:
+        duplicate_reason = "You chose to remove them. Identical rows can be genuine, so the automatic choice keeps them."
         add(
             "ingest",
             f"Removed {removed_duplicates:,} exact duplicate rows.",
-            "You chose to remove them. Identical rows can be genuine, so the automatic choice keeps them.",
+            duplicate_reason,
             "keeping the duplicate rows",
             automatic=False,
         )
     elif duplicates:
-        reason = "Identical rows can be genuine, so none are removed without your say-so."
+        duplicate_reason = "Identical rows can be genuine, so none are removed without your say-so."
         if duplicates / max(read, 1) > config.MANY_DUPLICATES_FRACTION:
             # With a handful of coarse columns, many different people share every answer.
-            reason += " Here many rows match because the columns have few distinct values, so they are probably different people, not copies."
-        add("ingest", f"Found {duplicates:,} exact duplicate rows and kept them.", reason, "removing the duplicate rows")
+            duplicate_reason += " Here many rows match because the columns have few distinct values, so they are probably different people, not copies."
+        add("ingest", f"Found {duplicates:,} exact duplicate rows and kept them.", duplicate_reason, "removing the duplicate rows")
     else:
-        add("ingest", "No exact duplicate rows were found.", "Nothing needed removing.")
+        add("ingest", "No exact duplicate rows were found.", duplicate_reason)
+    duplicate_policy = {
+        "found": duplicates,
+        "action": "removed" if removed_duplicates else "kept",
+        # The other choice, from OPTION_SETS["duplicates"], or None when there is nothing to act on.
+        "switchTo": ("keep" if removed_duplicates else "remove") if duplicates else None,
+        "reason": duplicate_reason,
+    }
 
     target_label = profile.info(profile.target).label
     if profile.target_user:
@@ -395,5 +404,6 @@ def hygiene_block(
         "missingness": missingness,
         "imputations": imputations,
         "outlierPolicy": outlier_policy,
+        "duplicatePolicy": duplicate_policy,
         "decisionLog": log,
     }
