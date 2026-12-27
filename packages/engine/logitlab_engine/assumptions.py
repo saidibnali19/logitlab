@@ -14,6 +14,7 @@ from . import config
 from .fmt import fmt_p, join_labels
 from .logit import LogitFit, Refused, fit_logit
 from .profile import LOG_PREFIX, Profile
+from .spline import SplineBasis
 
 
 # ───────────────────────── individual computations ─────────────────────────
@@ -336,9 +337,22 @@ def build_assumptions(X: pd.DataFrame, y: pd.Series, terms: list[dict], imputed:
     left_out = [c.label for c in profile.columns if c.role == "excluded" and c.role_source == "user"]
     remedies = []
     if level == "warn":
+        # Offer the columns behind the related groups, or behind the terms over the limit when no
+        # pair is correlated enough to form a group. Dummy terms of one column count once.
+        term_column = {t["name"]: t["column"] for t in terms}
+        names = [n for g in groups for n in g["terms"]] or [v["term"] for v in vif if v["value"] >= config.VIF_LIMIT]
+        related = list(dict.fromkeys(term_column[n] for n in names))
+        put_back = [c.name for c in profile.columns if c.role == "excluded" and c.role_source == "user"]
         remedies = [
             _remedy("joint-test", "Read related predictors as a set", "Use the joint test for each group instead of reading single odds ratios.", True),
-            _remedy("exclude-one", "Exclude one yourself", "Only you can remove a predictor; do it in section 01 if a pair is truly redundant.", bool(left_out)),
+            _remedy(
+                "exclude-one",
+                "Exclude one yourself",
+                "Only you can remove a predictor, and only if a pair is truly redundant. A column left out is listed in the decision log.",
+                bool(left_out),
+                [_switch(profile, c, "exclude", True, False, "Leave out {label}") for c in related]
+                + [_switch(profile, c, "exclude", False, False, "Put {label} back") for c in put_back],
+            ),
         ]
         if left_out:
             action = "remedy-applied"
@@ -401,6 +415,8 @@ def build_assumptions(X: pd.DataFrame, y: pd.Series, terms: list[dict], imputed:
         logged_names = [c.name for c in profile.predictors() if c.name in profile.log]
         # A column already on the log scale cannot also be given a curve, so only the others are offered one.
         flagged_names = [row["column"] for row in flagged if row["column"] not in profile.log]
+        # A column with only a few distinct values has nothing to draw a curve through: do not offer one.
+        curvable = [c for c in flagged_names if SplineBasis(imputed[c].to_numpy(float)).usable()]
         remedies = [
             _remedy(
                 "keep-linear", "Keep it linear and flag the caveat",
@@ -411,7 +427,7 @@ def build_assumptions(X: pd.DataFrame, y: pd.Series, terms: list[dict], imputed:
             ),
             _remedy(
                 "spline", "Model it with a spline", "A flexible curve; compared with the linear fit under 'Does it matter?'.", bool(curved),
-                [_switch(profile, c, "spline", True, False, "Model {label} with a spline") for c in flagged_names]
+                [_switch(profile, c, "spline", True, False, "Model {label} with a spline") for c in curvable]
                 + [_switch(profile, c, "spline", True, True, "{label}: a spline is applied") for c in curved_names],
             ),
             _remedy(

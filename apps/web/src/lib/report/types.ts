@@ -212,7 +212,7 @@ export type Eda = {
 export type RemedyColumn = {
   column: string;
   label: string;
-  option: "spline" | "log";
+  option: "spline" | "log" | "exclude";
   set: boolean;
   applied: boolean;
   /** The words for the button, or for the badge once it is applied. */

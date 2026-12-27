@@ -171,3 +171,43 @@ class DuplicateSwitch(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExcludeOneOffer(unittest.TestCase):
+    """A redundant pair is the only thing that makes the multicollinearity check warn, so build one."""
+
+    @staticmethod
+    def pair(options=None) -> dict:
+        import json
+
+        import numpy as np
+        import pandas as pd
+
+        from helpers import clean, run_analysis
+
+        rng = np.random.default_rng(7)
+        n = 1500
+        a = rng.normal(size=n)
+        b = a + rng.normal(scale=0.2, size=n)  # nearly a copy of a, but not perfectly
+        c = rng.normal(size=n)
+        y = (rng.random(n) < 1 / (1 + np.exp(-(0.8 * a + 0.5 * c - 0.3)))).astype(int)
+        df = pd.DataFrame({"first": a, "second": b, "third": c, "outcome": y})
+        result, _ = run_analysis(df, "pair", "upload", csv_name="pair.csv", options=options)
+        return json.loads(json.dumps(clean(result)))
+
+    def remedy(self, result: dict) -> dict:
+        check = next(c for c in result["assumptions"]["checks"] if c["id"] == "multicollinearity")
+        self.assertEqual(check["verdict"]["level"], "warn")
+        return next(r for r in check["remedies"] if r["id"] == "exclude-one")
+
+    def test_the_pair_is_offered_for_leaving_out_but_not_the_unrelated_column(self):
+        offered = self.remedy(self.pair())["columns"]
+        self.assertEqual(sorted(e["column"] for e in offered), ["first", "second"])
+        self.assertTrue(all(e["option"] == "exclude" and e["set"] and not e["applied"] for e in offered))
+
+    def test_leaving_one_out_clears_the_warning_and_is_logged(self):
+        result = self.pair(Options(exclude=("second",)))
+        check = next(c for c in result["assumptions"]["checks"] if c["id"] == "multicollinearity")
+        self.assertEqual(check["verdict"]["level"], "pass")
+        self.assertEqual(result["meta"]["choicesChanged"], 1)
+        self.assertIn("second", [e["column"] for e in result["model"]["exclusions"]])
