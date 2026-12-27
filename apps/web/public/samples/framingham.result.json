@@ -329,6 +329,7 @@
         "method": "median",
         "skewness": 6.214948349534676,
         "fillValue": 78.0,
+        "switchTo": "mean",
         "reason": "Skewness is 6.21, beyond ±1, so a few extreme values would drag the mean. The median (78) is the robust choice.",
         "before": {
           "mean": 81.96365524402907,
@@ -347,6 +348,7 @@
         "method": "mode",
         "skewness": null,
         "fillValue": "1",
+        "switchTo": "missing",
         "reason": "'Education level' is categorical, so the most common value (1) is used.",
         "before": null,
         "after": null
@@ -357,6 +359,7 @@
         "method": "mode",
         "skewness": null,
         "fillValue": "0",
+        "switchTo": "missing",
         "reason": "'On BP medication' is categorical, so the most common value (0) is used.",
         "before": null,
         "after": null
@@ -367,6 +370,7 @@
         "method": "mean",
         "skewness": 0.871880563476535,
         "fillValue": 236.69952267303103,
+        "switchTo": "median",
         "reason": "Skewness is 0.87, close to symmetric, so the mean (236.70) is a fair fill value.",
         "before": {
           "mean": 236.69952267303103,
@@ -385,6 +389,7 @@
         "method": "median",
         "skewness": 1.2470523561848126,
         "fillValue": 20.0,
+        "switchTo": "mean",
         "reason": "'Current smoker' is known for every row. All 29 missing values belong to rows where it is 1, so the overall median (0) would have contradicted what is already known. Rows where it is 0 get 0; the others get the median among positive values (20).",
         "before": {
           "mean": 9.005936832106388,
@@ -403,6 +408,7 @@
         "method": "mean",
         "skewness": 0.9821832986950585,
         "fillValue": 25.80080075811419,
+        "switchTo": "median",
         "reason": "Skewness is 0.98, close to symmetric, so the mean (25.80) is a fair fill value.",
         "before": {
           "mean": 25.80080075811419,
@@ -421,6 +427,7 @@
         "method": "mean",
         "skewness": 0.6443718160367711,
         "fillValue": 75.87898089171975,
+        "switchTo": "median",
         "reason": "Skewness is 0.64, close to symmetric, so the mean (75.88) is a fair fill value.",
         "before": {
           "mean": 75.87898089171975,

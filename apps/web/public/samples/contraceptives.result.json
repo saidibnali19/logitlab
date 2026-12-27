@@ -139,6 +139,7 @@
         "method": "mode",
         "skewness": null,
         "fillValue": "Married",
+        "switchTo": "missing",
         "reason": "'Marital status' is categorical, so the most common value (Married) is used.",
         "before": null,
         "after": null

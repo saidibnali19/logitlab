@@ -319,6 +319,7 @@
         "method": "median",
         "skewness": 3.2830567765103966,
         "fillValue": 78.0,
+        "switchTo": "mean",
         "reason": "Skewness is 3.28, beyond ±1, so a few extreme values would drag the mean. The median (78) is the robust choice.",
         "before": {
           "mean": 80.89781021897811,
@@ -337,6 +338,7 @@
         "method": "mode",
         "skewness": null,
         "fillValue": "1",
+        "switchTo": "missing",
         "reason": "'Education level' is categorical, so the most common value (1) is used.",
         "before": null,
         "after": null
@@ -347,6 +349,7 @@
         "method": "median",
         "skewness": 1.0458273478575795,
         "fillValue": 236.5,
+        "switchTo": "mean",
         "reason": "Skewness is 1.05, beyond ±1, so a few extreme values would drag the mean. The median (236.5) is the robust choice.",
         "before": {
           "mean": 238.21621621621622,
@@ -365,6 +368,7 @@
         "method": "mode",
         "skewness": null,
         "fillValue": "0",
+        "switchTo": "missing",
         "reason": "'On BP medication' is categorical, so the most common value (0) is used.",
         "before": null,
         "after": null
@@ -375,6 +379,7 @@
         "method": "mean",
         "skewness": 0.6747979029022688,
         "fillValue": 25.271946308724832,
+        "switchTo": "median",
         "reason": "Skewness is 0.67, close to symmetric, so the mean (25.27) is a fair fill value.",
         "before": {
           "mean": 25.271946308724832,

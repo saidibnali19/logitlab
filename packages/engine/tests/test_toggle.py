@@ -40,6 +40,23 @@ class OutlierSwitch(unittest.TestCase):
         self.assertEqual((capped["action"], capped["switchTo"]), ("capped", "keep"))
 
 
+class FillSwitch(unittest.TestCase):
+    def test_each_filled_column_is_offered_the_other_method_for_its_kind(self):
+        imputations = analyse()["hygiene"]["imputations"]
+        self.assertTrue(imputations)
+        other = {"mean": "median", "median": "mean", "mode": "missing", "missing": "mode"}
+        for item in imputations:
+            self.assertEqual(item["switchTo"], other[item["method"]], item["column"])
+
+    def test_after_a_switch_the_offer_is_the_way_back(self):
+        automatic = {i["column"]: i for i in analyse()["hygiene"]["imputations"]}
+        column = next(c for c, i in automatic.items() if i["method"] in ("mean", "median"))
+        switched = analyse(options=Options(fill={column: automatic[column]["switchTo"]}))
+        item = next(i for i in switched["hygiene"]["imputations"] if i["column"] == column)
+        self.assertEqual(item["method"], automatic[column]["switchTo"])
+        self.assertEqual(item["switchTo"], automatic[column]["method"])
+
+
 class DuplicateSwitch(unittest.TestCase):
     def test_nothing_is_offered_when_there_are_no_duplicates(self):
         policy = analyse()["hygiene"]["duplicatePolicy"]

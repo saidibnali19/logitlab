@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from . import config
-from .options import MISSING_LEVEL
+from .options import MISSING_LEVEL, OPTION_SETS
 from .profile import Profile, level_text
 
 # What a user could choose instead of each automatic fill. The decision log shows it as
@@ -135,6 +135,14 @@ def _fill_text(rule: ColumnRule, profile: Profile, raw: pd.DataFrame) -> str:
     return f"'{label}' is categorical, so the most common value ({level_text(rule.fill_value)}) is used."
 
 
+def _other_fill_method(method: str) -> str:
+    """The other way to fill a column of the same kind (mean or median; mode or a 'Missing' level)."""
+    for options in OPTION_SETS["fill"].values():
+        if method in options:
+            return next(m for m in options if m != method)
+    raise ValueError(f"unknown fill method {method!r}")
+
+
 def _chosen_fill_text(rule: ColumnRule, automatic: ColumnRule, profile: Profile) -> str:
     """Why a fill the visitor chose differs from the automatic one."""
     label = profile.info(rule.column).label
@@ -206,6 +214,8 @@ def hygiene_block(
                 "method": rule.method,
                 "skewness": rule.skewness,
                 "fillValue": rule.fill_value if is_numeric else level_text(rule.fill_value),
+                # The other method on offer for this kind of column, from OPTION_SETS["fill"].
+                "switchTo": _other_fill_method(rule.method),
                 "reason": reason,
                 "before": before,
                 "after": after,
