@@ -61,6 +61,8 @@ export type DataColumn = {
   levels: string[] | null; // categorical levels, reference level first
   /** What the visitor may do with this column: leave a predictor out, or put a set-aside one back. Null if neither. */
   toggle: "exclude" | "include" | null;
+  /** The levels the visitor may pick as the reference level, or null for a column with no such choice. */
+  referenceChoices: string[] | null;
 };
 
 export type DataFlag = {

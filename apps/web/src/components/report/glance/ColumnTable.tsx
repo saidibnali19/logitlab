@@ -1,4 +1,5 @@
 import { ColumnToggle } from "@/components/report/glance/ColumnToggle";
+import { ReferenceChoice } from "@/components/report/glance/ReferenceChoice";
 import { ChoiceStatus } from "@/components/report/ChoiceStatus";
 import { formatInt, formatPercent } from "@/lib/format";
 import { API_ENABLED } from "@/lib/report/api";
@@ -86,6 +87,8 @@ export function ColumnTable({
                         .join(", ")}
                     </span>
                   ) : null}
+                  {/* Present only when the analysis service is on and the engine offers a choice. */}
+                  <ReferenceChoice column={column} />
                 </th>
                 <td className="px-4 py-3">
                   <span className="badge badge-outline">{column.type}</span>
