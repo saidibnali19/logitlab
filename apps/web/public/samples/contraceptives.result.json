@@ -131,7 +131,29 @@
       "counts": {
         "negative": 2053,
         "positive": 3568
-      }
+      },
+      "candidates": [
+        {
+          "name": "current_user",
+          "label": "Current contraceptive use"
+        },
+        {
+          "name": "urban",
+          "label": "Urban (vs rural)"
+        }
+      ],
+      "events": [
+        {
+          "level": "1",
+          "label": "Currently using contraception",
+          "isEvent": true
+        },
+        {
+          "level": "0",
+          "label": "Not currently using contraception",
+          "isEvent": false
+        }
+      ]
     },
     "flags": []
   },

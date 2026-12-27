@@ -57,6 +57,34 @@ class FillSwitch(unittest.TestCase):
         self.assertEqual(item["switchTo"], automatic[column]["method"])
 
 
+class OutcomeOffer(unittest.TestCase):
+    def test_every_two_valued_column_is_offered_and_the_events_are_named(self):
+        target = analyse()["dataGlance"]["target"]
+        names = [c["name"] for c in target["candidates"]]
+        self.assertIn("TenYearCHD", names)
+        self.assertIn("male", names)
+        self.assertNotIn("age", names)  # many values
+        self.assertNotIn("education", names)  # four values
+        self.assertEqual([e["isEvent"] for e in target["events"]], [True, False])
+        self.assertEqual(target["events"][0]["label"], target["positiveLabel"])
+        self.assertEqual({e["level"] for e in target["events"]}, {"0", "1"})
+
+    def test_choosing_the_other_event_swaps_which_is_which(self):
+        default = analyse()["dataGlance"]["target"]
+        flipped = analyse(options=Options(event=default["events"][1]["level"]))["dataGlance"]["target"]
+        self.assertEqual(flipped["positiveLabel"], default["negativeLabel"])
+        self.assertEqual(flipped["events"][0]["level"], default["events"][1]["level"])
+
+    def test_a_chosen_outcome_is_modelled_and_the_old_one_becomes_a_predictor(self):
+        result = analyse(options=Options(target="diabetes"))
+        glance = result["dataGlance"]
+        self.assertEqual(glance["target"]["name"], "diabetes")
+        roles = {c["name"]: c["role"] for c in glance["columns"]}
+        self.assertEqual(roles["diabetes"], "target")
+        self.assertNotEqual(roles["TenYearCHD"], "target")
+        self.assertEqual(result["meta"]["choicesChanged"], 1)
+
+
 class ReferenceOffer(unittest.TestCase):
     def choices(self, result: dict) -> dict:
         return {c["name"]: c["referenceChoices"] for c in result["dataGlance"]["columns"]}

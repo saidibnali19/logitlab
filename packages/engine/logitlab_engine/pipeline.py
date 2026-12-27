@@ -17,7 +17,7 @@ from .logit import LogitFit
 from .model import curve_blocks, model_block
 from .options import Options
 from .performance import performance_block
-from .profile import Profile, build_profile, choose_target, encode_target, glance_block
+from .profile import Profile, build_profile, choose_target, encode_target, event_levels, glance_block, outcome_columns
 from .script import script_block
 from .sensitivity import sensitivity_block
 from .spline import SplineBasis, fit_bases
@@ -103,6 +103,8 @@ def prepare(
     data[name] = y.astype(int)
 
     profile = build_profile(data, data[name], name, reason, negative, positive, options, positive_value, target_user, meta)
+    profile.outcome_columns = outcome_columns(df)
+    profile.event_levels = event_levels(df[name], positive_value)
 
     uncapped = None
     if options.cap_outliers:

@@ -58,7 +58,7 @@ def choose_target(
     df: pd.DataFrame, requested: str | None, declared: tuple[str, str] | None = None
 ) -> tuple[str, str]:
     """The outcome column and why. `declared` is a prepared dataset's own (column, reason)."""
-    binary = [c for c in df.columns if df[c].dropna().nunique() == 2]
+    binary = outcome_columns(df)
     if requested is not None:
         if requested not in df.columns:
             raise ValueError(f"The column '{requested}' does not exist in this file.")
@@ -153,6 +153,18 @@ def column_toggle(col: ColumnInfo) -> str | None:
     return None
 
 
+def outcome_columns(df: pd.DataFrame) -> list[str]:
+    """Every column that could be the outcome: those with exactly two distinct values (gaps aside)."""
+    return [c for c in df.columns if df[c].dropna().nunique() == 2]
+
+
+def event_levels(series: pd.Series, event_value: object) -> tuple[str, str]:
+    """The outcome's two values as text, as (not the event, the event)."""
+    texts = [level_text(v) for v in series.dropna().unique()]
+    event = level_text(event_value)
+    return next(t for t in texts if t != event), event
+
+
 def reference_choices(col: ColumnInfo, fill: dict[str, str]) -> list[str] | None:
     """The levels a visitor may pick as the reference: those of a categorical predictor, as read.
 
@@ -179,6 +191,8 @@ class Profile:
     counts: dict
     positive_value: object = None  # the raw outcome value counted as 1
     target_user: bool = False  # the visitor picked the outcome column
+    outcome_columns: list[str] = field(default_factory=list)  # every column that could be the outcome
+    event_levels: tuple[str, str] = ("", "")  # the outcome's (non-event, event) values, as text
     units: dict[str, str] = field(default_factory=dict)  # column -> unit, from the dataset's description
     spline: set[str] = field(default_factory=set)  # continuous predictors modelled with a curve at the visitor's request
     fill: dict[str, str] = field(default_factory=dict)  # column -> fill method the visitor chose
@@ -561,6 +575,12 @@ def glance_block(profile: Profile, rows: int) -> dict:
             "negativeLabel": profile.negative_label,
             "positiveLabel": profile.positive_label,
             "counts": profile.counts,
+            # What the visitor may pick instead: any column with two values, and either value as the event.
+            "candidates": [{"name": n, "label": profile.info(n).label} for n in profile.outcome_columns],
+            "events": [
+                {"level": profile.event_levels[1], "label": profile.positive_label, "isEvent": True},
+                {"level": profile.event_levels[0], "label": profile.negative_label, "isEvent": False},
+            ],
         },
         "flags": profile.flags,
     }

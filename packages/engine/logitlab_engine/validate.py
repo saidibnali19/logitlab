@@ -42,7 +42,7 @@ NESTED: dict[tuple[str, str], list[str]] = {
     ("performance", "calibration"): ["verdict", "bins", "slope", "intercept", "hosmerLemeshow"],
     ("performance", "threshold"): ["chosen", "method", "tunedOn"],
     ("performance", "atChosen"): ["threshold", "sensitivity", "specificity", "precision", "balancedAccuracy", "counts"],
-    ("dataGlance", "target"): ["name", "reason", "negativeLabel", "positiveLabel", "counts"],
+    ("dataGlance", "target"): ["name", "reason", "negativeLabel", "positiveLabel", "counts", "candidates", "events"],
     ("hygiene", "outlierPolicy"): ["method", "flagged", "action", "switchTo", "reason"],
     ("hygiene", "duplicatePolicy"): ["found", "action", "switchTo", "reason"],
 }

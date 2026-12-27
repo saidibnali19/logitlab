@@ -273,7 +273,45 @@
       "counts": {
         "negative": 129,
         "positive": 21
-      }
+      },
+      "candidates": [
+        {
+          "name": "male",
+          "label": "Male (vs female)"
+        },
+        {
+          "name": "currentSmoker",
+          "label": "Current smoker"
+        },
+        {
+          "name": "BPMeds",
+          "label": "On BP medication"
+        },
+        {
+          "name": "prevalentHyp",
+          "label": "Hypertension"
+        },
+        {
+          "name": "diabetes",
+          "label": "Diabetes"
+        },
+        {
+          "name": "TenYearCHD",
+          "label": "10-year CHD"
+        }
+      ],
+      "events": [
+        {
+          "level": "1",
+          "label": "CHD within 10 years",
+          "isEvent": true
+        },
+        {
+          "level": "0",
+          "label": "No CHD within 10 years",
+          "isEvent": false
+        }
+      ]
     },
     "flags": [
       {
