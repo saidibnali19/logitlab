@@ -138,6 +138,14 @@ export type Hygiene = {
     switchTo: "cap" | "keep" | null;
     reason: string;
   };
+  duplicatePolicy: {
+    /** Exact duplicate rows found in the file as it was read. */
+    found: number;
+    action: "kept" | "removed";
+    /** The other choice the engine offers, or null when there were no duplicates. */
+    switchTo: "remove" | "keep" | null;
+    reason: string;
+  };
   decisionLog: DecisionLogEntry[];
 };
 
