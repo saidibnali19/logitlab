@@ -1,3 +1,4 @@
+import { RemedyChoice } from "@/components/report/assumptions/RemedyChoice";
 import { VERDICT_CLASS, VERDICT_ICON } from "@/lib/verdict";
 import type {
   AssumptionAction,
@@ -70,6 +71,8 @@ export function CheckCard({ check }: { check: AssumptionCheck }) {
                   <p className="mt-1 text-xs opacity-80">
                     {remedy.description}
                   </p>
+                  {/* Present only when the analysis service is on and the engine offers a column to switch. */}
+                  <RemedyChoice remedy={remedy} />
                 </li>
               ))}
             </ul>

@@ -17,6 +17,7 @@ export type AnalysisChoices = {
   exclude?: string[];
   include?: string[];
   spline?: string[];
+  log?: string[];
 };
 
 /** Either an example dataset by id, or the text of a CSV the visitor chose. */

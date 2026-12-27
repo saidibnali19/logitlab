@@ -208,11 +208,24 @@ export type Eda = {
 
 // ───────────────────── 04 Assumption checks ─────────────────────
 
+/** One column a remedy can be switched on or off for: the engine names the choice to change and the value to set. */
+export type RemedyColumn = {
+  column: string;
+  label: string;
+  option: "spline" | "log";
+  set: boolean;
+  applied: boolean;
+  /** The words for the button, or for the badge once it is applied. */
+  action: string;
+};
+
 export type RemedyOption = {
   id: string;
   label: string;
   description: string;
   applied: boolean;
+  /** Empty when the remedy is advice only (nothing the visitor can switch here). */
+  columns: RemedyColumn[];
 };
 
 /** What the tool did about a check. It never drops a predictor on its own. */
