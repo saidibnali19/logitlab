@@ -1,3 +1,4 @@
+import { FillChoice } from "@/components/report/hygiene/FillChoice";
 import { formatDecimal, formatValue } from "@/lib/format";
 import type { Imputation } from "@/lib/report/types";
 
@@ -51,7 +52,11 @@ export function ImputationTable({
                   </span>
                 </th>
                 <td className="px-4 py-3">
-                  <span className="badge badge-outline">{item.method}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="badge badge-outline">{item.method}</span>
+                    {/* Present only when the analysis service is on. */}
+                    <FillChoice imputation={item} />
+                  </div>
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums">
                   {formatValue(item.fillValue)}

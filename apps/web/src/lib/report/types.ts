@@ -101,6 +101,8 @@ export type Imputation = {
   method: "median" | "mean" | "mode" | "missing"; // "missing" keeps gaps as their own level
   skewness: number | null; // the skew that drove the choice
   fillValue: number | string;
+  /** The other fill method the engine offers for this column. */
+  switchTo: "median" | "mean" | "mode" | "missing";
   reason: string;
   before: Moments | null; // null for categorical columns
   after: Moments | null;
