@@ -148,7 +148,7 @@ export function UploadCard() {
             ) : (
               <CloudUpload className="size-4" aria-hidden="true" />
             )}
-            {uploading ? "Analysing your fileâ€¦" : "Choose a CSV file"}
+            {uploading ? "Analysing your file…" : "Choose a CSV file"}
           </label>
           <span className="text-ink-muted text-sm">or drop it here</span>
         </div>
@@ -162,6 +162,27 @@ export function UploadCard() {
             : null}
           {uploading ? " Fitting the model usually takes a few seconds." : null}
         </p>
+
+        <details className="text-ink-muted text-sm">
+          <summary className="focus-visible:outline-focus cursor-pointer rounded-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2">
+            What makes a good file
+          </summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>The first row holds the column names.</li>
+            <li>
+              One column has exactly two values, such as yes and no, or 0 and 1.
+              That is the outcome. You can pick another one afterwards.
+            </li>
+            <li>
+              Commas, semicolons and tabs all work. Excel files do not: save the
+              sheet as CSV first.
+            </li>
+            <li>
+              Each outcome needs enough rows for the number of columns. If it
+              does not, LogitLab refuses and explains why.
+            </li>
+          </ul>
+        </details>
 
         {unavailable ? (
           <div className="flex flex-wrap items-center gap-3">
